@@ -1,5 +1,6 @@
 /* Pepe habla inglés — service worker */
-const CACHE = 'pepe-ingles-v12';
+const CACHE = 'pepe-ingles-v13';
+const VOICE = 'pepe-voz-1';   // recorded clips survive app updates
 const SHELL = [
   './',
   './index.html',
@@ -17,7 +18,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k !== VOICE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -55,8 +56,9 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       caches.match(req).then((hit) =>
         hit || fetch(req).then((res) => {
+          if (!res.ok) return res;
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          caches.open(url.pathname.includes('/audio/') ? VOICE : CACHE).then((c) => c.put(req, copy));
           return res;
         }).catch(() => caches.match('./index.html'))
       )

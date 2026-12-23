@@ -61,3 +61,9 @@ Uso libre educativo. Los emojis son del sistema operativo de cada dispositivo.
 - Zona de papás (⚙️): progreso, palabras difíciles y ajustes.
 - El progreso se guarda en `localStorage`, solo en el dispositivo.
 - La página se carga primero de la red, así que las versiones nuevas aparecen al recargar.
+
+## Voz e IA (v13)
+
+- `audio/`: frases grabadas de Pepe. Se regeneran con `tools/voces.py` si cambian los textos.
+- `api/pepe.mjs`: función de Vercel para la conversación libre. Usa AI Gateway con el token OIDC del proyecto, sin llaves en el repo.
+- La IA viene apagada. Se activa en ⚙️ y tiene su botón **Probar conexión**.

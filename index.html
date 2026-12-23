@@ -377,6 +377,9 @@
   .plain{border:none; background:var(--ink); color:#fff; font:600 1.05rem var(--display); padding:12px 22px; border-radius:18px; cursor:pointer;}
   .plain.red{background:#B3301F;}
   @media (min-width:700px){.tile{font-size:1.25rem; padding:18px} .tile span{font-size:3rem}}
+  .tile.wide{grid-column:1/-1; display:flex; align-items:center; justify-content:center; gap:10px; font-size:1.3rem; padding:10px;} .tile.wide span{font-size:2.1rem;}
+  .dots3{display:flex; gap:14px;} .dots3 i{width:22px; height:22px; border-radius:50%; background:#fff; animation:nodeHop .9s ease-in-out infinite;} .dots3 i:nth-child(2){animation-delay:.15s} .dots3 i:nth-child(3){animation-delay:.3s}
+  .par p{margin-top:6px;} .par summary{font-weight:700; cursor:pointer; padding:6px 0;}
 </style>
 </head>
 <body>
@@ -616,19 +619,9 @@ function mkUtter(text, lang){
   else { u.lang='en-US'; if(enVoice) u.voice=enVoice; u.rate=0.85; u.pitch=1.25; }
   return u;
 }
-function say(text){
-  if(!('speechSynthesis' in window)) return;
-  try{ speechSynthesis.cancel(); speechSynthesis.speak(mkUtter(text,'en')); }catch(e){}
-}
-function sayES(text){
-  if(!('speechSynthesis' in window)) return;
-  try{ speechSynthesis.cancel(); speechSynthesis.speak(mkUtter(text,'es')); }catch(e){}
-}
-// speak several phrases in order without cutting each other off
-function saySeq(items){
-  if(!('speechSynthesis' in window)) return;
-  try{ speechSynthesis.cancel(); items.forEach(it=>speechSynthesis.speak(mkUtter(it.text, it.lang))); }catch(e){}
-}
+function say(text){ if(window.Plus) Plus.voice([['en',text]]); }
+function sayES(text){ if(window.Plus) Plus.voice([['es',text]]); }
+function saySeq(items){ if(window.Plus) Plus.voice(items.map(it=>[it.lang,it.text])); } // in order, without cutting each other off
 const ANIMO=['¡Inténtalo de nuevo!','¡Casi! Inténtalo otra vez','¡Tú puedes! Otra vez','¡Vamos, inténtalo de nuevo!'];
 function animo(){ return ANIMO[(Math.random()*ANIMO.length)|0]; }
 const BRAVO=['¡Muy bien!','¡Excelente!','¡Perfecto!','¡Lo lograste!','¡Bravo!','¡Muy bien hecho!'];
@@ -912,7 +905,7 @@ function renderSpeak(){
 }
 function listen(){
   if(!SR || listening) return;
-  if('speechSynthesis' in window) speechSynthesis.cancel();
+  Plus.stopVoice();
   try{
     recog = new SR();
     recog.lang='en-US'; recog.interimResults=false; recog.maxAlternatives=6; recog.continuous=false;
@@ -1148,7 +1141,7 @@ document.getElementById('backBtn').onclick=()=>{
   stopListening();
   try{ Music.restore(); }catch(e){}
   try{ RaceMusic.stop(); }catch(e){}
-  if('speechSynthesis' in window) speechSynthesis.cancel();
+  Plus.stopVoice();
 };
 document.getElementById('learnBtn').onclick=startLearn;
 document.getElementById('playBtn').onclick=startQuiz;
@@ -1301,11 +1294,12 @@ const KID='Amanda';
 window.Plus=(function(){
   const $=id=>document.getElementById(id);
   const rnd=a=>a[(Math.random()*a.length)|0];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
   /* ---------- saved state ---------- */
   const KEY='pepe.v2';
-  const blank=()=>({stars:0,total:0,words:{},nodes:{},stickers:[],owned:[],wear:{},favs:{},days:{},auto:true,es:true,open:false,micOK:false});
+  const blank=()=>({stars:0,total:0,words:{},nodes:{},stickers:[],owned:[],wear:{},favs:{},days:{},auto:true,es:true,open:false,micOK:false,ai:false,log:[],aiErr:''});
   let S=blank();
   try{ S=Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
@@ -1391,11 +1385,31 @@ window.Plus=(function(){
   }
   const talking=on=>document.querySelectorAll('.pepe').forEach(p=>p.classList.toggle('talking',on));
 
-  /* ---------- voice out: promise-based queue ---------- */
+  /* ---------- voice out ----------
+     1) recorded clips (audio/<hash>.mp3)  2) audio sent by the AI  3) the browser voice as a last resort.
+     A single <audio> element is unlocked on the first tap, so later clips may start without a tap. */
   const TTS=('speechSynthesis' in window)?window.speechSynthesis:null;
+  const EL=new Audio(); EL.preload='auto'; EL.setAttribute('playsinline','');
+  const SILENT='data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAAAAAAAAAAAAAAAAAAAAAAAA';
+  let unlocked=false;
+  document.addEventListener('click',()=>{ if(unlocked) return; unlocked=true;
+    try{ EL.src=SILENT; const p=EL.play(); if(p) p.catch(()=>{ if(EL.src===SILENT) unlocked=false; }); }catch(e){}
+    if(TTS){ try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; TTS.speak(u); }catch(e){} } },true);
+  const clipId=(lang,text)=>{ let h=2166136261; for(const c of new TextEncoder().encode(lang+'|'+text)){ h^=c; h=Math.imul(h,16777619); } return (h>>>0).toString(16).padStart(8,'0'); };
+  const clips={};
+  function clip(lang,text){ const id=clipId(lang,text);
+    return clips[id]||(clips[id]=fetch('audio/'+id+'.mp3').then(r=>{ if(!r.ok) throw 0; return r.blob(); }).then(b=>URL.createObjectURL(b)).catch(()=>{ delete clips[id]; return null; })); }
   let speechId=0, keep=null, hush=null;
-  function stopVoice(){ speechId++; if(TTS){ try{ TTS.cancel(); }catch(e){} } talking(false); if(hush){ const h=hush; hush=null; h(); } }
-  function utter(text,lang){
+  function stopVoice(){ speechId++; try{ EL.pause(); }catch(e){} if(TTS){ try{ TTS.cancel(); }catch(e){} } talking(false); if(hush){ const h=hush; hush=null; h(); } }
+  function playUrl(url){ // -> true if it played
+    return new Promise(res=>{
+      let t; const end=ok=>{ clearTimeout(t); EL.onended=EL.onerror=EL.onplaying=null; if(hush===stop) hush=null; talking(false); res(ok); }, stop=()=>end(true); hush=stop;
+      EL.onended=()=>end(true); EL.onerror=()=>end(false); t=setTimeout(()=>end(true),25000);
+      EL.onplaying=()=>{ talking(true); clearTimeout(t); t=setTimeout(()=>end(true),(isFinite(EL.duration)?EL.duration:20)*1000+1500); };
+      EL.src=url; const p=EL.play(); if(p) p.catch(e=>{ if(e.name!=='AbortError') end(false); });
+    });
+  }
+  function robot(text,lang){
     return new Promise(res=>{
       let started=false, t1, t2;
       const end=()=>{ clearTimeout(t1); clearTimeout(t2); if(hush===end) hush=null; talking(false); res(); };
@@ -1408,10 +1422,14 @@ window.Plus=(function(){
       try{ TTS.speak(u); }catch(e){ end(); }
     });
   }
-  // parts: [['en','Hello'],['es','Hola']]
+  // parts: [['en','Hello'],['es','Hola'],['url','data:audio/...']]
   async function voice(parts){
-    stopVoice(); const id=speechId; await wait(60);
-    for(const [lang,text] of parts){ if(id!==speechId) return; await utter(text,lang); }
+    stopVoice(); const id=speechId; const urls=parts.map(([l,t])=>l==='url'?t:clip(l,t));
+    for(let k=0;k<parts.length;k++){
+      const url=await urls[k]; if(id!==speechId) return;
+      const ok=url?await playUrl(url):false; if(id!==speechId) return;
+      if(!ok&&parts[k][0]!=='url'){ if(window.__miss) __miss.push(parts[k]); await robot(parts[k][1],parts[k][0]); if(id!==speechId) return; }
+    }
   }
   function bubble(en,es){ $('plEn').textContent=en||''; $('plEs').textContent=es||''; }
 
@@ -1460,7 +1478,7 @@ window.Plus=(function(){
   function endRun(){ if(run){ run.dead=true; run.off.forEach(f=>f()); run=null; } stopVoice(); stopEar(); mood(''); }
   const chk=r=>{ if(r.dead) throw STOP; };
   async function tell(r,en,es,opt={}){
-    bubble(en,es); const p=[]; if(en) p.push(['en',en]); if(es&&(S.es||!en||opt.es)) p.push(['es',es]);
+    if(en) bubble(en,es); else $('plEs').textContent=es; const p=[]; if(en) p.push(['en',en]); if(es&&(S.es||!en||opt.es)) p.push(['es',es]);
     await voice(p); chk(r);
   }
   function foot(mic,said,hint){ $('plMic').hidden=!mic||micDead; $('plSaid').hidden=!said; $('plHint').textContent=hint||''; }
@@ -1511,7 +1529,7 @@ window.Plus=(function(){
     const btn=o=>document.querySelector(`#plBody .pick[data-k="${q.opts.indexOf(o)}"]`);
     foot(!q.noMic,false,q.noMic||micDead?'Toca el dibujo':'Habla o toca un dibujo');
     let first=true, e, idle, live=true, unheard=0;
-    const put=()=>{ bubble(q.en,q.es); return voice([['en',q.en]].concat(q.es&&(S.es||!first)?[['es',q.es]]:[])); };
+    const put=()=>{ bubble(q.en,q.es); return voice(q.say||[['en',q.en]].concat(q.es&&(S.es||!first)?[['es',q.es]]:[])); };
     repeatFn=()=>{ if(live){ stopEar(); put(); } };
     const got=await new Promise((ok,no)=>{
       r.off.push(()=>{ clearTimeout(idle); e&&e.close(); no(STOP); });
@@ -1527,6 +1545,7 @@ window.Plus=(function(){
       }
       q.opts.forEach(o=>btn(o).onclick=()=>answer(o));
       e=ear(r,async alts=>{
+        if(q.free){ if(live){ live=false; ok({en:alts[0],said:true}); } return; }
         const o=pickByVoice(alts,q.open||q.opts);
         if(o) return answer(o);
         unheard++; bubble(q.en,'No te entendí. ¡Dilo otra vez o toca!'); await voice([['es',unheard>1?'Toca el dibujo':'No te entendí. ¡Otra vez!']]); if(live&&!r.dead&&unheard<2) e.auto();
@@ -1555,7 +1574,7 @@ window.Plus=(function(){
     foot(false,false); const o=shuffle(pool.filter(x=>x!==i));
     const list=shuffle([i,i,i,o[0],o[1]||o[0],o[2]||o[0]]);
     body(`<div class="pond">${list.map((x,k)=>`<button class="bub" data-k="${k}" aria-label="${x.en}" style="animation-delay:-${k*.4}s">${pic(x,'clamp(2.6rem,12vw,4.6rem)')}</button>`).join('')}</div>`);
-    const q=[['en',`Pop the bubbles! ${i.en}!`],['es','¡Revienta las burbujas!']]; bubble(i.en+'!','¡Revienta las burbujas!'); repeatFn=()=>voice(q); voice(q);
+    const q=[['en','Pop the bubbles!'],['en',i.en],['es','¡Revienta las burbujas!']]; bubble(i.en+'!','¡Revienta las burbujas!'); repeatFn=()=>voice(q); voice(q);
     let left=3, clean=true;
     await new Promise((ok,no)=>{ r.off.push(()=>no(STOP));
       document.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{ const x=list[b.dataset.k];
@@ -1635,17 +1654,47 @@ window.Plus=(function(){
     const Yy=y[0].toUpperCase()+y.slice(1);
     sfxGood(); if(a.first){ r.got++; addStars(1); } mood('happy',1500); burstConfetti(10); bubble(Yy,''); await voice([['en',Yy]]); chk(r);
   }
-  function hello(){
-    const f=S.favs, l=[`Hello, ${KID}!`]; if(f.animals) l.push(`Hello, ${KID}! Your favorite animal is the ${f.animals.toLowerCase()}!`);
-    if(f.colors) l.push(`Hello, ${KID}! You love ${f.colors.toLowerCase()}!`); if(f.food) l.push(`Hello, ${KID}! I have a ${f.food==='Cheese'||f.food==='Milk'||f.food==='Bread'||f.food==='Rice'||f.food==='Water'?'little ':''}${f.food.toLowerCase()} for you!`.replace(/a ([aeiou])/,'an $1'));
-    return rnd(l);
+  const HI=`Hello, ${KID}!`;
+  const FAVS={animals:x=>`Your favorite animal is the ${x.toLowerCase()}!`,colors:x=>`Your favorite color is ${x.toLowerCase()}!`,food:x=>`I know your favorite food: ${x.toLowerCase()}!`};
+  const hello=()=>{ const k=rnd([null,...Object.keys(FAVS).filter(k=>S.favs[k])]); return k?FAVS[k](S.favs[k]):null; };
+
+  /* ---------- free conversation with the AI (see api/pepe.mjs) ---------- */
+  const MAX_TURNS=12;
+  async function brain(turns){
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),25000);
+    try{
+      const q=await fetch('api/pepe',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({turns:turns.slice(-12),words:ALL.filter(i=>S.words[i.key]).map(i=>i.en).slice(-20),spanish:S.es,last:turns.length>=MAX_TURNS*2})});
+      const j=await q.json().catch(()=>({})); if(!q.ok) throw new Error(j.error||'http-'+q.status);
+      S.aiErr=''; return j;
+    }catch(e){ S.aiErr=e.name==='AbortError'?'timeout':e.message; return null; }
+    finally{ clearTimeout(t); save(); }
+  }
+  async function chat(r){
+    const turns=[], log=(w,x)=>{ S.log.push([dayNo(),w,x]); S.log=S.log.slice(-80); save(); };
+    for(let n=0;n<=MAX_TURNS;n++){
+      body('<div class="dots3"><i></i><i></i><i></i></div>'); foot(false,false,'Pepe está pensando…');
+      const a=await brain(turns); chk(r);
+      if(!a){ const m='Ahora no puedo conversar. ¡Juguemos una lección!'; mood('oops',2500); bubble('Oh no!',m); body(''); foot(false,false); await voice([['es',m]]); chk(r); show('home'); return; }
+      turns.push({who:'pepe',text:a.en}); log('Pepe',a.en); $('plBar').style.width=(n/MAX_TURNS*100)+'%';
+      const say=a.audio?[['url','data:audio/mpeg;base64,'+a.audio]]:[['en',a.en],...(S.es&&a.es?[['es',a.es]]:[])];
+      if(a.bye||n===MAX_TURNS){ bubble(a.en,a.es); body(''); foot(false,false); mood('happy',2500); await voice(say); chk(r); addStars(5); r.got+=5; burstConfetti(30); await wait(900); chk(r); show('home'); return; }
+      mood('happy',900);
+      const g=await ask(r,{en:a.en,es:a.es,opts:a.options,right:null,label:true,free:true,say});
+      turns.push({who:'kid',text:g.item.en}); log(KID,g.item.en); addStars(1); r.got++; sfxGood();
+    }
+  }
+  function startChat(){
+    if(!S.ai){ voice([['es','Pídele a papá que me active en el botón de ajustes']]); toast('Se activa en ⚙️'); return; }
+    play({ai:true});
   }
 
   /* ---------- lesson runner ---------- */
   async function play(node){
     const r=newRun(); r.got=0; r.asked=0; r.first=0; show('play'); drawPepe($('plPepe')); body(''); foot(false,false);
     const steps=[];
-    if(node.talk) TALK[node.cat.id].forEach(t=>steps.push(()=>talkTurn(r,t)));
+    if(node.ai){}
+    else if(node.talk) TALK[node.cat.id].forEach(t=>steps.push(()=>talkTurn(r,t)));
     else if(node.review){ const L=node.items, pool=i=>CATEGORIES.find(c=>c.id===i.cat).items;
       L.forEach((i,k)=>steps.push(()=>k%3===0?name(r,i,pool(i)):k%3===1?find(r,i,pool(i)):pop(r,i,pool(i)))); if(L.length>=3) steps.push(()=>memory(r,L)); }
     else { const w=node.items, old=due().filter(i=>!w.includes(i)).slice(0,2);
@@ -1655,7 +1704,8 @@ window.Plus=(function(){
       const z=w[4]||w[0]; steps.push(()=>name(r,z,w)); }
     const bar=$('plBar'); bar.style.width='0';
     try{
-      await tell(r,hello(),node.talk?'¡Vamos a conversar!':node.review?'¡Vamos a repasar!':'¡Vamos a aprender palabras nuevas!',{es:true});
+      const f=hello(); bubble(HI+(f?' '+f:''),''); await voice([['en',HI],...(f?[['en',f]]:[])]); chk(r); if(node.ai) return await chat(r);
+      await tell(r,'',node.talk?'¡Vamos a conversar!':node.review?'¡Vamos a repasar!':'¡Vamos a aprender palabras nuevas!',{es:true});
       for(let k=0;k<steps.length;k++){ await steps[k](); chk(r); bar.style.width=((k+1)/steps.length*100)+'%'; }
       finish(node,r);
     }catch(e){ if(e!==STOP) { console.error(e); show('home'); } }
@@ -1682,8 +1732,8 @@ window.Plus=(function(){
     drawPepe($('homeMascot')); $('starCount').textContent=stars;
     const n=nextNode(), d=due().length, rev=(d>=6&&S.revDay!==dayNo())||!n;
     $('goSub').textContent=rev?'Repaso de hoy':n.cat.es+' · '+n.name; $('goBtn').onclick=startNext;
-    $('tiles').innerHTML=`<button class="tile" style="background:#1976C9" id="tRev"><span>🔁</span>Repasar${d?`<i>${d}</i>`:''}</button><button class="tile" style="background:#7D3FCB" id="tShop"><span>👑</span>Vestir</button><button class="tile" style="background:#C93F74" id="tAlb"><span>📒</span>Stickers</button>`;
-    $('tRev').onclick=startReview; $('tShop').onclick=shop; $('tAlb').onclick=album;
+    $('tiles').innerHTML=`<button class="tile wide" style="background:#C4472B" id="tAI"><span>💬</span>Conversar con Pepe IA</button><button class="tile" style="background:#1976C9" id="tRev"><span>🔁</span>Repasar${d?`<i>${d}</i>`:''}</button><button class="tile" style="background:#7D3FCB" id="tShop"><span>👑</span>Vestir</button><button class="tile" style="background:#C93F74" id="tAlb"><span>📒</span>Stickers</button>`;
+    $('tAI').onclick=startChat; $('tRev').onclick=startReview; $('tShop').onclick=shop; $('tAlb').onclick=album;
     const P=$('path'); P.innerHTML='';
     CATEGORIES.forEach(c=>{ const u=document.createElement('div'); u.className='unit';
       u.innerHTML=`<div class="unit-name">${c.es}<small>${mastered(c.items)} de ${c.items.length} dominadas</small></div><div class="nodes"></div>`;
@@ -1701,7 +1751,7 @@ window.Plus=(function(){
       return `<button class="good${on?' on':''}${!own&&stars<a.cost?' poor':''}" data-k="${k}" aria-label="${k}">${a.svg?`<svg viewBox="${a.box}">${a.svg}</svg>`:`<svg viewBox="0 0 60 60"><path d="M8 54Q4 14 50 6Q56 48 18 50Z" fill="${a.c[0]}"/><path d="M8 54L42 16" stroke="${a.c[1]}" stroke-width="4"/></svg>`}${own?(on?'✅':'👆'):'⭐ '+a.cost}</button>`; }).join('')}</div>`;
     drawPepe(document.querySelector('.shop-pepe'));
     document.querySelectorAll('.good').forEach(b=>b.onclick=()=>{ const k=b.dataset.k, a=ACC[k];
-      if(!S.owned.includes(k)){ if(stars<a.cost){ const m=a.cost-stars; toast(`Te faltan ${m} ⭐`); voice([['es',m===1?'Te falta una estrella':`Te faltan ${m} estrellas`]]); return; }
+      if(!S.owned.includes(k)){ if(stars<a.cost){ const m=a.cost-stars; toast(`Te faltan ${m} ⭐`); voice([['es','Te faltan estrellas. ¡Sigue jugando!']]); return; }
         stars-=a.cost; S.stars=stars; S.owned.push(k); S.wear[a.slot]=k; $('starCount').textContent=stars; sfxWin(); burstConfetti(24); save(); shop(); mood('happy',1500); voice([['en','Wow! I love it! Thank you!']]); return; }
       if(S.wear[a.slot]===k) delete S.wear[a.slot]; else S.wear[a.slot]=k; save(); shop(); });
   }
@@ -1729,20 +1779,40 @@ window.Plus=(function(){
         <label class="tog">Abrir el micrófono solo, después de cada pregunta<input type="checkbox" data-s="auto"></label>
         <label class="tog">Traducir siempre las preguntas al español<input type="checkbox" data-s="es"></label>
         <label class="tog">Desbloquear todas las lecciones<input type="checkbox" data-s="open"></label></div>
+      <div class="par"><h3>Pepe con IA</h3>
+        <label class="tog">Activar conversación libre con IA<input type="checkbox" data-s="ai"></label>
+        <p>Lo que ${KID} dice se envía como texto, sin que el juego agregue su nombre, a Vercel y a Claude (Anthropic) para responder, y la respuesta de Pepe a OpenAI para la voz. Cada charla dura hasta ${MAX_TURNS} respuestas. La IA puede equivocarse: acompáñala las primeras veces.</p>
+        <p style="margin:12px 0"><button class="plain" id="aiTest">Probar conexión</button> <b id="aiMsg">${S.aiErr?'Último error: '+S.aiErr:''}</b></p>
+        ${S.log.length?`<details><summary>Últimas conversaciones</summary>${S.log.slice(-40).map(([dd,w,x])=>`<p><b>${w}:</b> ${esc(x)}</p>`).join('')}</details>`:''}</div>
       <div class="par"><h3>Privacidad</h3><p>El progreso se guarda solo en este dispositivo. Para entender lo que ${KID} dice, el navegador puede enviar el audio a su servicio de voz (en Chrome, el de Google). El juego no graba ni guarda audio.</p><p style="margin-top:14px"><button class="plain red" id="wipe">Borrar todo el progreso</button></p></div>`;
     $('parents').querySelectorAll('[data-s]').forEach(c=>{ c.checked=S[c.dataset.s]; c.onchange=()=>{ S[c.dataset.s]=c.checked; save(); }; });
+    $('aiTest').onclick=async()=>{ $('aiMsg').textContent='Probando…'; const a=await brain([]); $('aiMsg').textContent=a?(a.audio?'✅ Funciona, con voz':'✅ Funciona (sin voz de IA)'):'❌ No responde: '+S.aiErr; if(a) voice(a.audio?[['url','data:audio/mpeg;base64,'+a.audio]]:[['en',a.en]]); };
     let sure=false; $('wipe').onclick=e=>{ if(!sure){ sure=true; e.target.textContent='Toca otra vez para borrar'; return; } S=blank(); stars=0; save(); show('home'); };
   }
   $('parentBtn').onclick=gate;
 
+  // Every fixed phrase Pepe can say. tools/voces.py records one clip for each.
+  function phrases(){
+    const en=[HI,'Pop the bubbles!','Find the pairs!','You did it! Great job!','Wow! I love it! Thank you!','Hmm...','Hello! Let us learn English!','What color is this?','What number is this?','What are these?','Who is this?','What is this?'];
+    const es=['¡Dilo conmigo!','¡Casi! Escucha otra vez','¡Buen intento!','¿Cómo se dice en inglés?','¡Casi! Prueba otra vez','No te entendí. ¡Otra vez!','Toca el dibujo','¡Revienta las burbujas!','¡Busca las parejas!','¡Vamos a conversar!','¡Vamos a repasar!','¡Vamos a aprender palabras nuevas!','¡Ganaste un sticker!','Primero juega una lección','Primero termina la anterior','Te faltan estrellas. ¡Sigue jugando!','¡Toca el botón verde para jugar!','Ahora no puedo conversar. ¡Juguemos una lección!','Pídele a papá que me active en el botón de ajustes',...BRAVO,...ANIMO];
+    ALL.forEach(i=>en.push(i.en,sentence(i),whereIs(i))); STK.forEach(x=>en.push(x[1]));
+    Object.keys(FAVS).forEach(c=>ALL.filter(i=>i.cat===c).forEach(i=>en.push(FAVS[c](i.en))));
+    const up=t=>t[0].toUpperCase()+t.slice(1);
+    Object.values(TALK).flat().forEach(t=>{ en.push(t.en); es.push(t.es); if(t.any) en.push(...Object.values(t.any)); else if(t.fav) ALL.filter(i=>i.cat===t.fav).forEach(i=>en.push(up(t.y.replace('{x}',low(i))))); else en.push(t.y); });
+    return [...new Set(en)].map(t=>['en',t,clipId('en',t)]).concat([...new Set(es)].map(t=>['es',t,clipId('es',t)]));
+  }
+  // Warm the cache quietly, one clip at a time
+  async function warm(){ if(!('caches' in window)) return; for(const [,,id] of phrases()){ try{ const u='audio/'+id+'.mp3'; if(!await caches.match(u)) await (await fetch(u)).blob(); }catch(e){ return; } } }
+  setTimeout(warm,6000);
+
   /* ---------- hooks used by the original game code ---------- */
   stars=S.stars;
   return {
-    home, record, play, state:()=>S, NODES, pickByVoice, saidIt, word,
+    voice, stopVoice, phrases, home, record, play, state:()=>S, NODES, pickByVoice, saidIt, word,
     onStars(n){ S.stars=stars; S.total+=n; save(); },
     leaving(id){ if(id!=='play'&&run) endRun(); },
     back(active){ if(!['play','done','shop','album','parents'].includes(active)) return false; endRun(); show('home'); return true; },
-    greet(){ mood('happy',1500); voice([['en',`Hello, ${KID}!`],['es','¡Toca el botón verde para jugar!']]); },
+    greet(){ mood('happy',1500); voice([['en',HI],['es','¡Toca el botón verde para jugar!']]); },
     drawWin(){ drawPepe(document.querySelector('.win-mascot')); }
   };
 })();
