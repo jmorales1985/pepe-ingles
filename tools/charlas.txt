@@ -1,0 +1,612 @@
+# 👑|La princesa
+Hello! I am a princess today! Do you like my crown?|¡Hola! ¡Hoy soy una princesa! ¿Te gusta mi corona?
+> Yes|👍|Thank you! It is very shiny!
+> No|👎|Ha ha! I will wear a hat!
+What color is your dress?|¿De qué color es tu vestido?
+> Pink|🌸|A pink dress! So pretty!
+> Blue|💙|A blue dress! Like the sky!
+> Yellow|💛|A yellow dress! Like the sun!
+Where do we live?|¿Dónde vivimos?
+> Castle|🏰|Yes! A big castle!
+>> Who is in the castle?|¿Quién está en el castillo?
+>>> A dragon|🐉|Oh! A friendly dragon! Hello, dragon!
+>>> A cat|🐱|Meow! A royal cat!
+> Tree house|🌳|A tree house! I love trees!
+Let us dance! Are you ready?|¡Bailemos! ¿Estás lista?
+> Yes|💃|One, two, three! Dance, dance, dance!
+> No|🪑|Okay! Let us sit and sing!
+# 🦖|Dinosaurios
+Look! A dinosaur! Is it big or small?|¡Mira! ¡Un dinosaurio! ¿Es grande o pequeño?
+> Big|🦕|Wow! It is very, very big!
+> Small|🦎|Aww! A baby dinosaur!
+What does the dinosaur eat?|¿Qué come el dinosaurio?
+> Leaves|🍃|Yum! Green leaves!
+> Meat|🍖|Chomp, chomp! It is hungry!
+> Pizza|🍕|Ha ha! A pizza dinosaur!
+Can you roar like a dinosaur?|¿Puedes rugir como un dinosaurio?
+> Yes|🦖|Roar! That was so loud!
+>> Was the dinosaur happy?|¿El dinosaurio se puso feliz?
+>>> Yes|😄|Yes! It is smiling at you!
+>>> No|😴|Shh! It is sleeping now!
+> No|🤫|Okay! Let us be quiet!
+What is the name of our dinosaur?|¿Cómo se llama nuestro dinosaurio?
+> Coco|🥥|Hello, Coco! Nice name!
+> Rocky|🪨|Hello, Rocky! You are strong!
+> Daisy|🌼|Hello, Daisy! You are sweet!
+# 🍕|Hacemos pizza
+Let us make a pizza! Are you hungry?|¡Hagamos una pizza! ¿Tienes hambre?
+> Yes|😋|Me too! Let us cook!
+> No|🙂|Okay! The pizza is for me!
+What do we put first?|¿Qué ponemos primero?
+> Cheese|🧀|Cheese! Lots of cheese!
+> Tomato|🍅|Red tomato! Yummy!
+> Corn|🌽|Yellow corn! Good idea!
+Is the pizza hot or cold?|¿La pizza está caliente o fría?
+> Hot|🔥|Yes! It is hot! Blow on it!
+> Cold|❄️|Brr! Let us warm it up!
+How many pieces do you want?|¿Cuántos pedazos quieres?
+> One|1️⃣|One piece for you!
+> Two|2️⃣|Two pieces! You are hungry!
+> Three|3️⃣|Three pieces! Wow!
+>> Can I have one, please?|¿Me das uno, por favor?
+>>> Yes|👍|Thank you! You are so kind!
+>>> No|👎|Ha ha! Okay, it is all yours!
+# 🎂|Fiesta de cumpleaños
+It is a birthday party! Whose birthday is it?|¡Es una fiesta de cumpleaños! ¿De quién es?
+> Pepe|🦜|My birthday! Yay! Thank you!
+> Mom|👩|Happy birthday, Mom!
+> My teddy|🧸|Happy birthday, Teddy!
+What cake do we eat?|¿Qué queque comemos?
+> Chocolate|🍫|Chocolate cake! My favorite!
+> Strawberry|🍓|Strawberry cake! So sweet!
+> Banana|🍌|Banana cake! Parrots love it!
+What is in the present?|¿Qué hay en el regalo?
+> A ball|⚽|A ball! Let us play!
+> A doll|🪆|A doll! She is beautiful!
+> A book|📖|A book! Read it to me!
+Can you blow the candles?|¿Puedes soplar las candelas?
+> Yes|🎂|Whoosh! Great job! Make a wish!
+> No|🕯️|I will help you! Whoosh!
+# 🚀|Viaje a la luna
+Three, two, one! We are in a rocket! Where do we go?|¡Tres, dos, uno! ¡Vamos en un cohete! ¿Adónde vamos?
+> The moon|🌙|To the moon! Here we go!
+> The stars|⭐|To the stars! So bright!
+> The sun|☀️|The sun is too hot! Turn around!
+What do you see?|¿Qué ves?
+> A star|🌟|Wow! A shiny star!
+> A robot|🤖|Hello, robot! Beep boop!
+> An alien|👽|Hello, little alien!
+>> What color is the alien?|¿De qué color es el extraterrestre?
+>>> Green|🟢|A green alien! Just like me!
+>>> Purple|🟣|A purple alien! So funny!
+Can you jump on the moon?|¿Puedes saltar en la luna?
+> Yes|🦘|Jump, jump, jump! So high!
+> No|🚶|Okay! Let us walk slowly!
+Are you ready to go home?|¿Lista para volver a casa?
+> Yes|🏠|Home, sweet home!
+> No|🚀|One more trip! Whoosh!
+# 🏖️|En la playa
+We are at the beach! Is it sunny?|¡Estamos en la playa! ¿Hace sol?
+> Yes|☀️|Yes! What a sunny day!
+> No|☁️|Oh! I see a cloud!
+What do you want to do?|¿Qué quieres hacer?
+> Swim|🏊|Splash! The water is nice!
+> Build a castle|🏰|A sand castle! Great idea!
+> Find shells|🐚|Look! A pretty shell!
+Look! Something is in the water! What is it?|¡Mira! ¡Hay algo en el agua! ¿Qué es?
+> A fish|🐟|Hello, little fish!
+> A turtle|🐢|A sea turtle! It is slow!
+> A dolphin|🐬|A dolphin! It can jump!
+Do you want ice cream?|¿Quieres un helado?
+> Yes|🍦|Here you go! It is cold!
+>> What flavor do you like?|¿Qué sabor te gusta?
+>>> Vanilla|🍦|Vanilla! Yummy!
+>>> Strawberry|🍓|Strawberry! Pink and sweet!
+> No|💧|Okay! Drink some water!
+# 🐶|Mi mascota
+I have a new pet! What is it?|¡Tengo una mascota nueva! ¿Qué es?
+> A dog|🐶|Yes! Woof, woof!
+> A cat|🐱|Yes! Meow, meow!
+> A rabbit|🐰|Yes! Hop, hop, hop!
+Is my pet big or little?|¿Mi mascota es grande o pequeñita?
+> Big|🐘|Very big! It needs a big bed!
+> Little|🐭|So little! And so cute!
+My pet is hungry. What do I give it?|Mi mascota tiene hambre. ¿Qué le doy?
+> A carrot|🥕|Crunch, crunch! Thank you!
+> A fish|🐟|Mmm! Fish is good!
+> A cookie|🍪|Oops! Cookies are for people!
+Where does my pet sleep?|¿Dónde duerme mi mascota?
+> In a bed|🛏️|A soft bed! Good night!
+> In a box|📦|A cozy box! Good night!
+> On my head|🎩|Ha ha! On my head? So funny!
+# 🌧️|Está lloviendo
+Listen! It is raining! Do you like the rain?|¡Escucha! ¡Está lloviendo! ¿Te gusta la lluvia?
+> Yes|🌧️|Me too! Drip, drop, drip, drop!
+> No|☀️|I like the sun too!
+What do we need?|¿Qué necesitamos?
+> An umbrella|☂️|Yes! Open the umbrella!
+> Boots|👢|Yes! Big rain boots!
+> Sunglasses|🕶️|Ha ha! Not today!
+Look! A puddle! What do we do?|¡Mira! ¡Un charco! ¿Qué hacemos?
+> Jump|🤸|Splash! That is fun!
+> Walk|🚶|Tip toe, tip toe! Good!
+The rain stops. What is in the sky?|Ya no llueve. ¿Qué hay en el cielo?
+> A rainbow|🌈|A rainbow! So many colors!
+>> What color do you see?|¿Qué color ves?
+>>> Red|🔴|Yes! Red is at the top!
+>>> Purple|🟣|Yes! I see purple too!
+> A bird|🐦|Hello, bird! You can fly!
+# 😀|¿Cómo te sientes?
+How are you today?|¿Cómo estás hoy?
+> Happy|😀|Yay! I am happy too!
+> Sad|😢|Oh! Let us give Mom or Dad a hug!
+> Tired|😴|Let us rest a little!
+What makes you laugh?|¿Qué te hace reír?
+> Funny faces|🤪|Look at my funny face! Blah!
+> Tickles|🤗|Tickle, tickle! Ha ha ha!
+> Jokes|😂|I love jokes! Ha ha!
+Show me a happy face!|¡Muéstrame una cara feliz!
+> Look|😁|What a beautiful smile!
+> Not now|😐|Okay! Maybe later!
+Who gives the best hugs?|¿Quién da los mejores abrazos?
+> Mom|👩|Mom hugs are so warm!
+> Dad|👨|Dad hugs are so strong!
+> Grandma|👵|Grandma hugs are the best!
+# 🏫|En la escuela
+Let us play school! Who is the teacher?|¡Juguemos a la escuela! ¿Quién es la maestra?
+> Me|🙋|Hello, teacher! Good morning!
+> Pepe|🦜|I am the teacher! Sit down, please!
+What is in the bag?|¿Qué hay en el bulto?
+> A pencil|✏️|A pencil! Let us draw!
+> A book|📚|A book! Let us read!
+> A sandwich|🥪|A sandwich! Is it lunch time?
+What do you want to learn?|¿Qué quieres aprender?
+> Letters|🔤|A, B, C! Good job!
+> Numbers|🔢|One, two, three! Good job!
+> Songs|🎵|La la la! I love singing!
+Can we play outside?|¿Podemos jugar afuera?
+> Yes|🛝|Yay! To the slide!
+> No|🎨|Okay! Let us paint!
+# 🦸|Superhéroes
+I am Super Pepe! Who are you?|¡Soy Súper Pepe! ¿Quién eres tú?
+> Super Girl|🦸|Wow! You are so strong!
+> Super Cat|🐱|Super meow! Let us go!
+What is your power?|¿Cuál es tu poder?
+> I can fly|🕊️|Up, up in the sky!
+> I am strong|💪|You can lift a car!
+> I am fast|⚡|Zoom! You are so fast!
+Help! A cat is in the tree! What do we do?|¡Ayuda! ¡Hay un gato en el árbol! ¿Qué hacemos?
+> Fly up|🦅|Good idea! I have the cat!
+> Use a ladder|🪜|Step by step! We did it!
+> Call Dad|📞|Dad is here! Thank you, Dad!
+The cat is happy! What does it say?|¡El gato está feliz! ¿Qué dice?
+> Meow|🐱|Meow! That means thank you!
+> Woof|🐶|Ha ha! That is a dog!
+# 🧁|La panadería
+Welcome to my bakery! What do you want?|¡Bienvenida a mi panadería! ¿Qué quieres?
+> Bread|🍞|Here is warm bread!
+> A cookie|🍪|Here is a big cookie!
+> A cupcake|🧁|Here is a pink cupcake!
+How many do you want?|¿Cuántos quieres?
+> One|1️⃣|One for you! Here you are!
+> Two|2️⃣|Two for you! Here you are!
+> Ten|🔟|Ten? Wow! That is a lot!
+What do we say?|¿Qué decimos?
+> Thank you|🙏|You are welcome! So polite!
+> Please|😊|Please and thank you! Magic words!
+Is it yummy?|¿Está rico?
+> Yes|😋|I am so happy! Come back soon!
+> No|😝|Oh no! Try another one!
+# 🐮|En la granja
+Welcome to the farm! What animal do you hear? Moo!|¡Bienvenida a la granja! ¿Qué animal oyes? ¡Mu!
+> A cow|🐮|Yes! Good morning, cow!
+> A duck|🦆|The duck says quack!
+What does the cow give us?|¿Qué nos da la vaca?
+> Milk|🥛|Yes! Fresh milk!
+> Eggs|🥚|Ha ha! Eggs come from hens!
+What do you want to ride?|¿En qué te quieres montar?
+> A horse|🐴|Giddy up! Go, horse, go!
+> A tractor|🚜|Vroom! Big wheels!
+> A pig|🐷|Oink! That is so funny!
+The animals are sleepy. What do we say?|Los animales tienen sueño. ¿Qué decimos?
+> Good night|🌙|Good night, animals! Sweet dreams!
+> Wake up|⏰|Cock a doodle doo!
+# 🌳|En la selva
+We are in the jungle! What do you hear?|¡Estamos en la selva! ¿Qué oyes?
+> A monkey|🐵|Ooh ooh, ah ah! Hello, monkey!
+> A lion|🦁|Roar! Hello, lion!
+> A snake|🐍|Hiss! Do not touch the snake!
+Where is the sloth?|¿Dónde está el perezoso?
+> In the tree|🌴|Yes! It is very slow!
+> In the river|🏞️|Yes! Sloths can swim!
+What does the monkey want?|¿Qué quiere el mono?
+> A banana|🍌|Yum! The monkey says thank you!
+> A hat|👒|Ha ha! A monkey with a hat!
+Do we climb or do we walk?|¿Trepamos o caminamos?
+> Climb|🧗|Up, up, up! I can see everything!
+> Walk|🥾|Step, step, step! Look, a frog!
+# 🧚|Magia
+I have a magic wand! Do you want magic?|¡Tengo una varita mágica! ¿Quieres magia?
+> Yes|🪄|Abracadabra! Here we go!
+> No|🙈|Just a little magic! Poof!
+Turn me into something! What am I?|¡Conviérteme en algo! ¿Qué soy?
+> A frog|🐸|Ribbit! I am a frog!
+> A unicorn|🦄|Wow! I have a horn!
+> A cookie|🍪|Oh no! Do not eat me!
+Make it rain! What falls from the sky?|¡Haz que llueva! ¿Qué cae del cielo?
+> Candy|🍬|Candy rain! Open your hands!
+> Flowers|🌸|Flowers everywhere! So pretty!
+> Stars|✨|Stars! They sparkle!
+Say the magic word!|¡Di la palabra mágica!
+> Please|🪄|Please! That is real magic!
+> Abracadabra|🎩|Poof! I am a parrot again!
+# 🎨|A pintar
+Let us paint! What do we paint?|¡Vamos a pintar! ¿Qué pintamos?
+> A house|🏠|A house! With a big door!
+> A flower|🌷|A flower! It smells good!
+> A cat|🐈|A cat! With long whiskers!
+What color do we use?|¿Qué color usamos?
+> Red|🔴|Red! Like an apple!
+> Blue|🔵|Blue! Like the sea!
+> Green|🟢|Green! Like Pepe!
+Oops! I have paint on my nose! Is it funny?|¡Ups! ¡Tengo pintura en la nariz! ¿Es chistoso?
+> Yes|😂|Ha ha! You have paint too!
+> No|🧼|Okay! I will wash my nose!
+The painting is ready! Who gets it?|¡La pintura está lista! ¿Para quién es?
+> Mom|👩|Mom will love it!
+> Dad|👨|Dad will love it!
+> Me|🙋|It is yours! Put it on the wall!
+# 🎵|Hora de cantar
+Let us make music! What do you play?|¡Hagamos música! ¿Qué tocas?
+> The drum|🥁|Boom, boom, boom!
+> The piano|🎹|Pling, pling, pling!
+> The guitar|🎸|Strum, strum, strum!
+Do we sing loud or quiet?|¿Cantamos fuerte o bajito?
+> Loud|📢|La la la! So loud!
+> Quiet|🤫|La la la. So quiet.
+Clap your hands! Can you do it?|¡Aplaude! ¿Puedes hacerlo?
+> Yes|👏|Clap, clap, clap! Great!
+> No|🦶|Then stomp your feet!
+Who is listening?|¿Quién está escuchando?
+> A bird|🐦|Tweet! The bird sings too!
+> My family|👨‍👩‍👧|They say: bravo!
+# 🛁|A bañarse
+It is bath time! Is the water warm?|¡Hora del baño! ¿El agua está tibia?
+> Yes|🛁|Perfect! Jump in!
+> No|🥶|Brr! More warm water, please!
+What do we wash first?|¿Qué lavamos primero?
+> My hair|💇|Bubbles on your hair!
+> My feet|🦶|Tickle, tickle! Clean feet!
+> My hands|🙌|Rub, rub, rub! Clean hands!
+Who is in the bath with us?|¿Quién está en la tina con nosotros?
+> A duck|🦆|Quack, quack! Hello, ducky!
+> A boat|⛵|Toot, toot! Here is the boat!
+All clean! What do we need?|¡Todo limpio! ¿Qué necesitamos?
+> A towel|🧖|A soft, warm towel!
+> Pajamas|👚|Cozy pajamas! So soft!
+# 🌙|A dormir
+I am sleepy. Are you sleepy too?|Tengo sueño. ¿Tú también?
+> Yes|😴|Let us get ready for bed!
+> No|😃|Then let us tell a story!
+What do we do before bed?|¿Qué hacemos antes de dormir?
+> Brush my teeth|🪥|Brush, brush, brush! Shiny teeth!
+> Read a book|📖|Once upon a time!
+> Hug Mom|🤗|A big, warm hug!
+What do you see in the sky?|¿Qué ves en el cielo?
+> The moon|🌙|Good night, moon!
+> A star|⭐|Good night, little star!
+What do you want to dream about?|¿Con qué quieres soñar?
+> Unicorns|🦄|Sweet dreams with unicorns!
+> Candy|🍭|Sweet dreams in candy land!
+> Pepe|🦜|Aww! Sweet dreams, my friend!
+# 👗|Me visto
+Good morning! What do you wear today?|¡Buenos días! ¿Qué te pones hoy?
+> A dress|👗|A dress! You look lovely!
+> Pants|👖|Pants! Good for playing!
+> Pajamas|🩳|Ha ha! A pajama day!
+What is on your feet?|¿Qué llevas en los pies?
+> Shoes|👟|Shoes! Tie them well!
+> Socks|🧦|Socks! Warm and soft!
+> Nothing|👣|I see your little toes!
+It is cold! What do you need?|¡Hace frío! ¿Qué necesitas?
+> A coat|🧥|A warm coat! Good!
+> A hat|🎩|A hat! Very elegant!
+> Gloves|🧤|Gloves for your hands!
+Do I need shoes too?|¿Yo también necesito zapatos?
+> Yes|👞|Tap, tap, tap! I like them!
+> No|🦜|You are right! I am a bird!
+# 🚗|De viaje
+Let us go on a trip! How do we go?|¡Vamos de viaje! ¿Cómo vamos?
+> By car|🚗|Beep, beep! Wear your seat belt!
+> By train|🚂|Choo, choo! All aboard!
+> By plane|✈️|Zoom! We are in the clouds!
+Where do we go?|¿Adónde vamos?
+> The beach|🏖️|The beach! Sand and sun!
+> The mountain|⛰️|The mountain! So high!
+> The zoo|🦓|The zoo! Hello, zebra!
+What do we eat on the trip?|¿Qué comemos en el viaje?
+> An apple|🍎|An apple! Crunch!
+> A sandwich|🥪|A sandwich! Yummy!
+Are we there yet?|¿Ya llegamos?
+> Yes|🎉|Hooray! We are here!
+> No|🎶|Then let us sing a song!
+# 🏴‍☠️|El tesoro pirata
+Ahoy! I am Captain Pepe! Are you a pirate?|¡Ahoy! ¡Soy el capitán Pepe! ¿Eres pirata?
+> Yes|🏴‍☠️|Welcome to my ship!
+> No|🧜|A mermaid? Welcome!
+I have a map! Where do we go?|¡Tengo un mapa! ¿Adónde vamos?
+> The island|🏝️|To the island! Sail away!
+> The cave|🕳️|The cave is dark! Take a light!
+We find a box! What is inside?|¡Encontramos una caja! ¿Qué hay adentro?
+> Gold|🪙|Gold! We are rich!
+> A cookie|🍪|A pirate cookie! Yum!
+> A crab|🦀|Ouch! A little crab!
+Do we share the treasure?|¿Compartimos el tesoro?
+> Yes|🤝|Yes! Friends share!
+> No|😅|Come on! One for you, one for me!
+# 🏥|La doctora
+Doctor, doctor! My teddy is sick! Can you help?|¡Doctora, doctora! ¡Mi osito está enfermo! ¿Me ayudas?
+> Yes|👩‍⚕️|Thank you, doctor!
+> No|🧸|Please! Teddy needs you!
+Where does it hurt?|¿Dónde le duele?
+> The tummy|🫃|Too many cookies, Teddy!
+> The head|🤕|Poor Teddy! He needs rest!
+> The foot|🦶|Poor little foot!
+What does Teddy need?|¿Qué necesita el osito?
+> A hug|🤗|Yes! A big hug!
+> Some sleep|😴|Shh! Teddy is sleeping!
+> Some soup|🍲|Warm soup! Mmm!
+Is Teddy better now?|¿Ya está mejor el osito?
+> Yes|😀|Hooray! You are a great doctor!
+> No|💛|One more hug, please!
+# 🛒|En el supermercado
+Let us go shopping! What do we buy?|¡Vamos de compras! ¿Qué compramos?
+> Fruit|🍇|Fruit is good for you!
+>> What fruit do you want?|¿Qué fruta quieres?
+>>> Apple|🍎|A red apple! Crunch!
+>>> Grapes|🍇|Purple grapes! So sweet!
+> Milk|🥛|Milk! It is cold!
+> Bread|🥖|Bread! It smells good!
+Is the bag heavy?|¿La bolsa pesa mucho?
+> Yes|🏋️|I will help you!
+> No|🪶|You are very strong!
+Do we need carrots?|¿Necesitamos zanahorias?
+> Yes|🥕|Carrots! For the rabbit!
+> No|🍅|Okay! Maybe tomatoes!
+What do we say to the lady?|¿Qué le decimos a la señora?
+> Thank you|😊|You are welcome! Bye bye!
+> Goodbye|👋|Goodbye! See you soon!
+# 🦋|En el jardín
+Look at the garden! What do you see?|¡Mira el jardín! ¿Qué ves?
+> A butterfly|🦋|A butterfly! It can fly!
+> A bee|🐝|Buzz, buzz! It makes honey!
+> A snail|🐌|A snail! It is so slow!
+What do the plants need?|¿Qué necesitan las plantas?
+> Water|💧|Yes! Water for the plants!
+> Sun|☀️|Yes! Sun for the plants!
+> Milk|🥛|Ha ha! Plants drink water!
+Smell the flower! Is it nice?|¡Huele la flor! ¿Huele rico?
+> Yes|🌹|Mmm! It smells so good!
+> No|🤧|Achoo! Bless you!
+What do we plant?|¿Qué sembramos?
+> A tree|🌳|A little tree! It will be big!
+> A sunflower|🌻|A sunflower! So tall!
+# 🐘|En el zoológico
+We are at the zoo! Who do we visit first?|¡Estamos en el zoológico! ¿A quién visitamos primero?
+> The elephant|🐘|Hello, elephant! What a long nose!
+> The giraffe|🦒|Hello, giraffe! What a long neck!
+> The penguin|🐧|Hello, penguin! You walk so funny!
+Which animal is fast?|¿Qué animal es rápido?
+> The tiger|🐯|Yes! The tiger runs fast!
+> The turtle|🐢|Ha ha! The turtle is slow!
+The bear is sleeping. What do we do?|El oso está durmiendo. ¿Qué hacemos?
+> Be quiet|🤫|Shh! Good idea!
+> Say hello|👋|Shh! Hello, bear!
+Which animal do you want to be?|¿Qué animal quieres ser?
+> A lion|🦁|Roar! The queen of the zoo!
+> A monkey|🐒|Swing, swing, swing!
+> A parrot|🦜|Yay! Just like me!
+# ⛄|En la nieve
+Brr! It is snowing! Do you like snow?|¡Brr! ¡Está nevando! ¿Te gusta la nieve?
+> Yes|❄️|Me too! It is so white!
+> No|🔥|Let us sit by the fire!
+Let us make a snowman! What is his nose?|¡Hagamos un muñeco de nieve! ¿Qué le ponemos de nariz?
+> A carrot|🥕|Perfect! A carrot nose!
+> A banana|🍌|Ha ha! A banana nose!
+What does the snowman wear?|¿Qué se pone el muñeco de nieve?
+> A scarf|🧣|A warm scarf! Very nice!
+> A hat|🎩|A tall hat! Very elegant!
+> A swimsuit|🩱|Ha ha! In the snow?
+Do you want hot chocolate?|¿Quieres chocolate caliente?
+> Yes|☕|Careful! It is hot! Yum!
+> No|🥛|Okay! Warm milk for you!
+# 🎄|Navidad
+Merry Christmas! Do you see the tree?|¡Feliz Navidad! ¿Ves el árbol?
+> Yes|🎄|It is so big and green!
+> No|👀|Look! It is behind you!
+What do we put on the tree?|¿Qué ponemos en el árbol?
+> A star|⭐|A star at the top!
+> Lights|💡|Lights! Red, green and blue!
+> A banana|🍌|Ha ha! A banana tree!
+What is in the big box?|¿Qué hay en la caja grande?
+> A bike|🚲|A bike! Ring, ring!
+> A teddy bear|🧸|A teddy bear! So soft!
+> A puppy|🐶|A puppy! Woof, woof!
+What do you give your family?|¿Qué le das a tu familia?
+> A hug|🤗|That is the best present!
+> A card|💌|A card! With a big heart!
+# 🏠|Mi casa
+Welcome to my house! Can you knock on the door?|¡Bienvenida a mi casa! ¿Puedes tocar la puerta?
+> Knock knock|🚪|Who is there? Come in!
+> Hello|👋|Hello, hello! Come in!
+Where do we go?|¿Adónde vamos?
+> The kitchen|🍳|The kitchen! It smells good!
+> The bedroom|🛏️|The bedroom! Jump on the bed!
+> The garden|🌼|The garden! Look, flowers!
+I lost my hat! Where is it?|¡Perdí mi sombrero! ¿Dónde está?
+> Under the bed|🛏️|Yes! Thank you! It is dusty!
+> On your head|🎩|Oh! It is on my head! Ha ha!
+Do you want some juice?|¿Quieres jugo?
+> Yes|🧃|Here is your orange juice!
+> No|💧|Okay! Here is some water!
+# ⚽|A jugar pelota
+Let us play ball! Are you ready?|¡Juguemos pelota! ¿Estás lista?
+> Yes|⚽|Here comes the ball! Kick!
+> No|👟|Put on your shoes first!
+What do you do with the ball?|¿Qué haces con la pelota?
+> Kick it|🦵|Kick! Goal! You did it!
+> Throw it|🤾|Throw! So far!
+> Catch it|🤲|Catch! Good hands!
+Who is on our team?|¿Quién está en nuestro equipo?
+> Dad|👨|Dad is very fast!
+> The dog|🐕|The dog has the ball! Ha ha!
+Are you thirsty?|¿Tienes sed?
+> Yes|💧|Drink some water! Good!
+> No|🏃|Then let us run again!
+# 🧜|Bajo el mar
+Splash! We are under the sea! Who lives here?|¡Splash! ¡Estamos bajo el mar! ¿Quién vive aquí?
+> An octopus|🐙|Hello! Eight arms! Wow!
+> A mermaid|🧜‍♀️|Hello, mermaid! Nice tail!
+> A shark|🦈|A shark! But he is friendly!
+The octopus wants to play. What do we play?|El pulpo quiere jugar. ¿A qué jugamos?
+> Hide and seek|🙈|One, two, three! Where are you?
+> Tag|🏃|You are it! Swim, swim!
+What color is the fish?|¿De qué color es el pez?
+> Orange|🟠|An orange fish! So bright!
+> Blue|🔵|A blue fish! Like the water!
+Can you make bubbles?|¿Puedes hacer burbujas?
+> Yes|🫧|Blub, blub, blub! Pop!
+> No|💨|Watch me! Blub, blub!
+# 🤖|El robot
+Beep boop! I am a robot! What is your name for me?|¡Bip bup! ¡Soy un robot! ¿Qué nombre me pones?
+> Beep|🤖|I am Beep! Nice to meet you!
+> Max|⚙️|I am Max! Nice to meet you!
+> Banana|🍌|Robot Banana! Ha ha!
+Push my button! What color?|¡Aprieta mi botón! ¿De qué color?
+> Red|🔴|Red! I dance! Beep, beep!
+> Green|🟢|Green! I jump! Boing!
+> Blue|🔵|Blue! I sing! La la la!
+What can I do for you?|¿Qué puedo hacer por ti?
+> Clean my room|🧹|Clean, clean, clean! All done!
+> Make a cake|🍰|Mix, mix, mix! Cake is ready!
+> Tell a joke|😂|What is orange and sounds like a parrot? A carrot!
+My battery is low. What do I need?|Se me acaba la batería. ¿Qué necesito?
+> Energy|🔋|Zap! Thank you! I am strong!
+> A nap|😴|Good night! Zzz!
+# 🎈|En el parque
+We are at the park! What do you want to play on?|¡Estamos en el parque! ¿En qué quieres jugar?
+> The slide|🛝|Wheee! Down we go!
+> The swing|🎠|Up and down! Up and down!
+> The grass|🌱|Let us roll on the grass!
+I have a balloon! What color is it?|¡Tengo un globo! ¿De qué color es?
+> Red|🎈|A red balloon! Hold it tight!
+> Yellow|🟡|A yellow balloon! Like the sun!
+Oh no! The balloon flies away! Are you sad?|¡Ay no! ¡El globo se fue volando! ¿Estás triste?
+> Yes|😢|Do not worry! I will get it!
+> No|👋|Bye bye, balloon!
+A new friend is here! What do we say?|¡Llegó una amiga nueva! ¿Qué le decimos?
+> Hello|👋|Hello! Do you want to play?
+> Let us play|🤝|Yay! We are all friends!
+# 🍎|Frutas locas
+I am a hungry parrot! What fruit do you have?|¡Soy un loro con hambre! ¿Qué fruta tienes?
+> Mango|🥭|Mango! Sweet and yellow!
+> Pineapple|🍍|Pineapple! It has a crown!
+> Watermelon|🍉|Watermelon! Red and juicy!
+Is a lemon sweet or sour?|¿El limón es dulce o ácido?
+> Sour|🍋|Yes! So sour! Look at my face!
+> Sweet|🍬|Try it! Oh! It is sour!
+What do we make with the fruit?|¿Qué hacemos con la fruta?
+> Juice|🧃|Mix, mix, mix! Fresh juice!
+> Salad|🥗|A fruit salad! So many colors!
+Do you eat fruit every day?|¿Comes fruta todos los días?
+> Yes|💪|Great! You are strong and healthy!
+> No|🍎|Try one today! It is yummy!
+# 🧱|A construir
+I have many blocks! What do we build?|¡Tengo muchos bloques! ¿Qué construimos?
+> A tower|🗼|A tower! Up, up, up!
+> A house|🏡|A little house! For whom?
+>> Who lives in the house?|¿Quién vive en la casa?
+>>> A mouse|🐭|A mouse in the house! Ha ha!
+>>> A bear|🐻|A bear! We need a bigger door!
+> A bridge|🌉|A bridge! For the cars!
+Is it tall or short?|¿Es alto o bajito?
+> Tall|🦒|Very tall! Like a giraffe!
+> Short|🐜|Very short! Like an ant!
+Oh no! It falls down! What do we do?|¡Ay no! ¡Se cae! ¿Qué hacemos?
+> Try again|💪|Yes! We never give up!
+> Laugh|😂|Ha ha ha! Boom! Crash!
+Do we clean up now?|¿Recogemos ahora?
+> Yes|🧺|Blocks in the box! Great job!
+> No|🧱|Five more minutes! Okay!
+# 🐞|Bichitos
+Shh! I see a little bug! What is it?|¡Shh! ¡Veo un bichito! ¿Qué es?
+> A ladybug|🐞|A ladybug! Red and black!
+> An ant|🐜|An ant! It works so hard!
+> A spider|🕷️|A spider! It makes a web!
+How many legs does the ant have?|¿Cuántas patas tiene la hormiga?
+> Six|6️⃣|Yes! Six little legs!
+> Two|2️⃣|Look again! It has six!
+Are you afraid of bugs?|¿Te dan miedo los bichos?
+> Yes|🫣|It is okay! They are so small!
+> No|💪|You are very brave!
+Where does the bug go?|¿Adónde va el bichito?
+> Home|🏠|Bye bye, little bug!
+> The flower|🌸|It likes the pink flower!
+# 📚|Un cuento
+Story time! Who is in our story?|¡Hora del cuento! ¿Quién está en nuestro cuento?
+> A bear|🐻|Once upon a time, there was a bear!
+> A girl|👧|Once upon a time, there was a girl!
+> A mouse|🐭|Once upon a time, there was a mouse!
+Where do they go?|¿Adónde van?
+> The forest|🌲|Into the green forest!
+> The river|🏞️|To the blue river!
+They meet someone! Who is it?|¡Se encuentran a alguien! ¿Quién es?
+> A fox|🦊|A clever fox! Hello!
+> An owl|🦉|A wise owl! Hoo, hoo!
+> Pepe|🦜|Me! I am in the story! Yay!
+How does the story end?|¿Cómo termina el cuento?
+> A party|🎉|With a big party! The end!
+> A nap|😴|With a long nap! The end!
+> A hug|🤗|With a big hug! The end!
+# 🤔|Adivinanzas
+Guess! It is yellow and monkeys love it!|¡Adivina! ¡Es amarillo y a los monos les encanta!
+> Banana|🍌|Yes! A banana! So smart!
+> Cheese|🧀|Hmm! Mice love cheese! It is a banana!
+Guess! It has a long nose and big ears!|¡Adivina! ¡Tiene la nariz larga y las orejas grandes!
+> Elephant|🐘|Yes! An elephant!
+> Cat|🐱|Cats have small noses! It is an elephant!
+Guess! It is round and you can kick it!|¡Adivina! ¡Es redonda y la puedes patear!
+> A ball|⚽|Yes! A ball! Goal!
+> The moon|🌕|Ha ha! Too far! It is a ball!
+Last one! It is green, it talks, and it has wings!|¡La última! ¡Es verde, habla y tiene alas!
+> Pepe|🦜|Yes! It is me! Hooray!
+> Frog|🐸|Ribbit! No! It is me, Pepe!
+# 🍳|El desayuno
+Good morning! Breakfast time! What do you eat?|¡Buenos días! ¡A desayunar! ¿Qué comes?
+> Eggs|🍳|Eggs! Crack, crack!
+> Pancakes|🥞|Pancakes! With honey!
+> Rice and beans|🍛|Rice and beans! So yummy!
+What do you drink?|¿Qué tomas?
+> Milk|🥛|Milk! Strong bones!
+> Juice|🧃|Juice! Sweet and fresh!
+> Coffee|☕|Ha ha! Coffee is for Mom and Dad!
+What do we do before we eat?|¿Qué hacemos antes de comer?
+> Wash hands|🧼|Yes! Clean hands!
+> Dance|💃|Ha ha! Dance, then wash your hands!
+Are you full?|¿Ya te llenaste?
+> Yes|😌|Good! Time to play!
+> No|😋|One more bite! Yum!
+# 💃|A moverse
+Let us move! Can you jump?|¡A moverse! ¿Puedes saltar?
+> Yes|🤸|Jump! One, two, three!
+> No|👏|Okay! Clap your hands!
+Move like an animal! Which one?|¡Muévete como un animal! ¿Cuál?
+> A rabbit|🐰|Hop, hop, hop!
+> A snake|🐍|Hiss! Slide on the floor!
+> A bird|🐦|Flap your wings! Fly!
+Fast or slow?|¿Rápido o despacio?
+> Fast|🐆|Go, go, go! So fast!
+> Slow|🐢|Slow, slow, like a turtle!
+Now freeze! Did you stop?|¡Ahora quieta! ¿Te detuviste?
+> Yes|🧊|Wow! You are a statue!
+> No|😂|Ha ha! You are still moving!

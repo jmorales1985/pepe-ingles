@@ -9,7 +9,11 @@ from piper import PiperVoice, SynthesisConfig
 phrases, out, models = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
 k = models + '/kokoro-multi-lang-v1_0/'
 # Words missing from the English lexicon would be skipped silently
-EXTRA = {'amanda': 'ə m ˈ æ n d ə', 'donut': 'd ˈ O n ˌ ʌ t', 'dogs': 'd ˈ ɔ ɡ z'}
+EXTRA = {'amanda': 'ə m ˈ æ n d ə', 'donut': 'd ˈ O n ˌ ʌ t', 'dogs': 'd ˈ ɔ ɡ z',
+    'achoo': 'ə ʧ ˈ u', 'animals': 'ˈ æ n ə m ə l z', 'blub': 'b l ˈ ʌ b', 'brr': 'b ɹ ˈ ɜ ɹ', 'carrots': 'k ˈ æ ɹ ə t s', 'choo': 'ʧ ˈ u', 'doo': 'd ˈ u',
+    'gets': 'ɡ ˈ ɛ t s', 'hoo': 'h ˈ u', 'makes': 'm ˈ A k s', 'minutes': 'm ˈ ɪ n ə t s', 'pajama': 'p ə ʤ ˈ ɑ m ə', 'pancakes': 'p ˈ æ n k ˌ A k s',
+    'parrots': 'p ˈ æ ɹ ə t s', 'pepe': 'p ˈ ɛ p A', 'pling': 'p l ˈ ɪ ŋ', 'shh': 'ʃ', 'sloths': 's l ˈ ɔ θ s', 'unicorns': 'j ˈ u n ɪ k ˌ ɔ ɹ n z',
+    'wants': 'w ˈ ɑ n t s', 'wheee': 'w ˈ i', 'zzz': 'z z z'}
 lex = open(k + 'lexicon-us-en.txt', encoding='utf-8').read()
 with open(k + 'lexicon-us-en.txt', 'a', encoding='utf-8') as f:
     for w, ph in EXTRA.items():

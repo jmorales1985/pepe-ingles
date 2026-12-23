@@ -62,8 +62,8 @@ Uso libre educativo. Los emojis son del sistema operativo de cada dispositivo.
 - El progreso se guarda en `localStorage`, solo en el dispositivo.
 - La página se carga primero de la red, así que las versiones nuevas aparecen al recargar.
 
-## Voz e IA (v13)
+## Voz y charlas (v14)
 
 - `audio/`: frases grabadas de Pepe. Se regeneran con `tools/voces.py` si cambian los textos.
-- `api/pepe.mjs`: función de Vercel para la conversación libre. Usa AI Gateway con el token OIDC del proyecto, sin llaves en el repo.
-- La IA viene apagada. Se activa en ⚙️ y tiene su botón **Probar conexión**.
+- `tools/charlas.txt`: las 40 charlas con guion (pregunta, opciones y respuesta de Pepe). Van incrustadas en `index.html`.
+- El juego no usa IA en línea ni servidor.
