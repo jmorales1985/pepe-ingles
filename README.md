@@ -52,3 +52,12 @@ icons/            # íconos de la app
 ## 📄 Licencia
 
 Uso libre educativo. Los emojis son del sistema operativo de cada dispositivo.
+
+## Novedades v12
+
+- Camino de 12 lecciones guiadas y 6 charlas con guion (`TALK` en `index.html`).
+- Repaso espaciado: cada palabra sube o baja de nivel y vuelve cuando toca.
+- Estrellas guardadas, ropa para Pepe y álbum de stickers.
+- Zona de papás (⚙️): progreso, palabras difíciles y ajustes.
+- El progreso se guarda en `localStorage`, solo en el dispositivo.
+- La página se carga primero de la red, así que las versiones nuevas aparecen al recargar.

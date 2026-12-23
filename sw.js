@@ -1,5 +1,5 @@
 /* Pepe habla inglés — service worker */
-const CACHE = 'pepe-ingles-v11';
+const CACHE = 'pepe-ingles-v12';
 const SHELL = [
   './',
   './index.html',
@@ -35,6 +35,17 @@ self.addEventListener('fetch', (e) => {
           hit || fetch(req).then((res) => { cache.put(req, res.clone()); return res; })
         )
       )
+    );
+    return;
+  }
+
+  // The page itself: network-first, so a new deploy shows up right away; cache when offline
+  if (req.mode === 'navigate') {
+    e.respondWith(
+      fetch(req, { cache: 'no-cache' }).then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('./index.html', copy)); }
+        return res;
+      }).catch(() => caches.match('./index.html'))
     );
     return;
   }
