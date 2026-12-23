@@ -25,7 +25,7 @@ es = PiperVoice.load(models + '/vits-piper-es_MX-claude-high/es_MX-claude-high.o
 # (voice, speed) that sounded clearest for some isolated words, checked with Whisper
 PICK = {'Elephant': (2, .9), 'Monkey': (2, .9), 'Yellow': (2, .9), 'Eight': (2, 1), 'Egg': (2, 1), 'Eyes': (2, .9), 'Mouth': (1, .8),
         'Foot': (2, 1), 'Tooth': (3, .9), 'Hair': (2, .7), 'Penguin': (2, .7), 'Moon': (2, 1), 'Whale': (3, .9)}
-PITCH = 1.08  # slightly higher, like a small parrot
+PITCH = 1.25  # a little girl's voice: recorded slower, then sped up, so there is no stretching noise
 
 def norm(x):
     x = np.asarray(x, np.float32); on = np.where(np.abs(x) > 0.004)[0]
@@ -38,9 +38,9 @@ for lang, text, name in phrases:
     if os.path.exists(f'{out}/{name}.mp3'): continue
     if lang == 'en':
         t = text if text[-1] in '.!?' else text + '!'  # isolated words come out cleaner as exclamations
-        sid, speed = PICK.get(text, (2, 0.8 if len(text) < 14 else 0.9)); a = en.generate(t, sid=sid, speed=speed); x, sr = a.samples, a.sample_rate
+        sid, speed = PICK.get(text, (2, 0.8 if len(text) < 14 else 0.9)); a = en.generate(t, sid=sid, speed=speed / PITCH); x, sr = a.samples, a.sample_rate
     else:
-        ch = list(es.synthesize(text, SynthesisConfig(length_scale=1.05))); x, sr = np.concatenate([c.audio_float_array for c in ch]), ch[0].sample_rate
+        ch = list(es.synthesize(text, SynthesisConfig(length_scale=1.05 * PITCH))); x, sr = np.concatenate([c.audio_float_array for c in ch]), ch[0].sample_rate
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-',
-        '-af', f'asetrate={int(sr * PITCH)},atempo={1 / PITCH:.4f},aresample=24000,adelay=60,apad=pad_dur=0.08', '-b:a', '56k', f'{out}/{name}.mp3'],
+        '-af', f'asetrate={int(sr * PITCH)},aresample=24000,adelay=60,apad=pad_dur=0.08', '-b:a', '56k', f'{out}/{name}.mp3'],
         input=norm(x).astype(np.float32).tobytes(), check=True)

@@ -1,6 +1,6 @@
 /* Pepe habla inglés — service worker */
-const CACHE = 'pepe-ingles-v14';
-const VOICE = 'pepe-voz-1';   // recorded clips survive app updates
+const CACHE = 'pepe-ingles-v15';
+const VOICE = 'pepe-voz-2';   // recorded clips survive app updates
 const SHELL = [
   './',
   './index.html',
