@@ -261,27 +261,6 @@
   }
 
   /* ===== PEPE 2.0 ===== */
-  .pepe{display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 10px 8px rgba(28,58,51,.22));}
-  .pepe .all{transform-origin:110px 240px; animation:pBreath 3.2s ease-in-out infinite;}
-  .pepe .head{transform-origin:110px 130px; transition:transform .3s ease;}
-  .pepe .lids{transform-origin:110px 80px; animation:pBlink 4.6s linear infinite;}
-  .pepe .jaw{transform:translateY(-9px);}
-  .pepe .wl{transform-origin:58px 136px;} .pepe .wr{transform-origin:162px 136px;}
-  .pepe .wl,.pepe .wr{transition:transform .3s ease;}
-  .pepe.talking .jaw{animation:pJaw .26s ease-in-out infinite;}
-  .pepe.talking .head{animation:pNod 1.1s ease-in-out infinite;}
-  .pepe.listening .head{transform:rotate(-9deg);}
-  .pepe.listening .wr{transform:rotate(-128deg);}
-  .pepe.happy .all{animation:pJump .5s ease-in-out 3;}
-  .pepe.happy .wl{animation:pFlapL .2s ease-in-out infinite;} .pepe.happy .wr{animation:pFlapR .2s ease-in-out infinite;}
-  .pepe.oops .head{transform:rotate(8deg) translateY(4px);}
-  @keyframes pBreath{50%{transform:scale(1.015,.985)}}
-  @keyframes pBlink{0%,94%,100%{transform:scaleY(1)} 97%{transform:scaleY(.08)}}
-  @keyframes pJaw{0%,100%{transform:translateY(-8px)} 50%{transform:translateY(3px)}}
-  @keyframes pNod{0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(3deg)}}
-  @keyframes pJump{50%{transform:translateY(-20px) scale(1.02)}}
-  @keyframes pFlapL{50%{transform:rotate(62deg)}} @keyframes pFlapR{50%{transform:rotate(-62deg)}}
-
   .icon-btn{border:none; background:var(--cream); width:48px; height:48px; border-radius:50%; font-size:1.35rem; box-shadow:var(--shadow); cursor:pointer;}
   .top-right{display:flex; gap:10px; align-items:center;}
   body:not(.at-home) #parentBtn{display:none;}
@@ -317,8 +296,6 @@
 
   /* lesson player */
   #play .qbar{margin:2px 2px 8px; flex:none;}
-  .pl-stage{display:flex; align-items:center; gap:8px; min-height:140px;}
-  .pl-pepe{width:clamp(112px,31vw,200px); flex:none;}
   .bubble{position:relative; flex:1; min-width:0; background:#fff; border-radius:26px; padding:14px 16px; box-shadow:var(--shadow-soft); min-height:84px;
     display:flex; flex-direction:column; justify-content:center; cursor:pointer;}
   .bubble::before{content:''; position:absolute; left:-13px; top:50%; margin-top:-11px; border:11px solid transparent; border-right-color:#fff; border-left:0; border-right-width:15px;}
@@ -382,9 +359,100 @@
   .par p{margin-top:6px;} .par summary{font-weight:700; cursor:pointer; padding:6px 0;}
   .done-chat{font-size:7rem; text-align:center; line-height:1.1; animation:pop .5s ease;} .done-chat span{display:block; font:700 2rem var(--display);}
   .surprise{margin-bottom:16px;} #chats .slot{min-height:122px; padding:8px 4px; line-height:1.15;} #chats .st{height:1em; font-size:.8rem;}
+
+  /* ===== PEPE 3.0: stage ===== */
+  .sky-deco{display:none;}
+  #scene{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;} #scene svg{width:100%; height:100%; display:block;}
+  #scene.in{animation:scIn .6s ease;} @keyframes scIn{from{opacity:0; transform:scale(1.08)}}
+  .sc-drift{animation:scDrift 70s linear infinite;} @keyframes scDrift{0%{transform:translateX(0)} 50%{transform:translateX(140px)} 100%{transform:translateX(0)}}
+  .sc-sway{animation:scSway 4.5s ease-in-out infinite;} @keyframes scSway{0%,100%{transform:rotate(-2.5deg)} 50%{transform:rotate(3deg)}}
+  .sc-twinkle{animation:scTw 2.6s ease-in-out infinite;} @keyframes scTw{50%{opacity:.25}}
+  .sc-spin{animation:scSpin 40s linear infinite;} @keyframes scSpin{to{transform:rotate(360deg)}}
+  .sc-swim{animation:scSwim 20s linear infinite;} @keyframes scSwim{from{transform:translateX(-90px)} to{transform:translateX(700px)}}
+  .sc-bubble{animation:scBub 9s linear infinite;} @keyframes scBub{to{transform:translate(20px,-1050px)}}
+  .sc-snow{animation:scSnow 9s linear infinite;} @keyframes scSnow{to{transform:translate(40px,1060px)}}
+  .sc-float{animation:scFl 5s ease-in-out infinite;} @keyframes scFl{50%{transform:translateY(-26px)}}
+  .sc-wave{animation:scWv 4s ease-in-out infinite;} @keyframes scWv{50%{transform:translateX(34px)}}
+  .sc-swing{animation:scSg 2.8s ease-in-out infinite;} @keyframes scSg{0%,100%{transform:rotate(-13deg)} 50%{transform:rotate(13deg)}}
+  .sc-ray{animation:scTw 6s ease-in-out infinite;} .sc-road{animation:scRd 1s linear infinite;} @keyframes scRd{to{stroke-dashoffset:-80}}
+
+  .pepe{display:block; width:100%; height:100%; overflow:visible;}
+  .pepe g,.pepe path{transform-box:view-box;}
+  .pepe .all{transform-origin:110px 250px; animation:pBreath 2.8s ease-in-out infinite;}
+  .pepe .head{transform-origin:110px 136px; animation:pIdle 6s ease-in-out infinite; transition:transform .3s ease;}
+  .pepe .crest{transform-origin:110px 34px; animation:scSway 2.6s ease-in-out infinite;}
+  .pepe .tail{transform-origin:110px 206px; animation:pTail 2.2s ease-in-out infinite;}
+  .pepe .eyes{transform-origin:110px 78px; animation:pBlink 4.6s linear infinite;}
+  .pepe .pupils,.pepe .brows,.pepe .bl,.pepe .br{transition:transform .25s ease;}
+  .pepe .joy{opacity:0;} .pepe .jaw{transform:translateY(-12px);}
+  .pepe .wl{transform-origin:62px 136px; transition:transform .3s ease;} .pepe .wr{transform-origin:158px 136px; transition:transform .3s ease;}
+  .pepe .shadow{transform-origin:110px 256px;}
+  .pepe.talking .jaw{animation:pJaw .24s ease-in-out infinite;} .pepe.talking .head{animation:pNod 1s ease-in-out infinite;}
+  .pepe.talking .wl{animation:pTalkL 1.5s ease-in-out infinite;} .pepe.talking .wr{animation:pTalkR 1.9s ease-in-out infinite;}
+  .pepe.listening .head{animation:pListen 2s ease-in-out infinite;} .pepe.listening .wr{transform:translate(12px,-4px) rotate(-116deg);} .pepe.listening .brows{transform:translateY(-9px);} .pepe.listening .pupils{transform:translateY(3px) scale(1);}
+  .pepe.happy .all{animation:pJump .52s cubic-bezier(.3,.6,.4,1) infinite;} .pepe.happy .shadow{animation:pSh .52s ease infinite;} .pepe.happy .eyes{opacity:0; animation:none;} .pepe.happy .joy{opacity:1;}
+  .pepe.happy .wl{animation:pFlapL .18s ease-in-out infinite;} .pepe.happy .wr{animation:pFlapR .18s ease-in-out infinite;} .pepe.happy .jaw{transform:translateY(2px);}
+  .pepe.oops .head{animation:none; transform:rotate(9deg) translateY(5px);} .pepe.oops .bl{transform:rotate(-14deg) translateY(4px); transform-origin:80px 44px;} .pepe.oops .br{transform:rotate(14deg) translateY(4px); transform-origin:140px 44px;}
+  .pepe.wave .wr{animation:pWave .42s ease-in-out infinite alternate;} .pepe.wave .head{animation:none; transform:rotate(-6deg);}
+  .pepe.dance .all{animation:pDance .7s ease-in-out infinite;} .pepe.dance .wl{transform:rotate(50deg);} .pepe.dance .wr{transform:rotate(-50deg);}
+  .pepe.look .pupils{animation:pLook 1.9s ease-in-out;} .pepe.stretch .wl{transform:rotate(105deg);} .pepe.stretch .wr{transform:rotate(-105deg);} .pepe.stretch .all{animation:none; transform:scale(.96,1.06);}
+  .pepe.munch .jaw{animation:pJaw .17s ease-in-out infinite;} .pepe.munch .eyes{opacity:0;} .pepe.munch .joy{opacity:1;} .pepe.munch .head{animation:pNod .35s ease-in-out infinite;}
+  @keyframes pBreath{50%{transform:scale(1.02,.975)}} @keyframes pIdle{0%,100%{transform:rotate(-2deg)} 50%{transform:rotate(2.500deg) translateY(2px)}}
+  @keyframes pTail{0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)}} @keyframes pBlink{0%,93%,100%{transform:scaleY(1)} 96.500%{transform:scaleY(.06)}}
+  @keyframes pJaw{0%,100%{transform:translateY(-10px)} 50%{transform:translateY(5px)}} @keyframes pNod{0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(4deg) translateY(3px)}}
+  @keyframes pTalkL{0%,100%{transform:rotate(6deg)} 50%{transform:rotate(38deg)}} @keyframes pTalkR{0%,100%{transform:rotate(-30deg)} 50%{transform:rotate(-4deg)}}
+  @keyframes pListen{0%,100%{transform:rotate(4deg)} 50%{transform:rotate(8deg) translateY(4px)}}
+  @keyframes pJump{0%,100%{transform:scale(1.06,.92)} 45%{transform:translateY(-34px) scale(.96,1.06)}} @keyframes pSh{45%{transform:scale(.6); opacity:.12}}
+  @keyframes pFlapL{50%{transform:rotate(95deg)}} @keyframes pFlapR{50%{transform:rotate(-95deg)}}
+  @keyframes pWave{from{transform:rotate(-112deg)} to{transform:rotate(-150deg)}} @keyframes pDance{0%,100%{transform:rotate(-7deg) translateX(-7px)} 50%{transform:rotate(7deg) translateX(7px)}}
+  @keyframes pLook{0%,100%{transform:none} 20%,45%{transform:translateX(-7px)} 60%,85%{transform:translateX(7px) translateY(-3px)}}
+
+  #play{position:relative;} #play.active{display:grid; animation:none; column-gap:8px; height:calc(100dvh - 88px); min-height:500px; grid-template-columns:1fr 1fr;}
+  #play .qbar{grid-area:bar;} .bubble{grid-area:bub; align-self:center; z-index:4; min-height:76px;} .pl-pepe{grid-area:pep; min-height:0; min-width:0; position:relative; z-index:2; transition:transform .5s cubic-bezier(.3,1.3,.5,1); transform-origin:50% 100%;}
+  .pl-pepe .pepe{position:absolute; inset:0;}
+  .pl-body{grid-area:bod; min-height:0; z-index:3; padding:8px 0; transition:transform .4s ease,opacity .4s ease;} .pl-foot{grid-area:foo; z-index:5;}
+  #play.ask{grid-template-areas:'bar bar' 'bub bub' 'pep pep' 'bod bod' 'foo foo'; grid-template-rows:auto auto minmax(110px,1fr) auto auto;}
+  #play.meet{grid-template-areas:'bar bar' 'bub bub' 'pep bod' 'foo foo'; grid-template-rows:auto auto minmax(160px,1fr) auto;}
+  #play.side{grid-template-areas:'bar bar' 'pep bub' 'bod bod'; grid-template-columns:minmax(92px,28%) 1fr; grid-template-rows:auto minmax(110px,21%) 1fr;} #play.side .pl-foot{display:none;}
+  .ask .bubble::before,.meet .bubble::before{left:50%; top:auto; bottom:-15px; margin:0 0 0 -11px; border:11px solid transparent; border-top:16px solid #fff; border-bottom:0;} .meet .bubble::before{left:25%;}
+  .ask .bubble,.meet .bubble{margin-bottom:14px; text-align:center;}
+  .meet .pl-body{justify-content:center;} .meet .big-pic{min-width:0; width:100%; padding:14px 8px; animation:pop .4s ease,scFl 4s ease-in-out .4s infinite;}
+  /* when he listens, Pepe leans right into the screen */
+  #play.ear .pl-pepe{transform:translateY(6%) scale(1.6); z-index:4;} #play.ear.meet .pl-pepe{transform:translateX(48%) translateY(6%) scale(1.6);}
+  #play.ear.meet .pl-body{transform:scale(.5) translate(46%,-128%);} #play.ear.ask .pl-body{transform:translateY(10px) scale(.92);}
+  #play.ear .bubble{opacity:0; transition:opacity .25s;} #play.ear .foot-hint{font-size:1.1rem;}
+  .mic2{position:relative;} .mic2.on::before,.mic2.on::after{content:''; position:absolute; inset:-6px; border-radius:50%; border:5px solid #fff; animation:ring 1.5s ease-out infinite; pointer-events:none;} .mic2.on::after{animation-delay:.75s;}
+  @keyframes ring{from{transform:scale(1); opacity:.9} to{transform:scale(2.3); opacity:0}}
+  .foot-hint{color:var(--ink); left:50%; right:auto; transform:translateX(-50%); background:rgba(255,255,255,.88); border-radius:14px; padding:2px 14px; white-space:nowrap;} .foot-hint:empty{display:none;}
+  .pl-pepe.enter{animation:flyIn .9s cubic-bezier(.2,.9,.3,1.1);} @keyframes flyIn{from{transform:translate(-120%,-70%) rotate(-24deg) scale(.6)}}
+
+  .sky{position:relative; flex:1; width:100%; overflow:hidden; border-radius:28px; background:rgba(255,255,255,.28);} .count{position:absolute; top:10px; right:14px; background:#fff; border-radius:16px; padding:4px 14px; font:700 1.2rem var(--display); z-index:2;}
+  .fall{position:absolute; top:0; border:4px solid #fff; background:rgba(255,255,255,.82); border-radius:50%; width:clamp(78px,23vw,118px); height:clamp(78px,23vw,118px); display:flex; align-items:center; justify-content:center; cursor:pointer; touch-action:manipulation;}
+  .fall.got{opacity:0; scale:1.6; transition:.25s;} .fall.bad{border-color:var(--coral); background:#FFECEA;}
+  .hides{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; width:100%; max-width:560px;} .hidey{position:relative; border:none; background:none; aspect-ratio:.95; cursor:pointer;} .hidey .in{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transform:scale(.4); transition:.35s;}
+  .hidey .bush{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:clamp(4.6rem,23vw,8rem); transition:.4s; transform-origin:50% 90%;} .hidey.open .bush{transform:translateY(34%) scale(.5); opacity:.55;} .hidey.open .in{opacity:1; transform:none;} .hidey.win1 .in{animation:cheer .5s ease 2;}
+  .shade{background:var(--cream); border:6px solid #fff; border-radius:40px; padding:14px 34px; margin-bottom:20px;} .shade .em,.shade .sw{filter:brightness(0) opacity(.8); transition:filter .5s;} .shade.lit .em{filter:none; animation:cheer .6s ease;}
+  .wordsrow{display:flex; flex-direction:column; gap:12px; width:min(100%,380px);} .wbtn{border:6px solid #fff; background:var(--cream); border-radius:24px; padding:12px; font:700 1.5rem var(--display); color:var(--ink); cursor:pointer; box-shadow:var(--shadow);} .wbtn.yes{border-color:var(--leaf); background:#E9FBEE;} .wbtn.no{opacity:.4;}
+  .spellpic{background:var(--cream); border-radius:32px; padding:8px 26px; margin-bottom:18px;} .slots,.tiles2{display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-bottom:20px;} .slots span{width:clamp(32px,9.5vw,54px); height:clamp(42px,12vw,64px); border-radius:14px; background:rgba(255,255,255,.75); border:4px dashed rgba(28,58,51,.35); font:700 clamp(1.4rem,6vw,2.2rem)/1.5 var(--display); text-align:center;} .slots .in{background:#E9FBEE; border:4px solid var(--leaf); animation:pop .25s ease;}
+  .tiles2 button{width:clamp(50px,14vw,70px); height:clamp(54px,15vw,74px); border:none; border-radius:18px; background:var(--sun); font:700 clamp(1.6rem,7vw,2.2rem) var(--display); color:var(--ink); box-shadow:0 6px 0 #D9A400; cursor:pointer;} .tiles2 button:disabled{opacity:.2; box-shadow:none;} .bad{animation:shake .45s ease;} .tiles2 .hint{animation:nodeHop .8s ease-in-out infinite;}
+
+  .home-pepe{height:clamp(190px,48vw,280px);} .home-hero{align-items:flex-end;} .win-mascot,.done-pepe,.shop-pepe{height:200px;}
+  .tiles{grid-template-columns:repeat(4,1fr); gap:9px;} .tile{padding:12px 2px 10px; font-size:.95rem;}
+  .section-label,.page-title{background:rgba(255,255,255,.86); border-radius:18px; padding:7px 18px; width:fit-content;} .page-title{margin-inline:auto; font-size:1.4rem;}
+  .cbar{width:80%; height:9px; border-radius:6px; background:#E3E0D2; overflow:hidden; margin-top:3px;} .cbar i{display:block; height:100%;}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));} .cat-card{padding:14px 8px 12px;} .cat-es{font-size:1.15rem;}
+  .mode-head{background:rgba(255,255,255,.86); border-radius:28px; padding:10px; margin-bottom:14px;} .mode-emoji{font-size:3.4rem;} .theme-sub{font-weight:700;} .theme-nodes{display:flex; justify-content:space-around; gap:4px; background:rgba(255,249,238,.86); border-radius:28px; padding:16px 6px 8px;} .theme-nodes .node{width:84px;}
+  .mode-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; max-width:none;} .mode-btns .big-btn{font-size:1.2rem; padding:16px 8px;} .mode-btns .ico{font-size:1.5rem;}
+  .gamegrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:14px;} .gcard{border:5px solid #fff; background:var(--cream); border-radius:28px; padding:14px 6px; font:700 1.15rem var(--display); color:var(--ink); cursor:pointer; box-shadow:var(--shadow);} .gcard span{display:block; font-size:3.4rem; line-height:1.2;} .gcard:active{transform:scale(.95);}
+  .slot,.good{background:rgba(255,249,238,.94);} .slot.empty{background:rgba(255,255,255,.5);}
+  @media (max-height:700px){.b-en{font-size:1.15rem} .pl-foot{min-height:104px} .mic2{width:76px;height:76px;font-size:2.1rem} .pick{padding:8px 4px}}
+  #play{overflow:visible;} #play.active{overflow:clip; overflow-clip-margin:40px;}
+  .ask .topic-pic{margin-bottom:10px; padding:4px 20px;}
+  @media (max-height:700px){#play.active{height:calc(100dvh - 80px); min-height:0;} .ask .pick .em{--s:clamp(2.6rem,12vw,4rem) !important;}}
 </style>
 </head>
 <body>
+<div id="scene"></div>
 <div class="sky-deco" id="skyDeco"></div>
 
 <!-- DEDICATION -->
@@ -416,9 +484,7 @@
       </div>
     </div>
     <div class="tiles" id="tiles"></div>
-    <div class="section-label">El camino de Pepe</div>
-    <div id="path"></div>
-    <div class="section-label">Juego libre</div>
+    <div class="section-label">Elige un tema</div>
     <div class="grid" id="catGrid"></div>
   </section>
 
@@ -426,8 +492,9 @@
   <section class="screen" id="mode">
     <div class="mode-head">
       <div class="mode-emoji" id="modeEmoji">🐶</div>
-      <div class="mode-title" id="modeTitle">Animales</div>
+      <div class="mode-title" id="modeTitle">Animales</div><div class="theme-sub" id="themeSub"></div>
     </div>
+    <div class="theme-nodes" id="themeNodes"></div>
     <div class="mode-btns">
       <button class="big-btn" style="background:var(--sky)" id="learnBtn"><span class="ico">📖</span> Aprender</button>
       <button class="big-btn" style="background:var(--mango)" id="playBtn"><span class="ico">🎮</span> Jugar</button>
@@ -521,10 +588,8 @@
   <!-- LESSON / TALK / REVIEW PLAYER -->
   <section class="screen" id="play">
     <div class="qbar"><i id="plBar"></i></div>
-    <div class="pl-stage">
-      <div class="pl-pepe" id="plPepe"></div>
-      <div class="bubble" id="plBubble" role="button" aria-label="Repetir"><div class="b-en" id="plEn"></div><div class="b-es" id="plEs"></div></div>
-    </div>
+    <div class="pl-pepe" id="plPepe"></div>
+    <div class="bubble" id="plBubble" role="button" aria-label="Repetir"><div class="b-en" id="plEn"></div><div class="b-es" id="plEs"></div></div>
     <div class="pl-body" id="plBody"></div>
     <div class="pl-foot" id="plFoot">
       <button class="mic2" id="plMic" aria-label="Hablar">🎤</button>
@@ -537,6 +602,7 @@
   <section class="screen" id="album"></section>
   <section class="screen" id="parents"></section>
   <section class="screen" id="chats"></section>
+  <section class="screen" id="games"></section>
 
   <!-- WIN -->
   <section class="screen" id="win">
@@ -588,6 +654,37 @@ const CATEGORIES = [
     {emoji:'👂',en:'Ear',es:'oreja'},{emoji:'✋',en:'Hand',es:'mano'},{emoji:'🦶',en:'Foot',es:'pie'},
     {emoji:'🦷',en:'Tooth',es:'diente'},{emoji:'💇',en:'Hair',es:'cabello'} ]},
 ];
+
+CATEGORIES.push(...[{"id":"clothes","es":"Ropa","en":"Clothes","emoji":"👕","color":"var(--sky)","scene":"home","chat":19,"items":[{"emoji":"👕","en":"Shirt","es":"camiseta"},{"emoji":"👖","en":"Pants","es":"pantalón","f":"p"},{"emoji":"👗","en":"Dress","es":"vestido"},{"emoji":"👟","en":"Shoes","es":"zapatos","f":"p"},{"emoji":"🧦","en":"Socks","es":"medias","f":"p"},{"emoji":"🧢","en":"Cap","es":"gorra"},{"emoji":"🧥","en":"Coat","es":"abrigo"},{"emoji":"🧣","en":"Scarf","es":"bufanda"},{"emoji":"🧤","en":"Gloves","es":"guantes","f":"p"},{"emoji":"👢","en":"Boots","es":"botas","f":"p"},{"emoji":"👓","en":"Glasses","es":"anteojos","f":"p"},{"emoji":"👜","en":"Bag","es":"bolso"}]},{"id":"house","es":"Casa","en":"House","emoji":"🏠","color":"var(--mango)","scene":"home","chat":28,"items":[{"emoji":"🏠","en":"House","es":"casa"},{"emoji":"🚪","en":"Door","es":"puerta"},{"emoji":"🪟","en":"Window","es":"ventana"},{"emoji":"🛏️","en":"Bed","es":"cama"},{"emoji":"🪑","en":"Chair","es":"silla"},{"emoji":"🛋️","en":"Sofa","es":"sillón"},{"emoji":"💡","en":"Light","es":"luz"},{"emoji":"📺","en":"TV","es":"televisor"},{"emoji":"🛁","en":"Bathtub","es":"tina"},{"emoji":"🔑","en":"Key","es":"llave"},{"emoji":"⏰","en":"Clock","es":"reloj"},{"emoji":"🧹","en":"Broom","es":"escoba"}]},{"id":"toys","es":"Juguetes","en":"Toys","emoji":"🧸","color":"var(--grape)","scene":"park","chat":34,"items":[{"emoji":"⚽","en":"Ball","es":"bola"},{"emoji":"🪆","en":"Doll","es":"muñeca"},{"emoji":"🧸","en":"Teddy bear","es":"osito"},{"emoji":"🪁","en":"Kite","es":"papalote"},{"emoji":"🚲","en":"Bike","es":"bicicleta"},{"emoji":"🎈","en":"Balloon","es":"globo"},{"emoji":"🧩","en":"Puzzle","es":"rompecabezas"},{"emoji":"🤖","en":"Robot","es":"robot"},{"emoji":"🥁","en":"Drum","es":"tambor"},{"emoji":"🎸","en":"Guitar","es":"guitarra"},{"emoji":"🛹","en":"Skateboard","es":"patineta"},{"emoji":"🪀","en":"Yo-yo","es":"yoyo"}]},{"id":"feel","es":"Emociones","en":"Feelings","emoji":"😀","color":"#C97A00","scene":"park","chat":8,"items":[{"emoji":"😀","en":"Happy","es":"feliz"},{"emoji":"😢","en":"Sad","es":"triste"},{"emoji":"😠","en":"Angry","es":"enojado"},{"emoji":"😴","en":"Sleepy","es":"con sueño"},{"emoji":"😱","en":"Scared","es":"asustado"},{"emoji":"🤒","en":"Sick","es":"enfermo"},{"emoji":"😲","en":"Surprised","es":"sorprendido"},{"emoji":"🤪","en":"Silly","es":"loquito"},{"emoji":"🥶","en":"Cold","es":"con frío"},{"emoji":"🥵","en":"Hot","es":"con calor"}]},{"id":"act","es":"Acciones","en":"Actions","emoji":"🏃","color":"var(--coral)","scene":"park","chat":39,"items":[{"emoji":"🏃","en":"Run","es":"correr"},{"emoji":"🏊","en":"Swim","es":"nadar"},{"emoji":"💃","en":"Dance","es":"bailar"},{"emoji":"😴","en":"Sleep","es":"dormir"},{"emoji":"🎤","en":"Sing","es":"cantar"},{"emoji":"✍️","en":"Write","es":"escribir"},{"emoji":"📖","en":"Read","es":"leer"},{"emoji":"🚶","en":"Walk","es":"caminar"},{"emoji":"🧗","en":"Climb","es":"trepar"},{"emoji":"🍳","en":"Cook","es":"cocinar"},{"emoji":"🎨","en":"Paint","es":"pintar"},{"emoji":"👏","en":"Clap","es":"aplaudir"}]},{"id":"weather","es":"Clima y cielo","en":"Weather","emoji":"🌈","color":"var(--sky)","scene":"sky","chat":7,"items":[{"emoji":"☀️","en":"Sun","es":"sol","f":"t"},{"emoji":"🌧️","en":"Rain","es":"lluvia","f":"m"},{"emoji":"☁️","en":"Cloud","es":"nube"},{"emoji":"❄️","en":"Snow","es":"nieve","f":"m"},{"emoji":"🌈","en":"Rainbow","es":"arcoíris"},{"emoji":"💨","en":"Wind","es":"viento","f":"m"},{"emoji":"⚡","en":"Lightning","es":"rayo","f":"m"},{"emoji":"🌪️","en":"Tornado","es":"tornado"},{"emoji":"🌙","en":"Moon","es":"luna","f":"t"},{"emoji":"⭐","en":"Star","es":"estrella"}]},{"id":"go","es":"Transporte","en":"Transport","emoji":"🚗","color":"var(--coral)","scene":"city","chat":20,"items":[{"emoji":"🚗","en":"Car","es":"carro"},{"emoji":"🚌","en":"Bus","es":"bus"},{"emoji":"🚂","en":"Train","es":"tren"},{"emoji":"✈️","en":"Plane","es":"avión"},{"emoji":"⛵","en":"Boat","es":"bote"},{"emoji":"🚀","en":"Rocket","es":"cohete"},{"emoji":"🚁","en":"Helicopter","es":"helicóptero"},{"emoji":"🚜","en":"Tractor","es":"tractor"},{"emoji":"🚑","en":"Ambulance","es":"ambulancia"},{"emoji":"🏍️","en":"Motorcycle","es":"moto"},{"emoji":"🚕","en":"Taxi","es":"taxi"},{"emoji":"🚚","en":"Truck","es":"camión"}]},{"id":"fruit","es":"Frutas y verduras","en":"Fruits","emoji":"🍓","color":"var(--leaf)","scene":"farm","chat":33,"items":[{"emoji":"🍓","en":"Strawberry","es":"fresa"},{"emoji":"🍇","en":"Grapes","es":"uvas","f":"p"},{"emoji":"🍉","en":"Watermelon","es":"sandía"},{"emoji":"🍍","en":"Pineapple","es":"piña"},{"emoji":"🥭","en":"Mango","es":"mango"},{"emoji":"🍋","en":"Lemon","es":"limón"},{"emoji":"🍐","en":"Pear","es":"pera"},{"emoji":"🍑","en":"Peach","es":"melocotón"},{"emoji":"🍒","en":"Cherries","es":"cerezas","f":"p"},{"emoji":"🥕","en":"Carrot","es":"zanahoria"},{"emoji":"🍅","en":"Tomato","es":"tomate"},{"emoji":"🌽","en":"Corn","es":"maíz","f":"m"}]},{"id":"wild","es":"Más animales","en":"More animals","emoji":"🦒","color":"var(--mango)","scene":"jungle","chat":25,"items":[{"emoji":"🐯","en":"Tiger","es":"tigre"},{"emoji":"🐻","en":"Bear","es":"oso"},{"emoji":"🦒","en":"Giraffe","es":"jirafa"},{"emoji":"🦓","en":"Zebra","es":"cebra"},{"emoji":"🐰","en":"Rabbit","es":"conejo"},{"emoji":"🐢","en":"Turtle","es":"tortuga"},{"emoji":"🐧","en":"Penguin","es":"pingüino"},{"emoji":"🦋","en":"Butterfly","es":"mariposa"},{"emoji":"🐝","en":"Bee","es":"abeja"},{"emoji":"🐍","en":"Snake","es":"serpiente"},{"emoji":"🦆","en":"Duck","es":"pato"},{"emoji":"🐷","en":"Pig","es":"cerdo"}]},{"id":"sea","es":"El mar","en":"The sea","emoji":"🐙","color":"var(--sky)","scene":"sea","chat":30,"items":[{"emoji":"🐬","en":"Dolphin","es":"delfín"},{"emoji":"🦈","en":"Shark","es":"tiburón"},{"emoji":"🐙","en":"Octopus","es":"pulpo"},{"emoji":"🦀","en":"Crab","es":"cangrejo"},{"emoji":"🐳","en":"Whale","es":"ballena"},{"emoji":"🐚","en":"Shell","es":"concha"},{"emoji":"🦭","en":"Seal","es":"foca"},{"emoji":"🦞","en":"Lobster","es":"langosta"},{"emoji":"🦐","en":"Shrimp","es":"camarón"},{"emoji":"🏝️","en":"Island","es":"isla"}]},{"id":"school","es":"Escuela","en":"School","emoji":"✏️","color":"#C97A00","scene":"city","chat":9,"items":[{"emoji":"✏️","en":"Pencil","es":"lápiz"},{"emoji":"📕","en":"Book","es":"libro"},{"emoji":"✂️","en":"Scissors","es":"tijeras","f":"p"},{"emoji":"🖍️","en":"Crayon","es":"crayón"},{"emoji":"📏","en":"Ruler","es":"regla"},{"emoji":"🎒","en":"Backpack","es":"mochila"},{"emoji":"💻","en":"Computer","es":"computadora"},{"emoji":"📄","en":"Paper","es":"papel","f":"m"},{"emoji":"🏫","en":"School","es":"escuela"},{"emoji":"👩‍🏫","en":"Teacher","es":"maestra"},{"emoji":"🖊️","en":"Pen","es":"lapicero"},{"emoji":"🗺️","en":"Map","es":"mapa"}]},{"id":"treats","es":"Comidas ricas","en":"Yummy food","emoji":"🍕","color":"var(--coral)","scene":"home","chat":11,"items":[{"emoji":"🍕","en":"Pizza","es":"pizza","f":"m"},{"emoji":"🎂","en":"Cake","es":"queque"},{"emoji":"🍦","en":"Ice cream","es":"helado","f":"m"},{"emoji":"🥪","en":"Sandwich","es":"sándwich"},{"emoji":"🥗","en":"Salad","es":"ensalada"},{"emoji":"🍲","en":"Soup","es":"sopa","f":"m"},{"emoji":"🧃","en":"Juice","es":"jugo","f":"m"},{"emoji":"🍫","en":"Chocolate","es":"chocolate","f":"m"},{"emoji":"🍯","en":"Honey","es":"miel","f":"m"},{"emoji":"🍿","en":"Popcorn","es":"palomitas","f":"m"},{"emoji":"🥞","en":"Pancakes","es":"panqueques","f":"p"},{"emoji":"🍬","en":"Candy","es":"confite","f":"m"}]},{"id":"nature","es":"Naturaleza","en":"Nature","emoji":"🌳","color":"var(--leaf)","scene":"jungle","chat":24,"items":[{"emoji":"🌳","en":"Tree","es":"árbol"},{"emoji":"🌸","en":"Flower","es":"flor"},{"emoji":"🍃","en":"Leaf","es":"hoja"},{"emoji":"⛰️","en":"Mountain","es":"montaña"},{"emoji":"🔥","en":"Fire","es":"fuego","f":"m"},{"emoji":"🌍","en":"Earth","es":"Tierra","f":"t"},{"emoji":"🌵","en":"Cactus","es":"cactus"},{"emoji":"🍄","en":"Mushroom","es":"hongo"},{"emoji":"🪨","en":"Rock","es":"piedra"},{"emoji":"🌊","en":"Wave","es":"ola"}]},{"id":"people","es":"Personajes","en":"Characters","emoji":"👸","color":"var(--grape)","scene":"castle","chat":0,"items":[{"emoji":"👸","en":"Princess","es":"princesa"},{"emoji":"🤴","en":"Prince","es":"príncipe"},{"emoji":"🧙","en":"Wizard","es":"mago"},{"emoji":"🧚","en":"Fairy","es":"hada"},{"emoji":"🧜‍♀️","en":"Mermaid","es":"sirena"},{"emoji":"🦸","en":"Superhero","es":"superhéroe"},{"emoji":"👩‍⚕️","en":"Doctor","es":"doctora"},{"emoji":"👩‍🍳","en":"Chef","es":"cocinera"},{"emoji":"👩‍🚀","en":"Astronaut","es":"astronauta"},{"emoji":"👨‍🌾","en":"Farmer","es":"granjero"},{"emoji":"👨‍🚒","en":"Firefighter","es":"bombero"},{"emoji":"👩‍🎤","en":"Singer","es":"cantante"}]}]);
+Object.entries({animals:'farm',colors:'castle',numbers:'city',food:'home',family:'park',body:'park'}).forEach(([k,v])=>CATEGORIES.find(c=>c.id===k).scene=v);
+
+/* ---------- animated scenes, drawn in SVG ---------- */
+const SCENES=(function(){
+  const cloud=(x,y,s,d)=>`<g class="sc-drift" style="animation-duration:${d}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".9"><circle cx="0" cy="0" r="26"/><circle cx="30" cy="-12" r="32"/><circle cx="64" cy="0" r="26"/><rect x="-10" y="0" width="86" height="26" rx="13"/></g></g>`;
+  const palm=(x,y,s,d=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0Q-2 -90 12 -170L24 -168Q12 -90 13 0Z" fill="#9A6234"/><path d="M-5 -40h14M0 -80h13M5 -120h13" stroke="#7C4C26" stroke-width="5"/><g class="sc-sway" style="animation-delay:-${d}s;transform-origin:18px -170px" fill="#2E9E57"><path d="M18 -170Q-40 -230 -92 -168Q-40 -190 18 -164Z"/><path d="M18 -170Q76 -230 128 -168Q76 -190 18 -164Z"/><path d="M18 -172Q-20 -250 -60 -240Q-14 -220 14 -166Z" fill="#3FB55E"/><path d="M18 -172Q56 -250 96 -240Q50 -220 22 -166Z" fill="#3FB55E"/><path d="M18 -168Q-30 -160 -52 -110Q-10 -140 20 -160Z" fill="#248A49"/><path d="M18 -168Q66 -160 88 -110Q46 -140 16 -160Z" fill="#248A49"/></g></g>`;
+  const tree=(x,y,s,c='#3FB55E')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-10" y="-60" width="20" height="62" rx="6" fill="#8A5A34"/><g class="sc-sway" style="transform-origin:0 -50px;animation-delay:-${x%3}s"><circle cx="0" cy="-104" r="46" fill="${c}"/><circle cx="-34" cy="-78" r="32" fill="${c}"/><circle cx="34" cy="-78" r="32" fill="${c}"/><circle cx="-14" cy="-118" r="14" fill="#fff" opacity=".18"/></g></g>`;
+  const flower=(x,y,c)=>`<g class="sc-sway" style="transform-origin:${x}px ${y}px;animation-delay:-${x%4}s"><path d="M${x} ${y}v-26" stroke="#2A8F49" stroke-width="5"/><g fill="${c}"><circle cx="${x-8}" cy="${y-30}" r="8"/><circle cx="${x+8}" cy="${y-30}" r="8"/><circle cx="${x}" cy="${y-39}" r="8"/><circle cx="${x}" cy="${y-22}" r="8"/></g><circle cx="${x}" cy="${y-30}" r="6" fill="#FFD23F"/></g>`;
+  const star=(x,y,r,d)=>`<circle class="sc-twinkle" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`;
+  const fish=(y,s,c,d,dl)=>`<g class="sc-swim" style="animation-duration:${d}s;animation-delay:-${dl}s"><g transform="translate(0 ${y}) scale(${s})"><ellipse rx="34" ry="21" fill="${c}"/><path d="M-28 0L-56 -20V20Z" fill="${c}"/><circle cx="17" cy="-5" r="6" fill="#fff"/><circle cx="19" cy="-5" r="3" fill="#1C3A33"/><path d="M-6 -16Q4 0 -6 16" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/></g></g>`;
+  const sun=(x,y)=>`<g transform="translate(${x} ${y})"><g class="sc-spin" stroke="#FFD23F" stroke-width="9" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0 -58V-74" transform="rotate(${a})"/>`).join('')}</g><circle r="44" fill="#FFD23F"/><circle cx="-12" cy="-12" r="14" fill="#fff" opacity=".35"/></g>`;
+  const hill=(d,c)=>`<path d="${d}" fill="${c}"/>`;
+  const wrap=(a,b,x)=>`<svg viewBox="0 0 600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="scSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="1000" fill="url(#scSky)"/>${x}</svg>`;
+  return {
+    jungle:()=>wrap('#8FE3F0','#E9F9C9',sun(480,120)+cloud(80,150,1.1,70)+hill('M0 640Q150 540 320 630T600 590V1000H0Z','#A5DD9A')+hill('M0 720Q200 640 380 720T600 690V1000H0Z','#74C987')+palm(70,770,1.35)+palm(545,760,1.2,2)+hill('M0 800Q300 740 600 800V1000H0Z','#4FB56B')+flower(60,880,'#FF7DB5')+flower(540,890,'#FF9F1C')+flower(150,950,'#fff')+flower(470,960,'#FF6B5D')),
+    farm:()=>wrap('#9ADBFF','#FFF3C9',sun(110,130)+cloud(330,120,1.2,80)+cloud(60,260,.8,60)+hill('M0 650Q160 560 330 640T600 610V1000H0Z','#C4E58B')+`<g transform="translate(400 540)"><rect x="0" y="40" width="130" height="110" fill="#D8483B"/><path d="M-12 44L65 -24L142 44Z" fill="#8E2F1C"/><path d="M40 150V84H90V150M40 84L90 150M90 84L40 150" stroke="#fff" stroke-width="6" fill="none"/></g>`+tree(90,690,1.1)+hill('M0 720Q300 660 600 730V1000H0Z','#9BD36A')+`<g stroke="#fff" stroke-width="11" stroke-linecap="round"><path d="M0 770H600M0 800H600"/>${[30,120,210,300,390,480,570].map(x=>`<path d="M${x} 745V825"/>`).join('')}</g>`+hill('M0 820H600V1000H0Z','#7CC458')+flower(80,930,'#FF6B5D')+flower(520,940,'#9B5DE5')),
+    sea:()=>wrap('#4CC4F0','#0F5E9C',`<g opacity=".18" fill="#fff"><path class="sc-ray" d="M120 0L20 700H160L200 0Z"/><path class="sc-ray" style="animation-delay:-3s" d="M340 0L320 760H460L430 0Z"/></g>`+fish(240,1.1,'#FF9F1C',22,3)+fish(400,.8,'#FF7DB5',17,9)+fish(150,.7,'#FFD23F',26,16)+[90,210,400,520].map((x,k)=>`<circle class="sc-bubble" style="animation-delay:-${k*2.3}s" cx="${x}" cy="1000" r="${8+k*3}" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`).join('')+hill('M0 830Q160 770 330 830T600 800V1000H0Z','#F3D79A')+[50,85,530,565].map((x,k)=>`<path class="sc-sway" style="transform-origin:${x}px 860px;animation-delay:-${k}s" d="M${x} 870Q${x-26} 800 ${x} 740T${x} 640Q${x+24} 700 ${x+10} 760T${x+14} 870Z" fill="${k%2?'#2A9D68':'#3FBF7F'}"/>`).join('')+`<g fill="#FF6B5D"><path d="M430 880Q420 800 400 790M430 880Q440 780 470 770M430 880Q430 820 440 760" stroke="#FF6B5D" stroke-width="16" stroke-linecap="round" fill="none"/></g>`),
+    beach:()=>wrap('#8EDCFF','#FFF1CF',sun(470,130)+cloud(70,160,1.1,75)+`<rect y="560" width="600" height="200" fill="#36B5E8"/>`+[590,640,690].map((y,k)=>`<path class="sc-wave" style="animation-delay:-${k}s" d="M-80 ${y}q20 -14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>`).join('')+hill('M0 750Q300 700 600 750V1000H0Z','#F7DFA3')+palm(70,800,1.35)+`<g transform="translate(500 850)"><path d="M-46 0V-46H46V0Z" fill="#E8C077"/><path d="M-46 -46v-16h16v16h14v-16h32v16h14v-16h16v16" fill="#E8C077"/><path d="M0 -62V-104L30 -92L0 -80" fill="#FF6B5D" stroke="#8A5A34" stroke-width="4"/></g>`),
+    space:()=>wrap('#1B1748','#5B3A9E',Array.from({length:34},(_,k)=>star((k*137)%600,(k*211)%760,1.5+k%4,k%5)).join('')+`<g transform="translate(470 190)"><circle r="58" fill="#FF9F6B"/><path d="M-50 -24Q0 -8 52 -22M-56 8Q0 26 56 10" stroke="#E9774A" stroke-width="10" fill="none"/><ellipse rx="96" ry="20" fill="none" stroke="#FFD8A8" stroke-width="10" transform="rotate(-16)"/></g><circle cx="110" cy="300" r="30" fill="#6EE0E8"/><g class="sc-float"><path d="M130 470Q160 400 190 470V540H130Z" fill="#fff"/><circle cx="160" cy="478" r="13" fill="#38B6FF"/><path d="M130 510L108 552H132ZM190 510L212 552H188Z" fill="#FF6B5D"/><path class="sc-twinkle" d="M144 542L160 590L176 542Z" fill="#FFD23F"/></g>`+hill('M0 820Q300 730 600 820V1000H0Z','#CFC8E8')+`<g fill="#B3A9D6"><ellipse cx="110" cy="880" rx="46" ry="15"/><ellipse cx="470" cy="900" rx="60" ry="18"/><ellipse cx="320" cy="960" rx="36" ry="11"/></g>`),
+    castle:()=>wrap('#FFC9E3','#FFF1D6',cloud(60,140,1.1,80)+cloud(360,230,.9,65)+`<path d="M60 560A240 240 0 0 1 540 560" fill="none" stroke="#FF7D7D" stroke-width="16" opacity=".6"/><path d="M78 560A222 222 0 0 1 522 560" fill="none" stroke="#FFD23F" stroke-width="16" opacity=".6"/><path d="M96 560A204 204 0 0 1 504 560" fill="none" stroke="#6EC9FF" stroke-width="16" opacity=".6"/><g fill="#CDB8F2"><rect x="190" y="430" width="220" height="250"/><rect x="150" y="360" width="70" height="320"/><rect x="380" y="360" width="70" height="320"/><rect x="265" y="320" width="70" height="160"/></g><g fill="#9B5DE5"><path d="M140 364L185 270L230 364ZM370 364L415 270L460 364ZM255 324L300 220L345 324Z"/></g><path d="M265 680V600a35 35 0 0 1 70 0V680Z" fill="#7A4A2B"/><g fill="#FFF3B8"><circle cx="185" cy="430" r="14"/><circle cx="415" cy="430" r="14"/><circle cx="300" cy="380" r="14"/></g><path class="sc-sway" style="transform-origin:300px 220px" d="M300 220V180L336 194L300 208" fill="#FF6B5D"/>`+hill('M0 680Q300 620 600 690V1000H0Z','#8ED99A')+hill('M0 790Q300 740 600 800V1000H0Z','#6CC67F')+flower(70,880,'#FF7DB5')+flower(530,890,'#9B5DE5')+flower(140,960,'#fff')),
+    home:()=>wrap('#FFE7C2','#FFD9B0',`<g fill="#FFDCA6" opacity=".8">${[60,180,300,420,540].map(x=>`<rect x="${x-14}" width="28" height="760"/>`).join('')}</g><g transform="translate(300 250)"><rect x="-130" y="-120" width="260" height="230" rx="16" fill="#fff"/><rect x="-114" y="-104" width="228" height="198" fill="#9ADBFF"/><circle cx="60" cy="-56" r="26" fill="#FFD23F"/><path d="M-114 94V50Q-40 10 30 50T114 40V94Z" fill="#7CC458"/><path d="M0 -104V94M-114 -6H114" stroke="#fff" stroke-width="12"/><path class="sc-sway" style="transform-origin:-140px -130px" d="M-150 -134H-70Q-90 0 -146 120H-160Z" fill="#FF8E7F"/><path class="sc-sway" style="transform-origin:140px -130px;animation-delay:-2s" d="M150 -134H70Q90 0 146 120H160Z" fill="#FF8E7F"/></g><rect y="760" width="600" height="240" fill="#C98B55"/><path d="M0 820H600M0 890H600" stroke="#B0743F" stroke-width="5"/><ellipse cx="300" cy="900" rx="260" ry="60" fill="#6EC9D8"/><ellipse cx="300" cy="900" rx="200" ry="42" fill="#A5E3EC"/><g transform="translate(60 760)"><rect x="-30" y="-50" width="60" height="52" rx="8" fill="#FF6B5D"/><g class="sc-sway" style="transform-origin:0 -50px" fill="#3FB55E"><ellipse cx="0" cy="-104" rx="16" ry="56"/><ellipse cx="-24" cy="-88" rx="13" ry="44" transform="rotate(-28 -24 -88)"/><ellipse cx="24" cy="-88" rx="13" ry="44" transform="rotate(28 24 -88)"/></g></g>`),
+    city:()=>wrap('#A8E1FF','#FFF0D6',sun(90,120)+cloud(280,150,1.2,75)+[[10,430,100,'#FFB38A'],[120,350,90,'#8FC7F2'],[220,460,110,'#FFD98A'],[340,320,100,'#C7B0F0'],[450,420,140,'#9FDDB2']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${760-y}" rx="8" fill="${c}"/>`+Array.from({length:12},(_,k)=>`<rect x="${x+14+(k%2)*(w/2-6)}" y="${y+24+((k/2)|0)*56}" width="${w/2-26}" height="30" rx="4" fill="#fff" opacity=".75"/>`).join('')).join('')+`<rect y="740" width="600" height="60" fill="#9BD36A"/><rect y="790" width="600" height="210" fill="#6D7682"/><path class="sc-road" d="M-80 860H680" stroke="#fff" stroke-width="9" stroke-dasharray="46 34"/><g class="sc-swim" style="animation-duration:14s"><g transform="translate(0 810)"><rect x="-60" y="-30" width="120" height="34" rx="12" fill="#FF6B5D"/><path d="M-34 -30Q-26 -58 0 -58T38 -30Z" fill="#BFEFFF"/><circle cx="-34" cy="6" r="13" fill="#1C3A33"/><circle cx="34" cy="6" r="13" fill="#1C3A33"/></g></g>`+tree(40,790,.8)+tree(560,790,.9)),
+    park:()=>wrap('#93DCFF','#F2FBD5',sun(500,120)+cloud(60,130,1.1,70)+cloud(250,260,.8,95)+hill('M0 660Q180 560 360 650T600 620V1000H0Z','#A9DF8E')+tree(80,730,1.3)+tree(530,720,1.15,'#57C077')+`<g transform="translate(300 730)"><path d="M-70 0L-46 -150M70 0L46 -150M-50 -150H50" stroke="#FF6B5D" stroke-width="11" stroke-linecap="round"/><g class="sc-swing" style="transform-origin:0 -150px"><path d="M-20 -150V-44M20 -150V-44" stroke="#fff" stroke-width="5"/><rect x="-28" y="-46" width="56" height="11" rx="5" fill="#FFD23F"/></g></g>`+hill('M0 780Q300 720 600 790V1000H0Z','#6FC96B')+`<g class="sc-float"><path d="M440 480Q425 540 450 600" stroke="#fff" stroke-width="3" fill="none"/><ellipse cx="440" cy="440" rx="32" ry="40" fill="#FF7DB5"/><ellipse cx="430" cy="424" rx="8" ry="12" fill="#fff" opacity=".5"/></g>`+flower(70,900,'#FF9F1C')+flower(530,910,'#fff')+flower(450,970,'#FF7DB5')),
+    sky:()=>wrap('#6FC4FF','#EAF8FF',sun(110,140)+`<path d="M40 640A280 280 0 0 1 600 560" fill="none" stroke="#FF7D7D" stroke-width="20" opacity=".7"/><path d="M62 650A262 262 0 0 1 600 590" fill="none" stroke="#FFD23F" stroke-width="20" opacity=".7"/><path d="M84 660A242 242 0 0 1 600 620" fill="none" stroke="#6BD48A" stroke-width="20" opacity=".7"/>`+cloud(330,130,1.4,80)+cloud(60,320,1,60)+cloud(380,420,.9,90)+`<g fill="#fff"><circle cx="60" cy="850" r="110"/><circle cx="200" cy="820" r="120"/><circle cx="350" cy="850" r="120"/><circle cx="500" cy="820" r="120"/><circle cx="600" cy="860" r="100"/><rect y="850" width="600" height="150"/></g>`),
+    snow:()=>wrap('#A9CFF5','#F3F9FF',hill('M0 660L130 480L240 620L380 440L600 660V1000H0Z','#C5DAF2')+`<path d="M130 480L96 527L130 516L160 530ZM380 440L340 492L380 478L422 494Z" fill="#fff"/>`+[[70,770,1.2],[530,760,1.35],[450,730,.8]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-20" width="16" height="24" fill="#8A5A34"/><path d="M0 -150L-46 -76H-26L-60 -20H60L26 -76H46Z" fill="#3C9C6B"/><path d="M0 -150L-20 -116L0 -122L20 -116Z" fill="#fff"/></g>`).join('')+hill('M0 770Q300 710 600 780V1000H0Z','#fff')+Array.from({length:22},(_,k)=>`<circle class="sc-snow" style="animation-delay:-${(k*1.7)%9}s;animation-duration:${7+k%5}s" cx="${(k*83)%600}" cy="-20" r="${4+k%4}" fill="#fff"/>`).join(''))
+  };
+})();
+let sceneNow='';
+function setScene(name){ if(name===sceneNow) return; sceneNow=name; const el=document.getElementById('scene'); el.innerHTML=SCENES[name]?SCENES[name]():''; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
 
 /* ============ STATE ============ */
 let stars = 0;
@@ -646,7 +743,7 @@ function sfxWin(){ [523,659,784,1047].forEach((f,i)=>tone(f,i*0.12,0.25,'triangl
 function sfxWrong(){ tone(200,0,0.22,'sine',0.14); }
 
 /* ============ NAV ============ */
-const screens = ['home','mode','learn','quiz','speak','race','win','play','done','shop','album','parents','chats'];
+const screens = ['home','mode','learn','quiz','speak','race','win','play','done','shop','album','parents','chats','games'];
 function show(id){
   if(window.Plus){ Plus.leaving(id); if(id==='home') Plus.home(); if(id==='win') Plus.drawWin(); }
   document.body.classList.toggle('at-home', id==='home');
@@ -681,6 +778,7 @@ function openCategory(cat){
   document.getElementById('modeEmoji').textContent=cat.emoji;
   document.getElementById('modeTitle').textContent=cat.es;
   show('mode');
+  Plus.theme(cat);
 }
 
 /* ============ VISUAL HELPER ============ */
@@ -1126,7 +1224,7 @@ buildHome();
 })();
 
 /* ===================================================================
-   PEPE 2.0 — guided lessons, conversations, spaced review, rewards
+   PEPE 3.0 — animated stage, guided lessons, conversations, spaced review, rewards
    and parent panel. All progress stays on this device (localStorage).
    =================================================================== */
 const KID='Amanda';
@@ -1149,20 +1247,16 @@ window.Plus=(function(){
   const byKey=k=>ALL.find(i=>i.key===k);
   const word=(cat,en)=>byKey(cat+':'+en);
   const MASS=['Milk','Bread','Water','Cheese','Rice','Hair'], NAMES=['Dad','Mom','Grandpa','Grandma'];
-  const low=i=>NAMES.includes(i.en)?i.en:i.en.toLowerCase();
-  function sentence(i){
-    const w=low(i);
-    if(i.cat==='numbers') return `It is number ${w}.`;
-    if(i.en==='Eyes') return 'They are eyes.';
-    if(i.cat==='colors'||MASS.includes(i.en)||NAMES.includes(i.en)) return `It is ${w}.`;
-    return `It is ${/^[aeiou]/.test(w)?'an':'a'} ${w}.`;
-  }
-  function whereIs(i){
-    const w=low(i);
-    if(i.cat==='numbers') return `Where is number ${w}?`;
-    if(i.en==='Eyes') return 'Where are the eyes?';
-    return (i.cat==='colors'||NAMES.includes(i.en)) ? `Where is ${w}?` : `Where is the ${w}?`;
-  }
+  const low=i=>NAMES.includes(i.en)||i.en==='TV'||i.en==='Earth'?i.en:i.en.toLowerCase();
+  const plural=i=>i.f==='p'||i.en==='Eyes', mass=i=>i.f==='m'||MASS.includes(i.en), vowel=w=>/^[aeiou]/i.test(w)?'an':'a';
+  const noun=i=>{ const w=low(i); return i.cat==='numbers'?'number '+w:i.f==='t'?'the '+w:(plural(i)||mass(i)||i.cat==='colors'||NAMES.includes(i.en))?w:vowel(w)+' '+w; };
+  const sentence=i=>i.cat==='feel'?`I am ${low(i)}.`:i.cat==='act'?`I can ${low(i)}.`:`${plural(i)?'They are':'It is'} ${noun(i)}.`;
+  function whereIs(i){ const w=low(i);
+    if(i.cat==='feel') return `Who is ${w}?`; if(i.cat==='act') return `Which one is ${w}?`; if(i.cat==='numbers') return `Where is number ${w}?`;
+    return plural(i)?`Where are the ${w}?`:(i.cat==='colors'||NAMES.includes(i.en))?`Where is ${w}?`:`Where is the ${w}?`; }
+  const isIt=i=>i.cat==='feel'?`Is this ${low(i)}?`:`${plural(i)?'Are they':'Is it'} ${noun(i)}?`;
+  const whatIs=i=>i.cat==='colors'?'What color is this?':i.cat==='numbers'?'What number is this?':i.cat==='feel'?'What feeling is this?':i.cat==='act'?'What action is this?':plural(i)?'What are these?':NAMES.includes(i.en)?'Who is this?':'What is this?';
+  const themeOf=i=>CATEGORIES.find(c=>c.id===i.cat);
   const pic=(i,s)=> i.color ? `<span class="sw" style="--s:${s};background:${i.color}"></span>` : `<span class="em" style="--s:${s}">${i.emoji}</span>`;
 
   /* ---------- spaced repetition (Leitner boxes 0..5) ---------- */
@@ -1197,31 +1291,46 @@ window.Plus=(function(){
     blue:{slot:'color',cost:35,c:['#2F8FED','#1C6CBC','#FFD23F']}, pink:{slot:'color',cost:35,c:['#FF7DB5','#D94A8C','#38B6FF']},
     purple:{slot:'color',cost:50,c:['#9B5DE5','#7237BC','#FF9F1C']}
   };
+  // Shared shading: neutral light and shadow, so it works over any feather color. Kept outside every hidden screen.
+  document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="pBall" cx=".36" cy=".26" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#062B1F" stop-opacity=".34"/></radialGradient>
+    <linearGradient id="pWing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#062B1F" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="pBeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC24A"/><stop offset="1" stop-color="#F07F0A"/></linearGradient>
+    <radialGradient id="pEye" cx=".5" cy=".4" r=".6"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#CFE3EA"/></radialGradient></defs></svg>`);
   function pepeSVG(w){
-    const col=(w.color&&ACC[w.color].c)||['#3FB55E','#2A8F49','#F5443B'], [a,b,c]=col, g=s=>w[s]?ACC[w[s]].svg:'';
-    return `<svg class="pepe" viewBox="0 -6 220 262" aria-hidden="true"><g class="all">
-      <path d="M92 214L78 252Q92 256 100 246L110 222L120 246Q128 256 142 252L128 214Z" fill="${b}"/><path d="M103 214L104 254H116L117 214Z" fill="${c}"/>
-      <ellipse cx="110" cy="170" rx="60" ry="64" fill="${a}"/><ellipse cx="110" cy="182" rx="40" ry="46" fill="#FFE68A"/>
-      <path d="M94 172q8 8 16 0q8 8 16 0M86 190q8 8 16 0q8 8 16 0q8 8 16 0" fill="none" stroke="#F2C744" stroke-width="4" stroke-linecap="round"/>
-      <g fill="none" stroke="#FF9F1C" stroke-width="8" stroke-linecap="round"><path d="M84 232v8m-9 0h18M136 232v8m-9 0h18"/></g>
-      <g class="wl"><path d="M62 128Q22 146 30 208Q52 212 66 180Z" fill="${b}"/><path d="M36 172Q30 190 30 208Q46 210 57 194Z" fill="${c}"/></g>
-      <g class="head"><path d="M110 34Q88 18 92 -2Q106 4 112 20Q118 0 134 2Q134 22 110 34Z" fill="${c}"/>
-        <circle cx="110" cy="84" r="58" fill="${a}"/>
-        <ellipse cx="84" cy="80" rx="25" ry="28" fill="#fff"/><ellipse cx="136" cy="80" rx="25" ry="28" fill="#fff"/>
-        <g class="lids"><circle cx="88" cy="80" r="14" fill="#1C3A33"/><circle cx="132" cy="80" r="14" fill="#1C3A33"/><circle cx="93" cy="75" r="5" fill="#fff"/><circle cx="137" cy="75" r="5" fill="#fff"/></g>
-        <circle cx="66" cy="110" r="9" fill="#FF9DB0" opacity=".8"/><circle cx="154" cy="110" r="9" fill="#FF9DB0" opacity=".8"/>
-        <g class="jaw"><path d="M93 108H127Q126 136 110 137T93 108Z" fill="#8E2F1C"/><path d="M99 124Q110 118 121 124Q118 135 110 135T99 124Z" fill="#FF7D7D"/></g>
-        <path d="M86 98Q110 74 134 98Q136 118 110 129Q84 118 86 98Z" fill="#FF9F1C"/><path d="M98 94Q110 84 120 92" stroke="#FFD08A" stroke-width="5" fill="none" stroke-linecap="round"/>
+    const [a,b,c]=(w.color&&ACC[w.color].c)||['#37B65A','#1F8A45','#F5443B'], g=s=>w[s]?ACC[w[s]].svg:'';
+    const wing='M62 128Q14 142 14 214Q22 222 32 212Q38 226 48 214Q58 220 66 180Z', tip='M20 180Q12 202 14 214Q22 222 32 212Q38 226 48 214Q54 217 59 204Q34 206 20 180Z';
+    return `<svg class="pepe" viewBox="-16 -26 252 290" aria-hidden="true"><ellipse class="shadow" cx="110" cy="256" rx="62" ry="9" fill="#0B3B2C" opacity=".25"/><g class="all">
+      <g class="tail"><path d="M88 206L64 250Q80 258 92 248L108 216Z" fill="${c}"/><path d="M132 206L156 250Q140 258 128 248L112 216Z" fill="#38B6FF"/><path d="M98 210L98 256Q110 264 122 256L122 210Z" fill="#FFD23F"/></g>
+      <g class="legs" fill="none" stroke="#F08A12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M86 226v20m-13 7l13-8 13 8m-13-8v10"/><path d="M134 226v20m-13 7l13-8 13 8m-13-8v10"/></g>
+      <ellipse cx="110" cy="172" rx="60" ry="62" fill="${a}"/><ellipse cx="110" cy="184" rx="41" ry="45" fill="#FFE99A"/>
+      <path d="M90 166q7 8 14 0q7 8 14 0q7 8 14 0M82 184q7 8 14 0q7 8 14 0q7 8 14 0q7 8 14 0M90 202q7 8 14 0q7 8 14 0q7 8 14 0" fill="none" stroke="#F0BE3C" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="110" cy="172" rx="60" ry="62" fill="url(#pBall)"/>
+      <g class="wl"><path d="${wing}" fill="${a}"/><path d="M22 170Q14 196 14 214Q22 222 32 212Q38 226 48 214Q58 220 64 188Q38 196 22 170Z" fill="${b}"/><path d="${tip}" fill="${c}"/><path d="${wing}" fill="url(#pWing)"/></g>
+      <g class="head"><g class="crest" fill="${c}"><path d="M104 34Q72 24 70 -6Q94 -2 108 24Z"/><path d="M116 34Q148 24 150 -6Q126 -2 112 24Z"/><path d="M110 34Q94 6 112 -20Q128 6 112 34Z" fill="#FFD23F"/></g>
+        <path d="M110 22C152 22 172 52 170 88C168 122 144 142 110 142S52 122 50 88C48 52 68 22 110 22Z" fill="${a}"/>
+        <ellipse cx="82" cy="80" rx="29" ry="32" fill="#EFFFF3" opacity=".55"/><ellipse cx="138" cy="80" rx="29" ry="32" fill="#EFFFF3" opacity=".55"/>
+        <path d="M110 22C152 22 172 52 170 88C168 122 144 142 110 142S52 122 50 88C48 52 68 22 110 22Z" fill="url(#pBall)"/>
+        <g class="eyes"><ellipse cx="84" cy="78" rx="23" ry="27" fill="url(#pEye)"/><ellipse cx="136" cy="78" rx="23" ry="27" fill="url(#pEye)"/>
+          <g class="pupils"><circle cx="88" cy="80" r="15.500" fill="#5B3416"/><circle cx="132" cy="80" r="15.500" fill="#5B3416"/><circle cx="88" cy="80" r="10.500" fill="#14100C"/><circle cx="132" cy="80" r="10.500" fill="#14100C"/><circle cx="94" cy="73" r="5.500" fill="#fff"/><circle cx="138" cy="73" r="5.500" fill="#fff"/><circle cx="83" cy="87" r="2.800" fill="#fff"/><circle cx="127" cy="87" r="2.800" fill="#fff"/></g></g>
+        <g class="joy" fill="none" stroke="#14100C" stroke-width="7" stroke-linecap="round"><path d="M68 84Q84 62 100 84M120 84Q136 62 152 84"/></g>
+        <g class="brows" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"><path class="bl" d="M66 46Q80 38 94 45"/><path class="br" d="M126 45Q140 38 154 46"/></g>
+        <circle cx="64" cy="112" r="11" fill="#FF8FA6" opacity=".7"/><circle cx="156" cy="112" r="11" fill="#FF8FA6" opacity=".7"/>
+        <g class="jaw"><path d="M92 110H128Q128 143 110 145T92 110Z" fill="#7C2415"/><path d="M98 131Q110 121 122 131Q119 142 110 143T98 131Z" fill="#FF7D8A"/></g>
+        <path d="M82 100Q88 76 110 74Q132 76 138 100Q138 122 110 135Q82 122 82 100Z" fill="url(#pBeak)"/><path d="M96 92Q104 83 116 85" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/><circle cx="102" cy="100" r="2.600" fill="#B4560A"/><circle cx="118" cy="100" r="2.600" fill="#B4560A"/>
         ${g('eyes')}${g('hat')}</g>
       ${g('neck')}
-      <g class="wr"><path d="M158 128Q198 146 190 208Q168 212 154 180Z" fill="${b}"/><path d="M184 172Q190 190 190 208Q174 210 163 194Z" fill="${c}"/></g>
+      <g class="wr"><g transform="translate(220 0) scale(-1 1)"><path d="${wing}" fill="${a}"/><path d="M22 170Q14 196 14 214Q22 222 32 212Q38 226 48 214Q58 220 64 188Q38 196 22 170Z" fill="${b}"/><path d="${tip}" fill="${c}"/><path d="${wing}" fill="url(#pWing)"/></g></g>
     </g></svg>`;
   }
   const drawPepe=box=>{ box.innerHTML=pepeSVG(S.wear); };
+  const MOODS=['listening','happy','oops','think','wave','dance','munch','look','stretch'];
   function mood(m,ms){
-    document.querySelectorAll('.pepe').forEach(p=>{ p.classList.remove('listening','happy','oops'); if(m) p.classList.add(m); });
+    document.querySelectorAll('.pepe').forEach(p=>{ p.classList.remove(...MOODS); if(m) p.classList.add(m); });
     clearTimeout(mood.t); if(ms) mood.t=setTimeout(()=>mood(''),ms);
   }
+  // Little idle gestures, so Pepe never stands still
+  setInterval(()=>{ if(document.hidden||document.querySelector('.pepe.talking')||rec) return; const p=[...document.querySelectorAll('.pepe')].find(x=>x.offsetParent!==null||x.getBoundingClientRect().width); if(p&&!MOODS.some(m=>p.classList.contains(m))) mood(rnd(['look','look','wave','stretch','dance']),1900); },5200);
   const talking=on=>document.querySelectorAll('.pepe').forEach(p=>p.classList.toggle('talking',on));
 
   /* ---------- voice out ----------
@@ -1279,11 +1388,11 @@ window.Plus=(function(){
   let micDead=!(SR&&window.isSecureContext), rec=null;
   function hear(){ // -> {alts:[...]} or {err}
     return new Promise(res=>{
-      let r, over=false; const fin=v=>{ if(over) return; over=true; clearTimeout(t); rec=null; $('plMic').classList.remove('on'); mood(''); res(v); };
+      let r, over=false; const fin=v=>{ if(over) return; over=true; clearTimeout(t); rec=null; $('plMic').classList.remove('on'); $('play').classList.remove('ear'); mood(''); res(v); };
       const t=setTimeout(()=>{ try{ r.abort(); }catch(e){} fin({err:'no-speech'}); },9000);
       try{
         r=rec=new SR(); r.lang='en-US'; r.maxAlternatives=6; r.interimResults=false; r.continuous=false;
-        r.onstart=()=>{ if(!S.micOK){ S.micOK=true; save(); } $('plMic').classList.add('on'); $('plHint').textContent='¡Te escucho!'; mood('listening'); };
+        r.onstart=()=>{ if(!S.micOK){ S.micOK=true; save(); } $('plMic').classList.add('on'); $('plHint').textContent='¡Te escucho!'; $('play').classList.add('ear'); mood('listening'); };
         r.onresult=e=>{ lastTouch=Date.now(); fin({alts:Array.from(e.results[0]).map(a=>a.transcript)}); };
         r.onerror=e=>fin({err:e.error}); r.onend=()=>fin({err:'no-speech'});
         r.start();
@@ -1294,7 +1403,7 @@ window.Plus=(function(){
   // Best option for what was heard. Exact words win; otherwise the closest one, if close enough.
   function pickByVoice(alts,items){
     let best=null, bs=9, tie=false;
-    alts.forEach((alt,n)=>words(alt).forEach(w=>items.forEach(i=>{
+    alts.forEach((alt,n)=>[...new Set([...words(alt),words(alt).join('')])].forEach(w=>items.forEach(i=>{
       const f=forms(i); let s=9;
       if(w===f[0]) s=0; else if(f.includes(w)) s=.1;
       else if(w.length>2){ s=lev(w,f[0])/Math.max(w.length,f[0].length); if(soundex(w)===soundex(f[0])) s=Math.min(s,.3); }
@@ -1305,7 +1414,7 @@ window.Plus=(function(){
   }
   // Repeat-after-me: very forgiving, but another word of the same theme is not accepted.
   function saidIt(alts,i){
-    if(alts.some(a=>words(a).some(w=>forms(i).includes(w)))) return true;
+    if(alts.some(a=>[...words(a),words(a).join('')].some(w=>forms(i).includes(w)))) return true;
     const others=CATEGORIES.find(c=>c.id===i.cat).items.filter(o=>o!==i).map(o=>normalize(o.en));
     if(words(alts[0]).some(w=>others.includes(w))) return false;
     return alts.some(a=>isMatch(words(a).join(' '),i.en));
@@ -1322,6 +1431,16 @@ window.Plus=(function(){
   }
   function foot(mic,said,hint){ $('plMic').hidden=!mic||micDead; $('plSaid').hidden=!said; $('plHint').textContent=hint||''; }
   const body=html=>{ $('plBody').innerHTML=html; };
+  const layout=l=>{ $('play').classList.remove('ask','meet','side'); $('play').classList.add(l); };
+  // The chosen picture flies to Pepe; food gets eaten
+  const FOODS=['food','fruit','treats'];
+  async function toPepe(el,item){
+    if(!el) return; const src=el.querySelector('.em,.sw')||el, a=src.getBoundingClientRect(), p=$('plPepe').getBoundingClientRect(), c=src.cloneNode(true);
+    c.style.cssText+=`;position:fixed;left:${a.left}px;top:${a.top}px;margin:0;z-index:60;pointer-events:none`; document.body.append(c);
+    const dx=p.left+p.width/2-a.left-a.width/2, dy=p.top+p.height*.45-a.top-a.height/2;
+    c.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy-70}px) scale(1.5) rotate(-14deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.2)`,opacity:.4}],{duration:620,easing:'ease-in-out'});
+    await wait(600); c.remove(); mood(item&&FOODS.includes(item.cat)?'munch':'happy',1500);
+  }
   let repeatFn=null; $('plBubble').onclick=()=>{ if(repeatFn) repeatFn(); };
 
   // Runs the microphone and hands results to onAlts until that returns true.
@@ -1340,7 +1459,7 @@ window.Plus=(function(){
 
   /* ---------- step: meet a word and repeat it ---------- */
   async function meet(r,i){
-    body(`<div class="big-pic" id="bp">${pic(i,'clamp(6rem,30vw,10rem)')}<b>${i.en}</b></div>`); foot(false,false);
+    layout('meet'); body(`<div class="big-pic" id="bp">${pic(i,'clamp(6rem,30vw,10rem)')}<b>${i.en}</b></div>`); foot(false,false);
     $('bp').onclick=repeatFn=()=>{ stopEar(); voice([['en',i.en]]); }; // never let the mic hear Pepe himself
     await tell(r,sentence(i),'');
     bubble(i.en+'!','¡Dilo conmigo!'); await voice([['es','¡Dilo conmigo!'],['en',i.en]]); chk(r);
@@ -1364,7 +1483,7 @@ window.Plus=(function(){
   /* ---------- step: answer by tapping a picture or speaking ---------- */
   // q:{en,es,opts,right|null,open:items heard but not shown,pic}. Resolves with the item chosen.
   async function ask(r,q){
-    body((q.pic?`<div class="topic-pic">${pic(q.pic,'clamp(4rem,19vw,7rem)')}</div>`:'')+`<div class="picks">${q.opts.map((o,k)=>`<button class="pick" data-k="${k}" aria-label="${o.en}">${pic(o,'clamp(3.2rem,15vw,5.6rem)')}${q.label?o.en:''}</button>`).join('')}</div>`);
+    layout('ask'); body((q.pic?`<div class="topic-pic">${pic(q.pic,'clamp(4rem,19vw,7rem)')}</div>`:'')+`<div class="picks">${q.opts.map((o,k)=>`<button class="pick" data-k="${k}" aria-label="${o.en}">${pic(o,'clamp(3.2rem,15vw,5.6rem)')}${q.label?o.en:''}</button>`).join('')}</div>`);
     const btn=o=>document.querySelector(`#plBody .pick[data-k="${q.opts.indexOf(o)}"]`);
     foot(!q.noMic,false,q.noMic||micDead?'Toca el dibujo':'Habla o toca un dibujo');
     let first=true, heard='', e, idle, live=true, unheard=0;
@@ -1392,7 +1511,7 @@ window.Plus=(function(){
       put().then(()=>{ if(live&&!r.dead){ if(!q.noMic&&!rec) e.auto(); nudge(); } });
     });
     clearTimeout(idle); e.close(); repeatFn=null; chk(r);
-    const b=btn(got); if(b) b.classList.add('yes');
+    const b=btn(got); if(b){ b.classList.add('yes'); toPepe(b,got); }
     if(q.right){ r.asked++; if(first) r.first++; if(first&&got.key) record(got,true); }
     return {item:got,first,heard};
   }
@@ -1402,14 +1521,14 @@ window.Plus=(function(){
   }
   async function name(r,i,pool){
     const opts=shuffle([i,...shuffle(pool.filter(x=>x!==i)).slice(0,2)]);
-    const en=i.cat==='colors'?'What color is this?':i.cat==='numbers'?'What number is this?':i.en==='Eyes'?'What are these?':NAMES.includes(i.en)?'Who is this?':'What is this?';
+    const en=whatIs(i);
     const a=await ask(r,{en,es:'¿Cómo se dice en inglés?',opts,right:i,pic:i}); bubble(sentence(i),'¡Muy bien!'); if(a.first){ r.got++; addStars(1); } sfxGood(); mood('happy',1500); burstConfetti(8);
     await voice([['en',sentence(i)]]); chk(r);
   }
 
   /* ---------- mini-games ---------- */
   async function pop(r,i,pool){
-    foot(false,false); const o=shuffle(pool.filter(x=>x!==i));
+    layout('side'); foot(false,false); const o=shuffle(pool.filter(x=>x!==i));
     const list=shuffle([i,i,i,o[0],o[1]||o[0],o[2]||o[0]]);
     body(`<div class="pond">${list.map((x,k)=>`<button class="bub" data-k="${k}" aria-label="${x.en}" style="animation-delay:-${k*.4}s">${pic(x,'clamp(2.6rem,12vw,4.6rem)')}</button>`).join('')}</div>`);
     const q=[['en','Pop the bubbles!'],['en',i.en],['es','¡Revienta las burbujas!']]; bubble(i.en+'!','¡Revienta las burbujas!'); repeatFn=()=>voice(q); voice(q);
@@ -1421,7 +1540,7 @@ window.Plus=(function(){
     repeatFn=null; chk(r); r.asked++; if(clean) r.first++; record(i,clean); await cheer(r,null,clean?1:0);
   }
   async function memory(r,items){
-    foot(false,false); const set=shuffle(items).slice(0,3), list=shuffle([...set,...set]);
+    layout('side'); foot(false,false); const set=shuffle(items).slice(0,3), list=shuffle([...set,...set]);
     body(`<div class="memo">${list.map((x,k)=>`<button class="mcard" data-k="${k}" aria-label="Carta ${k+1}">🪶</button>`).join('')}</div>`);
     const q=[['en','Find the pairs!'],['es','¡Busca las parejas!']]; bubble('Find the pairs!','¡Busca las parejas!'); repeatFn=()=>voice(q); voice(q);
     let up=null, lock=false, left=3;
@@ -1435,12 +1554,77 @@ window.Plus=(function(){
     repeatFn=null; chk(r); await cheer(r,null,2);
   }
 
+  const YES1={en:'Yes',emoji:'👍'}, NO1={en:'No',emoji:'👎'};
+  async function score(r,i,clean){ r.asked++; if(clean) r.first++; record(i,clean); await cheer(r,null,clean?1:0); }
+  // Tap the right things while they fall
+  async function catchIt(r,i,pool){
+    layout('side'); foot(false,false); const others=pool.filter(x=>x!==i); body('<div class="sky"><div class="count">0 / 4</div></div>'); const sky=document.querySelector('.sky');
+    const q=[['en','Catch it!'],['en',i.en],['es','¡Atrápalo!']]; bubble(`Catch it! ${i.en}!`,'¡Atrápalo!'); repeatFn=()=>voice(q); voice(q);
+    let n=0, clean=true, k=0, tm;
+    await new Promise((ok,no)=>{ const stop=()=>clearInterval(tm); r.off.push(()=>{ stop(); no(STOP); });
+      const drop=()=>{ if(document.hidden) return; const x=(k++%2===0)?i:rnd(others), b=document.createElement('button'); b.className='fall'; b.setAttribute('aria-label',x.en); b.innerHTML=pic(x,'clamp(3rem,14vw,5rem)');
+        b.style.left=(4+Math.random()*72)+'%'; sky.append(b);
+        const an=b.animate([{transform:'translateY(-90px) rotate(-8deg)'},{transform:`translateY(${sky.clientHeight/2}px) rotate(8deg)`},{transform:`translateY(${sky.clientHeight+20}px) rotate(-8deg)`}],{duration:4600}); an.onfinish=()=>b.remove();
+        b.onpointerdown=()=>{ if(b.done||n>=4) return; if(x===i){ b.done=true; an.pause(); b.classList.add('got'); setTimeout(()=>b.remove(),260); tone(440+n*110,0,.13,'triangle'); document.querySelector('.count').textContent=`${++n} / 4`; if(n===4){ stop(); setTimeout(ok,450); } }
+          else { clean=false; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); sfxWrong(); voice([['en',sentence(x)]]); } }; };
+      drop(); tm=setInterval(drop,1050); });
+    repeatFn=null; chk(r); await score(r,i,clean);
+  }
+  // Look behind the bushes
+  async function hide(r,i,pool){
+    layout('side'); foot(false,false); const list=shuffle([i,...shuffle(pool.filter(x=>x!==i)).slice(0,5)]);
+    body(`<div class="hides">${list.map((x,k)=>`<button class="hidey" data-k="${k}" aria-label="Arbusto ${k+1}"><span class="in">${pic(x,'clamp(2.8rem,13vw,4.8rem)')}</span><span class="bush">🌳</span></button>`).join('')}</div>`);
+    const q=[['en','Look behind the trees!'],['en',whereIs(i)],['es','¡Busca detrás de los árboles!']]; bubble(whereIs(i),'¡Busca detrás de los árboles!'); repeatFn=()=>voice(q); voice(q);
+    await new Promise((ok,no)=>{ r.off.push(()=>no(STOP)); let won=false;
+      document.querySelectorAll('.hidey').forEach(b=>b.onclick=()=>{ if(won||b.classList.contains('open')) return; const x=list[b.dataset.k]; b.classList.add('open'); 
+        if(x===i){ won=true; b.classList.add('win1'); sfxGood(); setTimeout(ok,900); } else { tone(330,0,.1,'triangle',.1); voice([['en',sentence(x)]]); } }); });
+    repeatFn=null; chk(r); await score(r,i,true);
+  }
+  // Guess the shadow and read the word
+  async function shadow(r,i,pool){
+    layout('side'); foot(false,false); const o=shuffle([i,...shuffle(pool.filter(x=>x!==i)).slice(0,2)]);
+    body(`<div class="shade">${pic(i,'clamp(8rem,40vw,13rem)')}</div><div class="wordsrow">${o.map((x,k)=>`<button class="wbtn" data-k="${k}">${x.en}</button>`).join('')}</div>`);
+    const q=[['en','Guess the shadow!'],['en',whatIs(i)],['es','¡Adivina la sombra!']]; bubble('Guess the shadow!','¡Adivina la sombra!'); repeatFn=()=>voice(q); voice(q); let clean=true;
+    await new Promise((ok,no)=>{ r.off.push(()=>no(STOP)); document.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{ const x=o[b.dataset.k];
+      if(x===i){ b.classList.add('yes'); document.querySelector('.shade').classList.add('lit'); sfxGood(); voice([['en',sentence(i)]]).then(ok); document.querySelectorAll('.wbtn').forEach(z=>z.onclick=null); }
+      else { clean=false; b.classList.add('no'); b.disabled=true; sfxWrong(); voice([['en',x.en],['es','¡Casi! Prueba otra vez']]); } }); });
+    repeatFn=null; chk(r); await score(r,i,clean);
+  }
+  // Put the letters in order
+  const canSpell=i=>/^[A-Za-z]{2,9}$/.test(i.en);
+  async function spell(r,i){
+    layout('side'); foot(false,false); const L=[...i.en.toUpperCase()]; let mix=shuffle(L); if(L.length>2) while(mix.join('')===L.join('')) mix=shuffle(L);
+    body(`<div class="spellpic">${pic(i,'clamp(5rem,24vw,8rem)')}</div><div class="slots">${L.map(()=>'<span></span>').join('')}</div><div class="tiles2">${mix.map(c=>`<button>${c}</button>`).join('')}</div>`);
+    const q=[['en','Make the word!'],['en',i.en],['es','¡Arma la palabra!']]; bubble('Make the word!','¡Arma la palabra!'); repeatFn=()=>voice(q); voice(q); let n=0, miss=0;
+    await new Promise((ok,no)=>{ r.off.push(()=>no(STOP)); const sl=document.querySelectorAll('.slots span'), tl=[...document.querySelectorAll('.tiles2 button')];
+      tl.forEach(b=>b.onclick=()=>{ if(b.textContent===L[n]){ sl[n].textContent=L[n]; sl[n].classList.add('in'); b.disabled=true; tone(440+n*60,0,.12,'triangle'); if(++n===L.length){ sfxGood(); voice([['en',i.en]]).then(ok); } tl.forEach(z=>z.classList.remove('hint')); }
+        else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); sfxWrong(); if(++miss>=2){ const h=tl.find(z=>!z.disabled&&z.textContent===L[n]); if(h) h.classList.add('hint'); } } }); });
+    repeatFn=null; chk(r); await score(r,i,miss<3);
+  }
+  async function yesno(r,i,pool){
+    const real=Math.random()<.5, x=real?i:rnd(pool.filter(z=>z!==i));
+    const a=await ask(r,{en:isIt(x),es:'¿Sí o no?',opts:[YES1,NO1],right:real?YES1:NO1,pic:i,label:true,pick:pickPhrase});
+    record(i,a.first); bubble(sentence(i),''); if(a.first){ r.got++; addStars(1); } sfxGood(); burstConfetti(8); await voice([['en',sentence(i)]]); chk(r);
+  }
+  const GAMES={
+    catch:{e:'🧺',t:'Atrapar',f:catchIt}, hide:{e:'🌳',t:'Escondidas',f:hide}, shadow:{e:'👤',t:'Sombras',f:shadow,ok:i=>!i.color&&i.cat!=='numbers'},
+    spell:{e:'🔤',t:'Armar palabras',f:spell,ok:canSpell}, yesno:{e:'👍',t:'¿Sí o no?',f:yesno,ok:i=>i.cat!=='act'}, pop:{e:'🫧',t:'Burbujas',f:pop},
+    memory:{e:'🃏',t:'Parejas',f:(r,i,pool)=>memory(r,shuffle(pool).slice(0,3))}, race:{e:'🏁',t:'Carrera'} };
+  const gameFor=(i,used)=>{ const k=shuffle(['catch','hide','shadow','spell','yesno','pop']).find(g=>!used.includes(g)&&(!GAMES[g].ok||GAMES[g].ok(i)))||'pop'; used.push(k); return GAMES[k].f; };
+  function games(){
+    endRun(); show('games');
+    $('games').innerHTML=`<div class="page-title">Juegos</div><div class="gamegrid">${Object.entries(GAMES).map(([k,g])=>`<button class="gcard" data-k="${k}"><span>${g.e}</span>${g.t}</button>`).join('')}</div>`;
+    document.querySelectorAll('.gcard').forEach(b=>b.onclick=()=>{ const g=b.dataset.k; if(g==='race'){ currentCat=rnd(CATEGORIES); startRace(); } else play({game:g}); });
+  }
+
   /* ---------- path: per theme, two lessons and one conversation ---------- */
   const STK=[['🚀','Rocket'],['🌈','Rainbow'],['🦄','Unicorn'],['🎈','Balloon'],['🐙','Octopus'],['⛵','Boat'],['🍦','Ice cream'],['🦖','Dinosaur'],['🎸','Guitar'],['🐝','Bee'],['🏰','Castle'],['🍓','Strawberry'],
     ['🐢','Turtle'],['🚂','Train'],['🌻','Sunflower'],['🦋','Butterfly'],['🎁','Gift'],['🏆','Trophy'],['🐧','Penguin'],['🍩','Donut'],['🌙','Moon'],['🐳','Whale'],['🧸','Teddy bear'],['🪁','Kite']];
+  STK.push(...'🚁 Helicopter|🦕 Long neck|🍉 Watermelon|🐬 Dolphin|🎨 Paint|🏕️ Tent|🦜 Parrot|🧁 Cupcake|🎠 Carousel|🐨 Koala|🌋 Volcano|🛸 Spaceship|🎻 Violin|🦩 Flamingo|🍭 Lollipop|🐉 Dragon|🚲 Bike|🦔 Hedgehog|🪐 Planet|🍪 Cookie|🦚 Peacock|🎡 Big wheel|🐞 Ladybug|🏄 Surfer|🧜‍♀️ Mermaid|🍄 Mushroom|🦊 Fox|🎪 Circus|🐿️ Squirrel|🌵 Cactus|🥁 Drum|🦥 Sloth|🍓 Berry|🐼 Panda|👑 Crown|🌟 Super star'.split('|').map(x=>[x.slice(0,x.indexOf(' ')),x.slice(x.indexOf(' ')+1)]));
   const NODES=[];
-  CATEGORIES.forEach(c=>{ const h=Math.ceil(c.items.length/2);
-    NODES.push({id:c.id+'1',cat:c,items:c.items.slice(0,h),icon:c.items[0],name:'Lección 1'},{id:c.id+'2',cat:c,items:c.items.slice(h),icon:c.items[h],name:'Lección 2'},{id:c.id+'T',cat:c,talk:true,icon:{emoji:'💬'},name:'Charla'}); });
+  CATEGORIES.forEach(c=>{ const parts=c.items.length>10?3:2, h=Math.ceil(c.items.length/parts);
+    for(let k=0;k<parts;k++) NODES.push({id:c.id+(k+1),cat:c,items:c.items.slice(k*h,(k+1)*h),icon:c.items[k*h],name:'Lección '+(k+1)});
+    NODES.push({id:c.id+'T',cat:c,talk:true,chatNo:c.chat,icon:{emoji:'💬'},name:'Charla'}); });
   const nextNode=()=>{ const k=NODES.findIndex(n=>!S.nodes[n.id]); return k<0?null:NODES[k]; };
 
   /* ---------- scripted conversations ---------- */
@@ -1497,7 +1681,8 @@ window.Plus=(function(){
 
   /* ---------- 40 branching conversations (texts in charlas.txt, recorded in audio/) ---------- */
   const CHATS=[{"e":"👑","t":"La princesa","s":[{"en":"Hello! I am a princess today! Do you like my crown?","es":"¡Hola! ¡Hoy soy una princesa! ¿Te gusta mi corona?","o":[{"en":"Yes","emoji":"👍","y":"Thank you! It is very shiny!"},{"en":"No","emoji":"👎","y":"Ha ha! I will wear a hat!"}]},{"en":"What color is your dress?","es":"¿De qué color es tu vestido?","o":[{"en":"Pink","emoji":"🌸","y":"A pink dress! So pretty!"},{"en":"Blue","emoji":"💙","y":"A blue dress! Like the sky!"},{"en":"Yellow","emoji":"💛","y":"A yellow dress! Like the sun!"}]},{"en":"Where do we live?","es":"¿Dónde vivimos?","o":[{"en":"Castle","emoji":"🏰","y":"Yes! A big castle!","n":{"en":"Who is in the castle?","es":"¿Quién está en el castillo?","o":[{"en":"A dragon","emoji":"🐉","y":"Oh! A friendly dragon! Hello, dragon!"},{"en":"A cat","emoji":"🐱","y":"Meow! A royal cat!"}]}},{"en":"Tree house","emoji":"🌳","y":"A tree house! I love trees!"}]},{"en":"Let us dance! Are you ready?","es":"¡Bailemos! ¿Estás lista?","o":[{"en":"Yes","emoji":"💃","y":"One, two, three! Dance, dance, dance!"},{"en":"No","emoji":"🪑","y":"Okay! Let us sit and sing!"}]}]},{"e":"🦖","t":"Dinosaurios","s":[{"en":"Look! A dinosaur! Is it big or small?","es":"¡Mira! ¡Un dinosaurio! ¿Es grande o pequeño?","o":[{"en":"Big","emoji":"🦕","y":"Wow! It is very, very big!"},{"en":"Small","emoji":"🦎","y":"Aww! A baby dinosaur!"}]},{"en":"What does the dinosaur eat?","es":"¿Qué come el dinosaurio?","o":[{"en":"Leaves","emoji":"🍃","y":"Yum! Green leaves!"},{"en":"Meat","emoji":"🍖","y":"Chomp, chomp! It is hungry!"},{"en":"Pizza","emoji":"🍕","y":"Ha ha! A pizza dinosaur!"}]},{"en":"Can you roar like a dinosaur?","es":"¿Puedes rugir como un dinosaurio?","o":[{"en":"Yes","emoji":"🦖","y":"Roar! That was so loud!","n":{"en":"Was the dinosaur happy?","es":"¿El dinosaurio se puso feliz?","o":[{"en":"Yes","emoji":"😄","y":"Yes! It is smiling at you!"},{"en":"No","emoji":"😴","y":"Shh! It is sleeping now!"}]}},{"en":"No","emoji":"🤫","y":"Okay! Let us be quiet!"}]},{"en":"What is the name of our dinosaur?","es":"¿Cómo se llama nuestro dinosaurio?","o":[{"en":"Coco","emoji":"🥥","y":"Hello, Coco! Nice name!"},{"en":"Rocky","emoji":"🪨","y":"Hello, Rocky! You are strong!"},{"en":"Daisy","emoji":"🌼","y":"Hello, Daisy! You are sweet!"}]}]},{"e":"🍕","t":"Hacemos pizza","s":[{"en":"Let us make a pizza! Are you hungry?","es":"¡Hagamos una pizza! ¿Tienes hambre?","o":[{"en":"Yes","emoji":"😋","y":"Me too! Let us cook!"},{"en":"No","emoji":"🙂","y":"Okay! The pizza is for me!"}]},{"en":"What do we put first?","es":"¿Qué ponemos primero?","o":[{"en":"Cheese","emoji":"🧀","y":"Cheese! Lots of cheese!"},{"en":"Tomato","emoji":"🍅","y":"Red tomato! Yummy!"},{"en":"Corn","emoji":"🌽","y":"Yellow corn! Good idea!"}]},{"en":"Is the pizza hot or cold?","es":"¿La pizza está caliente o fría?","o":[{"en":"Hot","emoji":"🔥","y":"Yes! It is hot! Blow on it!"},{"en":"Cold","emoji":"❄️","y":"Brr! Let us warm it up!"}]},{"en":"How many pieces do you want?","es":"¿Cuántos pedazos quieres?","o":[{"en":"One","emoji":"1️⃣","y":"One piece for you!"},{"en":"Two","emoji":"2️⃣","y":"Two pieces! You are hungry!"},{"en":"Three","emoji":"3️⃣","y":"Three pieces! Wow!","n":{"en":"Can I have one, please?","es":"¿Me das uno, por favor?","o":[{"en":"Yes","emoji":"👍","y":"Thank you! You are so kind!"},{"en":"No","emoji":"👎","y":"Ha ha! Okay, it is all yours!"}]}}]}]},{"e":"🎂","t":"Fiesta de cumpleaños","s":[{"en":"It is a birthday party! Whose birthday is it?","es":"¡Es una fiesta de cumpleaños! ¿De quién es?","o":[{"en":"Pepe","emoji":"🦜","y":"My birthday! Yay! Thank you!"},{"en":"Mom","emoji":"👩","y":"Happy birthday, Mom!"},{"en":"My teddy","emoji":"🧸","y":"Happy birthday, Teddy!"}]},{"en":"What cake do we eat?","es":"¿Qué queque comemos?","o":[{"en":"Chocolate","emoji":"🍫","y":"Chocolate cake! My favorite!"},{"en":"Strawberry","emoji":"🍓","y":"Strawberry cake! So sweet!"},{"en":"Banana","emoji":"🍌","y":"Banana cake! Parrots love it!"}]},{"en":"What is in the present?","es":"¿Qué hay en el regalo?","o":[{"en":"A ball","emoji":"⚽","y":"A ball! Let us play!"},{"en":"A doll","emoji":"🪆","y":"A doll! She is beautiful!"},{"en":"A book","emoji":"📖","y":"A book! Read it to me!"}]},{"en":"Can you blow the candles?","es":"¿Puedes soplar las candelas?","o":[{"en":"Yes","emoji":"🎂","y":"Whoosh! Great job! Make a wish!"},{"en":"No","emoji":"🕯️","y":"I will help you! Whoosh!"}]}]},{"e":"🚀","t":"Viaje a la luna","s":[{"en":"Three, two, one! We are in a rocket! Where do we go?","es":"¡Tres, dos, uno! ¡Vamos en un cohete! ¿Adónde vamos?","o":[{"en":"The moon","emoji":"🌙","y":"To the moon! Here we go!"},{"en":"The stars","emoji":"⭐","y":"To the stars! So bright!"},{"en":"The sun","emoji":"☀️","y":"The sun is too hot! Turn around!"}]},{"en":"What do you see?","es":"¿Qué ves?","o":[{"en":"A star","emoji":"🌟","y":"Wow! A shiny star!"},{"en":"A robot","emoji":"🤖","y":"Hello, robot! Beep boop!"},{"en":"An alien","emoji":"👽","y":"Hello, little alien!","n":{"en":"What color is the alien?","es":"¿De qué color es el extraterrestre?","o":[{"en":"Green","emoji":"🟢","y":"A green alien! Just like me!"},{"en":"Purple","emoji":"🟣","y":"A purple alien! So funny!"}]}}]},{"en":"Can you jump on the moon?","es":"¿Puedes saltar en la luna?","o":[{"en":"Yes","emoji":"🦘","y":"Jump, jump, jump! So high!"},{"en":"No","emoji":"🚶","y":"Okay! Let us walk slowly!"}]},{"en":"Are you ready to go home?","es":"¿Lista para volver a casa?","o":[{"en":"Yes","emoji":"🏠","y":"Home, sweet home!"},{"en":"No","emoji":"🚀","y":"One more trip! Whoosh!"}]}]},{"e":"🏖️","t":"En la playa","s":[{"en":"We are at the beach! Is it sunny?","es":"¡Estamos en la playa! ¿Hace sol?","o":[{"en":"Yes","emoji":"☀️","y":"Yes! What a sunny day!"},{"en":"No","emoji":"☁️","y":"Oh! I see a cloud!"}]},{"en":"What do you want to do?","es":"¿Qué quieres hacer?","o":[{"en":"Swim","emoji":"🏊","y":"Splash! The water is nice!"},{"en":"Build a castle","emoji":"🏰","y":"A sand castle! Great idea!"},{"en":"Find shells","emoji":"🐚","y":"Look! A pretty shell!"}]},{"en":"Look! Something is in the water! What is it?","es":"¡Mira! ¡Hay algo en el agua! ¿Qué es?","o":[{"en":"A fish","emoji":"🐟","y":"Hello, little fish!"},{"en":"A turtle","emoji":"🐢","y":"A sea turtle! It is slow!"},{"en":"A dolphin","emoji":"🐬","y":"A dolphin! It can jump!"}]},{"en":"Do you want ice cream?","es":"¿Quieres un helado?","o":[{"en":"Yes","emoji":"🍦","y":"Here you go! It is cold!","n":{"en":"What flavor do you like?","es":"¿Qué sabor te gusta?","o":[{"en":"Vanilla","emoji":"🍦","y":"Vanilla! Yummy!"},{"en":"Strawberry","emoji":"🍓","y":"Strawberry! Pink and sweet!"}]}},{"en":"No","emoji":"💧","y":"Okay! Drink some water!"}]}]},{"e":"🐶","t":"Mi mascota","s":[{"en":"I have a new pet! What is it?","es":"¡Tengo una mascota nueva! ¿Qué es?","o":[{"en":"A dog","emoji":"🐶","y":"Yes! Woof, woof!"},{"en":"A cat","emoji":"🐱","y":"Yes! Meow, meow!"},{"en":"A rabbit","emoji":"🐰","y":"Yes! Hop, hop, hop!"}]},{"en":"Is my pet big or little?","es":"¿Mi mascota es grande o pequeñita?","o":[{"en":"Big","emoji":"🐘","y":"Very big! It needs a big bed!"},{"en":"Little","emoji":"🐭","y":"So little! And so cute!"}]},{"en":"My pet is hungry. What do I give it?","es":"Mi mascota tiene hambre. ¿Qué le doy?","o":[{"en":"A carrot","emoji":"🥕","y":"Crunch, crunch! Thank you!"},{"en":"A fish","emoji":"🐟","y":"Mmm! Fish is good!"},{"en":"A cookie","emoji":"🍪","y":"Oops! Cookies are for people!"}]},{"en":"Where does my pet sleep?","es":"¿Dónde duerme mi mascota?","o":[{"en":"In a bed","emoji":"🛏️","y":"A soft bed! Good night!"},{"en":"In a box","emoji":"📦","y":"A cozy box! Good night!"},{"en":"On my head","emoji":"🎩","y":"Ha ha! On my head? So funny!"}]}]},{"e":"🌧️","t":"Está lloviendo","s":[{"en":"Listen! It is raining! Do you like the rain?","es":"¡Escucha! ¡Está lloviendo! ¿Te gusta la lluvia?","o":[{"en":"Yes","emoji":"🌧️","y":"Me too! Drip, drop, drip, drop!"},{"en":"No","emoji":"☀️","y":"I like the sun too!"}]},{"en":"What do we need?","es":"¿Qué necesitamos?","o":[{"en":"An umbrella","emoji":"☂️","y":"Yes! Open the umbrella!"},{"en":"Boots","emoji":"👢","y":"Yes! Big rain boots!"},{"en":"Sunglasses","emoji":"🕶️","y":"Ha ha! Not today!"}]},{"en":"Look! A puddle! What do we do?","es":"¡Mira! ¡Un charco! ¿Qué hacemos?","o":[{"en":"Jump","emoji":"🤸","y":"Splash! That is fun!"},{"en":"Walk","emoji":"🚶","y":"Tip toe, tip toe! Good!"}]},{"en":"The rain stops. What is in the sky?","es":"Ya no llueve. ¿Qué hay en el cielo?","o":[{"en":"A rainbow","emoji":"🌈","y":"A rainbow! So many colors!","n":{"en":"What color do you see?","es":"¿Qué color ves?","o":[{"en":"Red","emoji":"🔴","y":"Yes! Red is at the top!"},{"en":"Purple","emoji":"🟣","y":"Yes! I see purple too!"}]}},{"en":"A bird","emoji":"🐦","y":"Hello, bird! You can fly!"}]}]},{"e":"😀","t":"¿Cómo te sientes?","s":[{"en":"How are you today?","es":"¿Cómo estás hoy?","o":[{"en":"Happy","emoji":"😀","y":"Yay! I am happy too!"},{"en":"Sad","emoji":"😢","y":"Oh! Let us give Mom or Dad a hug!"},{"en":"Tired","emoji":"😴","y":"Let us rest a little!"}]},{"en":"What makes you laugh?","es":"¿Qué te hace reír?","o":[{"en":"Funny faces","emoji":"🤪","y":"Look at my funny face! Blah!"},{"en":"Tickles","emoji":"🤗","y":"Tickle, tickle! Ha ha ha!"},{"en":"Jokes","emoji":"😂","y":"I love jokes! Ha ha!"}]},{"en":"Show me a happy face!","es":"¡Muéstrame una cara feliz!","o":[{"en":"Look","emoji":"😁","y":"What a beautiful smile!"},{"en":"Not now","emoji":"😐","y":"Okay! Maybe later!"}]},{"en":"Who gives the best hugs?","es":"¿Quién da los mejores abrazos?","o":[{"en":"Mom","emoji":"👩","y":"Mom hugs are so warm!"},{"en":"Dad","emoji":"👨","y":"Dad hugs are so strong!"},{"en":"Grandma","emoji":"👵","y":"Grandma hugs are the best!"}]}]},{"e":"🏫","t":"En la escuela","s":[{"en":"Let us play school! Who is the teacher?","es":"¡Juguemos a la escuela! ¿Quién es la maestra?","o":[{"en":"Me","emoji":"🙋","y":"Hello, teacher! Good morning!"},{"en":"Pepe","emoji":"🦜","y":"I am the teacher! Sit down, please!"}]},{"en":"What is in the bag?","es":"¿Qué hay en el bulto?","o":[{"en":"A pencil","emoji":"✏️","y":"A pencil! Let us draw!"},{"en":"A book","emoji":"📚","y":"A book! Let us read!"},{"en":"A sandwich","emoji":"🥪","y":"A sandwich! Is it lunch time?"}]},{"en":"What do you want to learn?","es":"¿Qué quieres aprender?","o":[{"en":"Letters","emoji":"🔤","y":"A, B, C! Good job!"},{"en":"Numbers","emoji":"🔢","y":"One, two, three! Good job!"},{"en":"Songs","emoji":"🎵","y":"La la la! I love singing!"}]},{"en":"Can we play outside?","es":"¿Podemos jugar afuera?","o":[{"en":"Yes","emoji":"🛝","y":"Yay! To the slide!"},{"en":"No","emoji":"🎨","y":"Okay! Let us paint!"}]}]},{"e":"🦸","t":"Superhéroes","s":[{"en":"I am Super Pepe! Who are you?","es":"¡Soy Súper Pepe! ¿Quién eres tú?","o":[{"en":"Super Girl","emoji":"🦸","y":"Wow! You are so strong!"},{"en":"Super Cat","emoji":"🐱","y":"Super meow! Let us go!"}]},{"en":"What is your power?","es":"¿Cuál es tu poder?","o":[{"en":"I can fly","emoji":"🕊️","y":"Up, up in the sky!"},{"en":"I am strong","emoji":"💪","y":"You can lift a car!"},{"en":"I am fast","emoji":"⚡","y":"Zoom! You are so fast!"}]},{"en":"Help! A cat is in the tree! What do we do?","es":"¡Ayuda! ¡Hay un gato en el árbol! ¿Qué hacemos?","o":[{"en":"Fly up","emoji":"🦅","y":"Good idea! I have the cat!"},{"en":"Use a ladder","emoji":"🪜","y":"Step by step! We did it!"},{"en":"Call Dad","emoji":"📞","y":"Dad is here! Thank you, Dad!"}]},{"en":"The cat is happy! What does it say?","es":"¡El gato está feliz! ¿Qué dice?","o":[{"en":"Meow","emoji":"🐱","y":"Meow! That means thank you!"},{"en":"Woof","emoji":"🐶","y":"Ha ha! That is a dog!"}]}]},{"e":"🧁","t":"La panadería","s":[{"en":"Welcome to my bakery! What do you want?","es":"¡Bienvenida a mi panadería! ¿Qué quieres?","o":[{"en":"Bread","emoji":"🍞","y":"Here is warm bread!"},{"en":"A cookie","emoji":"🍪","y":"Here is a big cookie!"},{"en":"A cupcake","emoji":"🧁","y":"Here is a pink cupcake!"}]},{"en":"How many do you want?","es":"¿Cuántos quieres?","o":[{"en":"One","emoji":"1️⃣","y":"One for you! Here you are!"},{"en":"Two","emoji":"2️⃣","y":"Two for you! Here you are!"},{"en":"Ten","emoji":"🔟","y":"Ten? Wow! That is a lot!"}]},{"en":"What do we say?","es":"¿Qué decimos?","o":[{"en":"Thank you","emoji":"🙏","y":"You are welcome! So polite!"},{"en":"Please","emoji":"😊","y":"Please and thank you! Magic words!"}]},{"en":"Is it yummy?","es":"¿Está rico?","o":[{"en":"Yes","emoji":"😋","y":"I am so happy! Come back soon!"},{"en":"No","emoji":"😝","y":"Oh no! Try another one!"}]}]},{"e":"🐮","t":"En la granja","s":[{"en":"Welcome to the farm! What animal do you hear? Moo!","es":"¡Bienvenida a la granja! ¿Qué animal oyes? ¡Mu!","o":[{"en":"A cow","emoji":"🐮","y":"Yes! Good morning, cow!"},{"en":"A duck","emoji":"🦆","y":"The duck says quack!"}]},{"en":"What does the cow give us?","es":"¿Qué nos da la vaca?","o":[{"en":"Milk","emoji":"🥛","y":"Yes! Fresh milk!"},{"en":"Eggs","emoji":"🥚","y":"Ha ha! Eggs come from hens!"}]},{"en":"What do you want to ride?","es":"¿En qué te quieres montar?","o":[{"en":"A horse","emoji":"🐴","y":"Giddy up! Go, horse, go!"},{"en":"A tractor","emoji":"🚜","y":"Vroom! Big wheels!"},{"en":"A pig","emoji":"🐷","y":"Oink! That is so funny!"}]},{"en":"The animals are sleepy. What do we say?","es":"Los animales tienen sueño. ¿Qué decimos?","o":[{"en":"Good night","emoji":"🌙","y":"Good night, animals! Sweet dreams!"},{"en":"Wake up","emoji":"⏰","y":"Cock a doodle doo!"}]}]},{"e":"🌳","t":"En la selva","s":[{"en":"We are in the jungle! What do you hear?","es":"¡Estamos en la selva! ¿Qué oyes?","o":[{"en":"A monkey","emoji":"🐵","y":"Ooh ooh, ah ah! Hello, monkey!"},{"en":"A lion","emoji":"🦁","y":"Roar! Hello, lion!"},{"en":"A snake","emoji":"🐍","y":"Hiss! Do not touch the snake!"}]},{"en":"Where is the sloth?","es":"¿Dónde está el perezoso?","o":[{"en":"In the tree","emoji":"🌴","y":"Yes! It is very slow!"},{"en":"In the river","emoji":"🏞️","y":"Yes! Sloths can swim!"}]},{"en":"What does the monkey want?","es":"¿Qué quiere el mono?","o":[{"en":"A banana","emoji":"🍌","y":"Yum! The monkey says thank you!"},{"en":"A hat","emoji":"👒","y":"Ha ha! A monkey with a hat!"}]},{"en":"Do we climb or do we walk?","es":"¿Trepamos o caminamos?","o":[{"en":"Climb","emoji":"🧗","y":"Up, up, up! I can see everything!"},{"en":"Walk","emoji":"🥾","y":"Step, step, step! Look, a frog!"}]}]},{"e":"🧚","t":"Magia","s":[{"en":"I have a magic wand! Do you want magic?","es":"¡Tengo una varita mágica! ¿Quieres magia?","o":[{"en":"Yes","emoji":"🪄","y":"Abracadabra! Here we go!"},{"en":"No","emoji":"🙈","y":"Just a little magic! Poof!"}]},{"en":"Turn me into something! What am I?","es":"¡Conviérteme en algo! ¿Qué soy?","o":[{"en":"A frog","emoji":"🐸","y":"Ribbit! I am a frog!"},{"en":"A unicorn","emoji":"🦄","y":"Wow! I have a horn!"},{"en":"A cookie","emoji":"🍪","y":"Oh no! Do not eat me!"}]},{"en":"Make it rain! What falls from the sky?","es":"¡Haz que llueva! ¿Qué cae del cielo?","o":[{"en":"Candy","emoji":"🍬","y":"Candy rain! Open your hands!"},{"en":"Flowers","emoji":"🌸","y":"Flowers everywhere! So pretty!"},{"en":"Stars","emoji":"✨","y":"Stars! They sparkle!"}]},{"en":"Say the magic word!","es":"¡Di la palabra mágica!","o":[{"en":"Please","emoji":"🪄","y":"Please! That is real magic!"},{"en":"Abracadabra","emoji":"🎩","y":"Poof! I am a parrot again!"}]}]},{"e":"🎨","t":"A pintar","s":[{"en":"Let us paint! What do we paint?","es":"¡Vamos a pintar! ¿Qué pintamos?","o":[{"en":"A house","emoji":"🏠","y":"A house! With a big door!"},{"en":"A flower","emoji":"🌷","y":"A flower! It smells good!"},{"en":"A cat","emoji":"🐈","y":"A cat! With long whiskers!"}]},{"en":"What color do we use?","es":"¿Qué color usamos?","o":[{"en":"Red","emoji":"🔴","y":"Red! Like an apple!"},{"en":"Blue","emoji":"🔵","y":"Blue! Like the sea!"},{"en":"Green","emoji":"🟢","y":"Green! Like Pepe!"}]},{"en":"Oops! I have paint on my nose! Is it funny?","es":"¡Ups! ¡Tengo pintura en la nariz! ¿Es chistoso?","o":[{"en":"Yes","emoji":"😂","y":"Ha ha! You have paint too!"},{"en":"No","emoji":"🧼","y":"Okay! I will wash my nose!"}]},{"en":"The painting is ready! Who gets it?","es":"¡La pintura está lista! ¿Para quién es?","o":[{"en":"Mom","emoji":"👩","y":"Mom will love it!"},{"en":"Dad","emoji":"👨","y":"Dad will love it!"},{"en":"Me","emoji":"🙋","y":"It is yours! Put it on the wall!"}]}]},{"e":"🎵","t":"Hora de cantar","s":[{"en":"Let us make music! What do you play?","es":"¡Hagamos música! ¿Qué tocas?","o":[{"en":"The drum","emoji":"🥁","y":"Boom, boom, boom!"},{"en":"The piano","emoji":"🎹","y":"Pling, pling, pling!"},{"en":"The guitar","emoji":"🎸","y":"Strum, strum, strum!"}]},{"en":"Do we sing loud or quiet?","es":"¿Cantamos fuerte o bajito?","o":[{"en":"Loud","emoji":"📢","y":"La la la! So loud!"},{"en":"Quiet","emoji":"🤫","y":"La la la. So quiet."}]},{"en":"Clap your hands! Can you do it?","es":"¡Aplaude! ¿Puedes hacerlo?","o":[{"en":"Yes","emoji":"👏","y":"Clap, clap, clap! Great!"},{"en":"No","emoji":"🦶","y":"Then stomp your feet!"}]},{"en":"Who is listening?","es":"¿Quién está escuchando?","o":[{"en":"A bird","emoji":"🐦","y":"Tweet! The bird sings too!"},{"en":"My family","emoji":"👨‍👩‍👧","y":"They say: bravo!"}]}]},{"e":"🛁","t":"A bañarse","s":[{"en":"It is bath time! Is the water warm?","es":"¡Hora del baño! ¿El agua está tibia?","o":[{"en":"Yes","emoji":"🛁","y":"Perfect! Jump in!"},{"en":"No","emoji":"🥶","y":"Brr! More warm water, please!"}]},{"en":"What do we wash first?","es":"¿Qué lavamos primero?","o":[{"en":"My hair","emoji":"💇","y":"Bubbles on your hair!"},{"en":"My feet","emoji":"🦶","y":"Tickle, tickle! Clean feet!"},{"en":"My hands","emoji":"🙌","y":"Rub, rub, rub! Clean hands!"}]},{"en":"Who is in the bath with us?","es":"¿Quién está en la tina con nosotros?","o":[{"en":"A duck","emoji":"🦆","y":"Quack, quack! Hello, ducky!"},{"en":"A boat","emoji":"⛵","y":"Toot, toot! Here is the boat!"}]},{"en":"All clean! What do we need?","es":"¡Todo limpio! ¿Qué necesitamos?","o":[{"en":"A towel","emoji":"🧖","y":"A soft, warm towel!"},{"en":"Pajamas","emoji":"👚","y":"Cozy pajamas! So soft!"}]}]},{"e":"🌙","t":"A dormir","s":[{"en":"I am sleepy. Are you sleepy too?","es":"Tengo sueño. ¿Tú también?","o":[{"en":"Yes","emoji":"😴","y":"Let us get ready for bed!"},{"en":"No","emoji":"😃","y":"Then let us tell a story!"}]},{"en":"What do we do before bed?","es":"¿Qué hacemos antes de dormir?","o":[{"en":"Brush my teeth","emoji":"🪥","y":"Brush, brush, brush! Shiny teeth!"},{"en":"Read a book","emoji":"📖","y":"Once upon a time!"},{"en":"Hug Mom","emoji":"🤗","y":"A big, warm hug!"}]},{"en":"What do you see in the sky?","es":"¿Qué ves en el cielo?","o":[{"en":"The moon","emoji":"🌙","y":"Good night, moon!"},{"en":"A star","emoji":"⭐","y":"Good night, little star!"}]},{"en":"What do you want to dream about?","es":"¿Con qué quieres soñar?","o":[{"en":"Unicorns","emoji":"🦄","y":"Sweet dreams with unicorns!"},{"en":"Candy","emoji":"🍭","y":"Sweet dreams in candy land!"},{"en":"Pepe","emoji":"🦜","y":"Aww! Sweet dreams, my friend!"}]}]},{"e":"👗","t":"Me visto","s":[{"en":"Good morning! What do you wear today?","es":"¡Buenos días! ¿Qué te pones hoy?","o":[{"en":"A dress","emoji":"👗","y":"A dress! You look lovely!"},{"en":"Pants","emoji":"👖","y":"Pants! Good for playing!"},{"en":"Pajamas","emoji":"🩳","y":"Ha ha! A pajama day!"}]},{"en":"What is on your feet?","es":"¿Qué llevas en los pies?","o":[{"en":"Shoes","emoji":"👟","y":"Shoes! Tie them well!"},{"en":"Socks","emoji":"🧦","y":"Socks! Warm and soft!"},{"en":"Nothing","emoji":"👣","y":"I see your little toes!"}]},{"en":"It is cold! What do you need?","es":"¡Hace frío! ¿Qué necesitas?","o":[{"en":"A coat","emoji":"🧥","y":"A warm coat! Good!"},{"en":"A hat","emoji":"🎩","y":"A hat! Very elegant!"},{"en":"Gloves","emoji":"🧤","y":"Gloves for your hands!"}]},{"en":"Do I need shoes too?","es":"¿Yo también necesito zapatos?","o":[{"en":"Yes","emoji":"👞","y":"Tap, tap, tap! I like them!"},{"en":"No","emoji":"🦜","y":"You are right! I am a bird!"}]}]},{"e":"🚗","t":"De viaje","s":[{"en":"Let us go on a trip! How do we go?","es":"¡Vamos de viaje! ¿Cómo vamos?","o":[{"en":"By car","emoji":"🚗","y":"Beep, beep! Wear your seat belt!"},{"en":"By train","emoji":"🚂","y":"Choo, choo! All aboard!"},{"en":"By plane","emoji":"✈️","y":"Zoom! We are in the clouds!"}]},{"en":"Where do we go?","es":"¿Adónde vamos?","o":[{"en":"The beach","emoji":"🏖️","y":"The beach! Sand and sun!"},{"en":"The mountain","emoji":"⛰️","y":"The mountain! So high!"},{"en":"The zoo","emoji":"🦓","y":"The zoo! Hello, zebra!"}]},{"en":"What do we eat on the trip?","es":"¿Qué comemos en el viaje?","o":[{"en":"An apple","emoji":"🍎","y":"An apple! Crunch!"},{"en":"A sandwich","emoji":"🥪","y":"A sandwich! Yummy!"}]},{"en":"Are we there yet?","es":"¿Ya llegamos?","o":[{"en":"Yes","emoji":"🎉","y":"Hooray! We are here!"},{"en":"No","emoji":"🎶","y":"Then let us sing a song!"}]}]},{"e":"🏴‍☠️","t":"El tesoro pirata","s":[{"en":"Ahoy! I am Captain Pepe! Are you a pirate?","es":"¡Ahoy! ¡Soy el capitán Pepe! ¿Eres pirata?","o":[{"en":"Yes","emoji":"🏴‍☠️","y":"Welcome to my ship!"},{"en":"No","emoji":"🧜","y":"A mermaid? Welcome!"}]},{"en":"I have a map! Where do we go?","es":"¡Tengo un mapa! ¿Adónde vamos?","o":[{"en":"The island","emoji":"🏝️","y":"To the island! Sail away!"},{"en":"The cave","emoji":"🕳️","y":"The cave is dark! Take a light!"}]},{"en":"We find a box! What is inside?","es":"¡Encontramos una caja! ¿Qué hay adentro?","o":[{"en":"Gold","emoji":"🪙","y":"Gold! We are rich!"},{"en":"A cookie","emoji":"🍪","y":"A pirate cookie! Yum!"},{"en":"A crab","emoji":"🦀","y":"Ouch! A little crab!"}]},{"en":"Do we share the treasure?","es":"¿Compartimos el tesoro?","o":[{"en":"Yes","emoji":"🤝","y":"Yes! Friends share!"},{"en":"No","emoji":"😅","y":"Come on! One for you, one for me!"}]}]},{"e":"🏥","t":"La doctora","s":[{"en":"Doctor, doctor! My teddy is sick! Can you help?","es":"¡Doctora, doctora! ¡Mi osito está enfermo! ¿Me ayudas?","o":[{"en":"Yes","emoji":"👩‍⚕️","y":"Thank you, doctor!"},{"en":"No","emoji":"🧸","y":"Please! Teddy needs you!"}]},{"en":"Where does it hurt?","es":"¿Dónde le duele?","o":[{"en":"The tummy","emoji":"🫃","y":"Too many cookies, Teddy!"},{"en":"The head","emoji":"🤕","y":"Poor Teddy! He needs rest!"},{"en":"The foot","emoji":"🦶","y":"Poor little foot!"}]},{"en":"What does Teddy need?","es":"¿Qué necesita el osito?","o":[{"en":"A hug","emoji":"🤗","y":"Yes! A big hug!"},{"en":"Some sleep","emoji":"😴","y":"Shh! Teddy is sleeping!"},{"en":"Some soup","emoji":"🍲","y":"Warm soup! Mmm!"}]},{"en":"Is Teddy better now?","es":"¿Ya está mejor el osito?","o":[{"en":"Yes","emoji":"😀","y":"Hooray! You are a great doctor!"},{"en":"No","emoji":"💛","y":"One more hug, please!"}]}]},{"e":"🛒","t":"En el supermercado","s":[{"en":"Let us go shopping! What do we buy?","es":"¡Vamos de compras! ¿Qué compramos?","o":[{"en":"Fruit","emoji":"🍇","y":"Fruit is good for you!","n":{"en":"What fruit do you want?","es":"¿Qué fruta quieres?","o":[{"en":"Apple","emoji":"🍎","y":"A red apple! Crunch!"},{"en":"Grapes","emoji":"🍇","y":"Purple grapes! So sweet!"}]}},{"en":"Milk","emoji":"🥛","y":"Milk! It is cold!"},{"en":"Bread","emoji":"🥖","y":"Bread! It smells good!"}]},{"en":"Is the bag heavy?","es":"¿La bolsa pesa mucho?","o":[{"en":"Yes","emoji":"🏋️","y":"I will help you!"},{"en":"No","emoji":"🪶","y":"You are very strong!"}]},{"en":"Do we need carrots?","es":"¿Necesitamos zanahorias?","o":[{"en":"Yes","emoji":"🥕","y":"Carrots! For the rabbit!"},{"en":"No","emoji":"🍅","y":"Okay! Maybe tomatoes!"}]},{"en":"What do we say to the lady?","es":"¿Qué le decimos a la señora?","o":[{"en":"Thank you","emoji":"😊","y":"You are welcome! Bye bye!"},{"en":"Goodbye","emoji":"👋","y":"Goodbye! See you soon!"}]}]},{"e":"🦋","t":"En el jardín","s":[{"en":"Look at the garden! What do you see?","es":"¡Mira el jardín! ¿Qué ves?","o":[{"en":"A butterfly","emoji":"🦋","y":"A butterfly! It can fly!"},{"en":"A bee","emoji":"🐝","y":"Buzz, buzz! It makes honey!"},{"en":"A snail","emoji":"🐌","y":"A snail! It is so slow!"}]},{"en":"What do the plants need?","es":"¿Qué necesitan las plantas?","o":[{"en":"Water","emoji":"💧","y":"Yes! Water for the plants!"},{"en":"Sun","emoji":"☀️","y":"Yes! Sun for the plants!"},{"en":"Milk","emoji":"🥛","y":"Ha ha! Plants drink water!"}]},{"en":"Smell the flower! Is it nice?","es":"¡Huele la flor! ¿Huele rico?","o":[{"en":"Yes","emoji":"🌹","y":"Mmm! It smells so good!"},{"en":"No","emoji":"🤧","y":"Achoo! Bless you!"}]},{"en":"What do we plant?","es":"¿Qué sembramos?","o":[{"en":"A tree","emoji":"🌳","y":"A little tree! It will be big!"},{"en":"A sunflower","emoji":"🌻","y":"A sunflower! So tall!"}]}]},{"e":"🐘","t":"En el zoológico","s":[{"en":"We are at the zoo! Who do we visit first?","es":"¡Estamos en el zoológico! ¿A quién visitamos primero?","o":[{"en":"The elephant","emoji":"🐘","y":"Hello, elephant! What a long nose!"},{"en":"The giraffe","emoji":"🦒","y":"Hello, giraffe! What a long neck!"},{"en":"The penguin","emoji":"🐧","y":"Hello, penguin! You walk so funny!"}]},{"en":"Which animal is fast?","es":"¿Qué animal es rápido?","o":[{"en":"The tiger","emoji":"🐯","y":"Yes! The tiger runs fast!"},{"en":"The turtle","emoji":"🐢","y":"Ha ha! The turtle is slow!"}]},{"en":"The bear is sleeping. What do we do?","es":"El oso está durmiendo. ¿Qué hacemos?","o":[{"en":"Be quiet","emoji":"🤫","y":"Shh! Good idea!"},{"en":"Say hello","emoji":"👋","y":"Shh! Hello, bear!"}]},{"en":"Which animal do you want to be?","es":"¿Qué animal quieres ser?","o":[{"en":"A lion","emoji":"🦁","y":"Roar! The queen of the zoo!"},{"en":"A monkey","emoji":"🐒","y":"Swing, swing, swing!"},{"en":"A parrot","emoji":"🦜","y":"Yay! Just like me!"}]}]},{"e":"⛄","t":"En la nieve","s":[{"en":"Brr! It is snowing! Do you like snow?","es":"¡Brr! ¡Está nevando! ¿Te gusta la nieve?","o":[{"en":"Yes","emoji":"❄️","y":"Me too! It is so white!"},{"en":"No","emoji":"🔥","y":"Let us sit by the fire!"}]},{"en":"Let us make a snowman! What is his nose?","es":"¡Hagamos un muñeco de nieve! ¿Qué le ponemos de nariz?","o":[{"en":"A carrot","emoji":"🥕","y":"Perfect! A carrot nose!"},{"en":"A banana","emoji":"🍌","y":"Ha ha! A banana nose!"}]},{"en":"What does the snowman wear?","es":"¿Qué se pone el muñeco de nieve?","o":[{"en":"A scarf","emoji":"🧣","y":"A warm scarf! Very nice!"},{"en":"A hat","emoji":"🎩","y":"A tall hat! Very elegant!"},{"en":"A swimsuit","emoji":"🩱","y":"Ha ha! In the snow?"}]},{"en":"Do you want hot chocolate?","es":"¿Quieres chocolate caliente?","o":[{"en":"Yes","emoji":"☕","y":"Careful! It is hot! Yum!"},{"en":"No","emoji":"🥛","y":"Okay! Warm milk for you!"}]}]},{"e":"🎄","t":"Navidad","s":[{"en":"Merry Christmas! Do you see the tree?","es":"¡Feliz Navidad! ¿Ves el árbol?","o":[{"en":"Yes","emoji":"🎄","y":"It is so big and green!"},{"en":"No","emoji":"👀","y":"Look! It is behind you!"}]},{"en":"What do we put on the tree?","es":"¿Qué ponemos en el árbol?","o":[{"en":"A star","emoji":"⭐","y":"A star at the top!"},{"en":"Lights","emoji":"💡","y":"Lights! Red, green and blue!"},{"en":"A banana","emoji":"🍌","y":"Ha ha! A banana tree!"}]},{"en":"What is in the big box?","es":"¿Qué hay en la caja grande?","o":[{"en":"A bike","emoji":"🚲","y":"A bike! Ring, ring!"},{"en":"A teddy bear","emoji":"🧸","y":"A teddy bear! So soft!"},{"en":"A puppy","emoji":"🐶","y":"A puppy! Woof, woof!"}]},{"en":"What do you give your family?","es":"¿Qué le das a tu familia?","o":[{"en":"A hug","emoji":"🤗","y":"That is the best present!"},{"en":"A card","emoji":"💌","y":"A card! With a big heart!"}]}]},{"e":"🏠","t":"Mi casa","s":[{"en":"Welcome to my house! Can you knock on the door?","es":"¡Bienvenida a mi casa! ¿Puedes tocar la puerta?","o":[{"en":"Knock knock","emoji":"🚪","y":"Who is there? Come in!"},{"en":"Hello","emoji":"👋","y":"Hello, hello! Come in!"}]},{"en":"Where do we go?","es":"¿Adónde vamos?","o":[{"en":"The kitchen","emoji":"🍳","y":"The kitchen! It smells good!"},{"en":"The bedroom","emoji":"🛏️","y":"The bedroom! Jump on the bed!"},{"en":"The garden","emoji":"🌼","y":"The garden! Look, flowers!"}]},{"en":"I lost my hat! Where is it?","es":"¡Perdí mi sombrero! ¿Dónde está?","o":[{"en":"Under the bed","emoji":"🛏️","y":"Yes! Thank you! It is dusty!"},{"en":"On your head","emoji":"🎩","y":"Oh! It is on my head! Ha ha!"}]},{"en":"Do you want some juice?","es":"¿Quieres jugo?","o":[{"en":"Yes","emoji":"🧃","y":"Here is your orange juice!"},{"en":"No","emoji":"💧","y":"Okay! Here is some water!"}]}]},{"e":"⚽","t":"A jugar pelota","s":[{"en":"Let us play ball! Are you ready?","es":"¡Juguemos pelota! ¿Estás lista?","o":[{"en":"Yes","emoji":"⚽","y":"Here comes the ball! Kick!"},{"en":"No","emoji":"👟","y":"Put on your shoes first!"}]},{"en":"What do you do with the ball?","es":"¿Qué haces con la pelota?","o":[{"en":"Kick it","emoji":"🦵","y":"Kick! Goal! You did it!"},{"en":"Throw it","emoji":"🤾","y":"Throw! So far!"},{"en":"Catch it","emoji":"🤲","y":"Catch! Good hands!"}]},{"en":"Who is on our team?","es":"¿Quién está en nuestro equipo?","o":[{"en":"Dad","emoji":"👨","y":"Dad is very fast!"},{"en":"The dog","emoji":"🐕","y":"The dog has the ball! Ha ha!"}]},{"en":"Are you thirsty?","es":"¿Tienes sed?","o":[{"en":"Yes","emoji":"💧","y":"Drink some water! Good!"},{"en":"No","emoji":"🏃","y":"Then let us run again!"}]}]},{"e":"🧜","t":"Bajo el mar","s":[{"en":"Splash! We are under the sea! Who lives here?","es":"¡Splash! ¡Estamos bajo el mar! ¿Quién vive aquí?","o":[{"en":"An octopus","emoji":"🐙","y":"Hello! Eight arms! Wow!"},{"en":"A mermaid","emoji":"🧜‍♀️","y":"Hello, mermaid! Nice tail!"},{"en":"A shark","emoji":"🦈","y":"A shark! But he is friendly!"}]},{"en":"The octopus wants to play. What do we play?","es":"El pulpo quiere jugar. ¿A qué jugamos?","o":[{"en":"Hide and seek","emoji":"🙈","y":"One, two, three! Where are you?"},{"en":"Tag","emoji":"🏃","y":"You are it! Swim, swim!"}]},{"en":"What color is the fish?","es":"¿De qué color es el pez?","o":[{"en":"Orange","emoji":"🟠","y":"An orange fish! So bright!"},{"en":"Blue","emoji":"🔵","y":"A blue fish! Like the water!"}]},{"en":"Can you make bubbles?","es":"¿Puedes hacer burbujas?","o":[{"en":"Yes","emoji":"🫧","y":"Blub, blub, blub! Pop!"},{"en":"No","emoji":"💨","y":"Watch me! Blub, blub!"}]}]},{"e":"🤖","t":"El robot","s":[{"en":"Beep boop! I am a robot! What is your name for me?","es":"¡Bip bup! ¡Soy un robot! ¿Qué nombre me pones?","o":[{"en":"Beep","emoji":"🤖","y":"I am Beep! Nice to meet you!"},{"en":"Max","emoji":"⚙️","y":"I am Max! Nice to meet you!"},{"en":"Banana","emoji":"🍌","y":"Robot Banana! Ha ha!"}]},{"en":"Push my button! What color?","es":"¡Aprieta mi botón! ¿De qué color?","o":[{"en":"Red","emoji":"🔴","y":"Red! I dance! Beep, beep!"},{"en":"Green","emoji":"🟢","y":"Green! I jump! Boing!"},{"en":"Blue","emoji":"🔵","y":"Blue! I sing! La la la!"}]},{"en":"What can I do for you?","es":"¿Qué puedo hacer por ti?","o":[{"en":"Clean my room","emoji":"🧹","y":"Clean, clean, clean! All done!"},{"en":"Make a cake","emoji":"🍰","y":"Mix, mix, mix! Cake is ready!"},{"en":"Tell a joke","emoji":"😂","y":"What is orange and sounds like a parrot? A carrot!"}]},{"en":"My battery is low. What do I need?","es":"Se me acaba la batería. ¿Qué necesito?","o":[{"en":"Energy","emoji":"🔋","y":"Zap! Thank you! I am strong!"},{"en":"A nap","emoji":"😴","y":"Good night! Zzz!"}]}]},{"e":"🎈","t":"En el parque","s":[{"en":"We are at the park! What do you want to play on?","es":"¡Estamos en el parque! ¿En qué quieres jugar?","o":[{"en":"The slide","emoji":"🛝","y":"Wheee! Down we go!"},{"en":"The swing","emoji":"🎠","y":"Up and down! Up and down!"},{"en":"The grass","emoji":"🌱","y":"Let us roll on the grass!"}]},{"en":"I have a balloon! What color is it?","es":"¡Tengo un globo! ¿De qué color es?","o":[{"en":"Red","emoji":"🎈","y":"A red balloon! Hold it tight!"},{"en":"Yellow","emoji":"🟡","y":"A yellow balloon! Like the sun!"}]},{"en":"Oh no! The balloon flies away! Are you sad?","es":"¡Ay no! ¡El globo se fue volando! ¿Estás triste?","o":[{"en":"Yes","emoji":"😢","y":"Do not worry! I will get it!"},{"en":"No","emoji":"👋","y":"Bye bye, balloon!"}]},{"en":"A new friend is here! What do we say?","es":"¡Llegó una amiga nueva! ¿Qué le decimos?","o":[{"en":"Hello","emoji":"👋","y":"Hello! Do you want to play?"},{"en":"Let us play","emoji":"🤝","y":"Yay! We are all friends!"}]}]},{"e":"🍎","t":"Frutas locas","s":[{"en":"I am a hungry parrot! What fruit do you have?","es":"¡Soy un loro con hambre! ¿Qué fruta tienes?","o":[{"en":"Mango","emoji":"🥭","y":"Mango! Sweet and yellow!"},{"en":"Pineapple","emoji":"🍍","y":"Pineapple! It has a crown!"},{"en":"Watermelon","emoji":"🍉","y":"Watermelon! Red and juicy!"}]},{"en":"Is a lemon sweet or sour?","es":"¿El limón es dulce o ácido?","o":[{"en":"Sour","emoji":"🍋","y":"Yes! So sour! Look at my face!"},{"en":"Sweet","emoji":"🍬","y":"Try it! Oh! It is sour!"}]},{"en":"What do we make with the fruit?","es":"¿Qué hacemos con la fruta?","o":[{"en":"Juice","emoji":"🧃","y":"Mix, mix, mix! Fresh juice!"},{"en":"Salad","emoji":"🥗","y":"A fruit salad! So many colors!"}]},{"en":"Do you eat fruit every day?","es":"¿Comes fruta todos los días?","o":[{"en":"Yes","emoji":"💪","y":"Great! You are strong and healthy!"},{"en":"No","emoji":"🍎","y":"Try one today! It is yummy!"}]}]},{"e":"🧱","t":"A construir","s":[{"en":"I have many blocks! What do we build?","es":"¡Tengo muchos bloques! ¿Qué construimos?","o":[{"en":"A tower","emoji":"🗼","y":"A tower! Up, up, up!"},{"en":"A house","emoji":"🏡","y":"A little house! For whom?","n":{"en":"Who lives in the house?","es":"¿Quién vive en la casa?","o":[{"en":"A mouse","emoji":"🐭","y":"A mouse in the house! Ha ha!"},{"en":"A bear","emoji":"🐻","y":"A bear! We need a bigger door!"}]}},{"en":"A bridge","emoji":"🌉","y":"A bridge! For the cars!"}]},{"en":"Is it tall or short?","es":"¿Es alto o bajito?","o":[{"en":"Tall","emoji":"🦒","y":"Very tall! Like a giraffe!"},{"en":"Short","emoji":"🐜","y":"Very short! Like an ant!"}]},{"en":"Oh no! It falls down! What do we do?","es":"¡Ay no! ¡Se cae! ¿Qué hacemos?","o":[{"en":"Try again","emoji":"💪","y":"Yes! We never give up!"},{"en":"Laugh","emoji":"😂","y":"Ha ha ha! Boom! Crash!"}]},{"en":"Do we clean up now?","es":"¿Recogemos ahora?","o":[{"en":"Yes","emoji":"🧺","y":"Blocks in the box! Great job!"},{"en":"No","emoji":"🧱","y":"Five more minutes! Okay!"}]}]},{"e":"🐞","t":"Bichitos","s":[{"en":"Shh! I see a little bug! What is it?","es":"¡Shh! ¡Veo un bichito! ¿Qué es?","o":[{"en":"A ladybug","emoji":"🐞","y":"A ladybug! Red and black!"},{"en":"An ant","emoji":"🐜","y":"An ant! It works so hard!"},{"en":"A spider","emoji":"🕷️","y":"A spider! It makes a web!"}]},{"en":"How many legs does the ant have?","es":"¿Cuántas patas tiene la hormiga?","o":[{"en":"Six","emoji":"6️⃣","y":"Yes! Six little legs!"},{"en":"Two","emoji":"2️⃣","y":"Look again! It has six!"}]},{"en":"Are you afraid of bugs?","es":"¿Te dan miedo los bichos?","o":[{"en":"Yes","emoji":"🫣","y":"It is okay! They are so small!"},{"en":"No","emoji":"💪","y":"You are very brave!"}]},{"en":"Where does the bug go?","es":"¿Adónde va el bichito?","o":[{"en":"Home","emoji":"🏠","y":"Bye bye, little bug!"},{"en":"The flower","emoji":"🌸","y":"It likes the pink flower!"}]}]},{"e":"📚","t":"Un cuento","s":[{"en":"Story time! Who is in our story?","es":"¡Hora del cuento! ¿Quién está en nuestro cuento?","o":[{"en":"A bear","emoji":"🐻","y":"Once upon a time, there was a bear!"},{"en":"A girl","emoji":"👧","y":"Once upon a time, there was a girl!"},{"en":"A mouse","emoji":"🐭","y":"Once upon a time, there was a mouse!"}]},{"en":"Where do they go?","es":"¿Adónde van?","o":[{"en":"The forest","emoji":"🌲","y":"Into the green forest!"},{"en":"The river","emoji":"🏞️","y":"To the blue river!"}]},{"en":"They meet someone! Who is it?","es":"¡Se encuentran a alguien! ¿Quién es?","o":[{"en":"A fox","emoji":"🦊","y":"A clever fox! Hello!"},{"en":"An owl","emoji":"🦉","y":"A wise owl! Hoo, hoo!"},{"en":"Pepe","emoji":"🦜","y":"Me! I am in the story! Yay!"}]},{"en":"How does the story end?","es":"¿Cómo termina el cuento?","o":[{"en":"A party","emoji":"🎉","y":"With a big party! The end!"},{"en":"A nap","emoji":"😴","y":"With a long nap! The end!"},{"en":"A hug","emoji":"🤗","y":"With a big hug! The end!"}]}]},{"e":"🤔","t":"Adivinanzas","s":[{"en":"Guess! It is yellow and monkeys love it!","es":"¡Adivina! ¡Es amarillo y a los monos les encanta!","o":[{"en":"Banana","emoji":"🍌","y":"Yes! A banana! So smart!"},{"en":"Cheese","emoji":"🧀","y":"Hmm! Mice love cheese! It is a banana!"}]},{"en":"Guess! It has a long nose and big ears!","es":"¡Adivina! ¡Tiene la nariz larga y las orejas grandes!","o":[{"en":"Elephant","emoji":"🐘","y":"Yes! An elephant!"},{"en":"Cat","emoji":"🐱","y":"Cats have small noses! It is an elephant!"}]},{"en":"Guess! It is round and you can kick it!","es":"¡Adivina! ¡Es redonda y la puedes patear!","o":[{"en":"A ball","emoji":"⚽","y":"Yes! A ball! Goal!"},{"en":"The moon","emoji":"🌕","y":"Ha ha! Too far! It is a ball!"}]},{"en":"Last one! It is green, it talks, and it has wings!","es":"¡La última! ¡Es verde, habla y tiene alas!","o":[{"en":"Pepe","emoji":"🦜","y":"Yes! It is me! Hooray!"},{"en":"Frog","emoji":"🐸","y":"Ribbit! No! It is me, Pepe!"}]}]},{"e":"🍳","t":"El desayuno","s":[{"en":"Good morning! Breakfast time! What do you eat?","es":"¡Buenos días! ¡A desayunar! ¿Qué comes?","o":[{"en":"Eggs","emoji":"🍳","y":"Eggs! Crack, crack!"},{"en":"Pancakes","emoji":"🥞","y":"Pancakes! With honey!"},{"en":"Rice and beans","emoji":"🍛","y":"Rice and beans! So yummy!"}]},{"en":"What do you drink?","es":"¿Qué tomas?","o":[{"en":"Milk","emoji":"🥛","y":"Milk! Strong bones!"},{"en":"Juice","emoji":"🧃","y":"Juice! Sweet and fresh!"},{"en":"Coffee","emoji":"☕","y":"Ha ha! Coffee is for Mom and Dad!"}]},{"en":"What do we do before we eat?","es":"¿Qué hacemos antes de comer?","o":[{"en":"Wash hands","emoji":"🧼","y":"Yes! Clean hands!"},{"en":"Dance","emoji":"💃","y":"Ha ha! Dance, then wash your hands!"}]},{"en":"Are you full?","es":"¿Ya te llenaste?","o":[{"en":"Yes","emoji":"😌","y":"Good! Time to play!"},{"en":"No","emoji":"😋","y":"One more bite! Yum!"}]}]},{"e":"💃","t":"A moverse","s":[{"en":"Let us move! Can you jump?","es":"¡A moverse! ¿Puedes saltar?","o":[{"en":"Yes","emoji":"🤸","y":"Jump! One, two, three!"},{"en":"No","emoji":"👏","y":"Okay! Clap your hands!"}]},{"en":"Move like an animal! Which one?","es":"¡Muévete como un animal! ¿Cuál?","o":[{"en":"A rabbit","emoji":"🐰","y":"Hop, hop, hop!"},{"en":"A snake","emoji":"🐍","y":"Hiss! Slide on the floor!"},{"en":"A bird","emoji":"🐦","y":"Flap your wings! Fly!"}]},{"en":"Fast or slow?","es":"¿Rápido o despacio?","o":[{"en":"Fast","emoji":"🐆","y":"Go, go, go! So fast!"},{"en":"Slow","emoji":"🐢","y":"Slow, slow, like a turtle!"}]},{"en":"Now freeze! Did you stop?","es":"¡Ahora quieta! ¿Te detuviste?","o":[{"en":"Yes","emoji":"🧊","y":"Wow! You are a statue!"},{"en":"No","emoji":"😂","y":"Ha ha! You are still moving!"}]}]}];
-  CHATS.forEach((c,k)=>c.id='c'+k);
+  const CSC='castle jungle home home space beach park park park city city home farm jungle castle home home home home home city beach home city park jungle snow snow home park sea space park farm home park jungle castle home park'.split(' ');
+  CHATS.forEach((c,k)=>{ c.id='c'+k; c.scene=CSC[k]; });
   const BYE=['That was fun! Bye bye!','You speak great English! See you soon!','I like talking with you! Bye bye!'];
   const YES=['yes','yeah','yep','yup','sure','ok','okay','si','of course'], NO=['no','nope','nah'], SKIP=['a','an','the','my','i','it','in','on','is','to','am','can','some','by'];
   // Which answer did she say? Counts the words of each option that were heard, then falls back to similar sounds.
@@ -1523,7 +1708,8 @@ window.Plus=(function(){
     }
     S.chats[c.id]=(S.chats[c.id]||0)+1; addStars(3); r.got+=3; save();
     const b=rnd(BYE); bubble(b,''); body(`<div class="done-chat">${c.e}<span>+${r.got} ⭐</span></div>`); foot(false,false); mood('happy',2500); sfxWin(); burstConfetti(30);
-    await voice([['en',b]]); chk(r); await wait(500); chk(r); chats();
+    await voice([['en',b]]); chk(r); await wait(500); chk(r);
+    if(c.node){ r.asked=1; r.first=1; finish(c.node,r); } else chats();
   }
   const nextChat=()=>{ const min=Math.min(...CHATS.map(c=>S.chats[c.id]||0)); return rnd(CHATS.filter(c=>(S.chats[c.id]||0)===min)); };
   function chats(){
@@ -1535,21 +1721,24 @@ window.Plus=(function(){
 
   /* ---------- lesson runner ---------- */
   async function play(node){
-    const r=newRun(); r.chat=!!node.chat; r.got=0; r.asked=0; r.first=0; show('play'); drawPepe($('plPepe')); body(''); foot(false,false);
-    const steps=[];
+    if(node.talk&&node.chatNo!=null) node={...node,chat:CHATS[node.chatNo],from:node};
+    if(node.game&&!node.gcat){ const g=GAMES[node.game], l=CATEGORIES.filter(c=>c.items.filter(i=>!g.ok||g.ok(i)).length>4); node.gcat=rnd(l); node.scene=node.gcat.scene; }
+    const r=newRun(); r.chat=!!node.chat; r.got=0; r.asked=0; r.first=0; show('play'); drawPepe($('plPepe')); body(''); foot(false,false); layout('ask'); $('plPepe').classList.remove('enter'); void $('plPepe').offsetWidth; $('plPepe').classList.add('enter'); mood('wave',1800);
+    const steps=[], add=f=>steps.push(f), pool=i=>themeOf(i).items;
+    r.back=node.from?()=>openCategory(node.cat):node.chat?chats:node.game?games:node.cat?()=>openCategory(node.cat):()=>show('home');
+    setScene(node.scene||(node.chat&&node.chat.scene)||(node.cat&&node.cat.scene)||'park');
     if(node.chat){}
-    else if(node.talk) TALK[node.cat.id].forEach(t=>steps.push(()=>talkTurn(r,t)));
-    else if(node.review){ const L=node.items, pool=i=>CATEGORIES.find(c=>c.id===i.cat).items;
-      L.forEach((i,k)=>steps.push(()=>k%3===0?name(r,i,pool(i)):k%3===1?find(r,i,pool(i)):pop(r,i,pool(i)))); if(L.length>=3) steps.push(()=>memory(r,L)); }
-    else { const w=node.items, old=due().filter(i=>!w.includes(i)).slice(0,2);
-      const M=k=>steps.push(()=>meet(r,w[k])), F=k=>steps.push(()=>find(r,w[k],w));
-      M(0);M(1);F(0);M(2);F(1);steps.push(()=>pop(r,w[2],w));M(3);if(w[4])M(4);F(3);steps.push(()=>memory(r,w));
-      old.forEach(i=>steps.push(()=>name(r,i,CATEGORIES.find(c=>c.id===i.cat).items)));
-      const z=w[4]||w[0]; steps.push(()=>name(r,z,w)); }
+    else if(node.talk) TALK[node.cat.id].forEach(t=>add(()=>talkTurn(r,t)));
+    else if(node.review){ const used=[]; node.items.forEach((i,k)=>{ const g=gameFor(i,used); add(()=>k%3===0?name(r,i,pool(i)):g(r,i,pool(i))); }); if(node.items.length>=3) add(()=>memory(r,node.items)); }
+    else if(node.game){ const g=GAMES[node.game], c=node.gcat, ok=c.items.filter(i=>!g.ok||g.ok(i)); shuffle(ok).slice(0,node.game==='memory'?3:5).forEach(i=>add(()=>g.f(r,i,c.items))); }
+    else { const w=node.items, old=due().filter(i=>!w.includes(i)).slice(0,2), used=[], P=themeOf(w[0]).items;
+      const M=k=>add(()=>meet(r,w[k])), G=k=>{ const f=gameFor(w[k],used); add(()=>f(r,w[k],P)); };
+      M(0);M(1);add(()=>find(r,w[0],w));M(2);G(1);if(w[3]){M(3);G(2);}if(w[4])M(4);add(()=>memory(r,w));G(w.length-1);
+      old.forEach(i=>add(()=>name(r,i,pool(i)))); add(()=>name(r,w[w.length-1],P)); }
     const bar=$('plBar'); bar.style.width='0';
     try{
-      const f=hello(); bubble(HI+(f?' '+f:''),''); await voice([['en',HI],...(f?[['en',f]]:[])]); chk(r); if(node.chat) return await chat(r,node.chat);
-      await tell(r,'',node.talk?'¡Vamos a conversar!':node.review?'¡Vamos a repasar!':'¡Vamos a aprender palabras nuevas!',{es:true});
+      const f=hello(); bubble(HI+(f?' '+f:''),''); await voice([['en',HI],...(f?[['en',f]]:[])]); chk(r); if(node.chat) return await chat(r,node.from?{...node.chat,node:node.from}:node.chat);
+      await tell(r,'',node.talk?'¡Vamos a conversar!':node.review?'¡Vamos a repasar!':node.game?'¡Vamos a jugar!':'¡Vamos a aprender palabras nuevas!',{es:true});
       for(let k=0;k<steps.length;k++){ await steps[k](); chk(r); bar.style.width=((k+1)/steps.length*100)+'%'; }
       finish(node,r);
     }catch(e){ if(e!==STOP) { console.error(e); show('home'); } }
@@ -1558,14 +1747,15 @@ window.Plus=(function(){
     endRun(); const ratio=r.asked?r.first/r.asked:1, st=ratio>=.8?3:ratio>=.5?2:1; addStars(5); let stk=null;
     const give=k=>{ if(!S.stickers.includes(k)){ S.stickers.push(k); stk=STK[k]; } };
     if(node.review){ if(S.revDay!==dayNo()){ S.revDay=dayNo(); for(let k=18;k<24;k++) if(!S.stickers.includes(k)){ give(k); break; } } }
-    else { S.nodes[node.id]=Math.max(st,S.nodes[node.id]||0); give(NODES.indexOf(node)); }
+    else if(node.id){ const isNew=!S.nodes[node.id], at=NODES.indexOf(node); S.nodes[node.id]=Math.max(st,S.nodes[node.id]||0); if(at<18) give(at); else if(isNew) for(let k=24;k<STK.length;k++) if(!S.stickers.includes(k)){ give(k); break; } }
     save(); show('done');
     $('doneIn').innerHTML=`<div class="done-pepe"></div><div class="win-title">¡Lo lograste!</div><div class="win-stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div>
       <div class="win-score">+${r.got+5} estrellas</div>${stk?`<div class="stk new-stk">${stk[0]}</div><div class="win-score">¡Nuevo sticker: ${stk[1]}!</div>`:''}
       <div class="win-btns"><button class="big-btn" style="background:var(--leaf)" id="dnNext">▶️ Seguir</button><button class="big-btn" style="background:var(--grape)" id="dnHome">🏠 Inicio</button></div>`;
+    if(node.game){ $('dnNext').textContent='🔁 Otra vez'; $('dnHome').textContent='🎮 Juegos'; }
     drawPepe(document.querySelector('.done-pepe')); mood('happy',3000); sfxWin(); burstConfetti(40);
     voice([['en','You did it! Great job!'],...(stk?[['es','¡Ganaste un sticker!'],['en',stk[1]]]:[])]);
-    $('dnNext').onclick=()=>startNext(); $('dnHome').onclick=()=>show('home');
+    $('dnNext').onclick=()=>node.game?play({game:node.game}):startNext(); $('dnHome').onclick=()=>node.game?games():show('home');
   }
   const review=()=>{ let L=due().slice(0,6); if(L.length<3) L=L.concat(shuffle(ALL.filter(i=>S.words[i.key]&&!L.includes(i))).slice(0,4-L.length)); return L; };
   function startReview(){ const L=review(); if(!L.length){ voice([['es','Primero juega una lección']]); toast('Primero juega una lección 🙂'); return; } play({review:true,items:L}); }
@@ -1576,16 +1766,16 @@ window.Plus=(function(){
     drawPepe($('homeMascot')); $('starCount').textContent=stars;
     const n=nextNode(), d=due().length, rev=(d>=6&&S.revDay!==dayNo())||!n;
     $('goSub').textContent=rev?'Repaso de hoy':n.cat.es+' · '+n.name; $('goBtn').onclick=startNext;
-    $('tiles').innerHTML=`<button class="tile wide" style="background:#C4472B" id="tAI"><span>💬</span>Conversar con Pepe</button><button class="tile" style="background:#1976C9" id="tRev"><span>🔁</span>Repasar${d?`<i>${d}</i>`:''}</button><button class="tile" style="background:#7D3FCB" id="tShop"><span>👑</span>Vestir</button><button class="tile" style="background:#C93F74" id="tAlb"><span>📒</span>Stickers</button>`;
-    $('tAI').onclick=chats; $('tRev').onclick=startReview; $('tShop').onclick=shop; $('tAlb').onclick=album;
-    const P=$('path'); P.innerHTML='';
-    CATEGORIES.forEach(c=>{ const u=document.createElement('div'); u.className='unit';
-      u.innerHTML=`<div class="unit-name">${c.es}<small>${mastered(c.items)} de ${c.items.length} dominadas</small></div><div class="nodes"></div>`;
-      NODES.forEach((m,k)=>{ if(m.cat!==c) return; const s=S.nodes[m.id]||0, b=document.createElement('button');
-        b.className='node'+(m===n?' next':''); b.style.setProperty('--c',c.color);
-        b.innerHTML=`<div class="ball">${pic(m.icon,'2.2rem')}</div>${m.name}<span class="st">${s?'⭐'.repeat(s):''}</span>`;
-        b.onclick=()=>play(m); u.querySelector('.nodes').append(b); });
-      P.append(u); });
+    $('tiles').innerHTML=`<button class="tile wide" style="background:#C4472B" id="tAI"><span>💬</span>Conversar con Pepe</button><button class="tile" style="background:#2E8B3D" id="tGam"><span>🎮</span>Juegos</button><button class="tile" style="background:#1976C9" id="tRev"><span>🔁</span>Repasar${d?`<i>${d}</i>`:''}</button><button class="tile" style="background:#7D3FCB" id="tShop"><span>👑</span>Vestir</button><button class="tile" style="background:#C93F74" id="tAlb"><span>📒</span>Stickers</button>`;
+    $('tAI').onclick=chats; $('tGam').onclick=games; $('tRev').onclick=startReview; $('tShop').onclick=shop; $('tAlb').onclick=album;
+    $('catGrid').innerHTML=''; CATEGORIES.forEach(c=>{ const N=NODES.filter(m=>m.cat===c), dn=N.filter(m=>S.nodes[m.id]).length, b=document.createElement('button');
+      b.className='cat-card'; b.style.borderColor=c.color; b.innerHTML=`<div class="cat-emoji">${c.emoji}</div><div class="cat-es">${c.es}</div><div class="cbar"><i style="width:${dn/N.length*100}%;background:${c.color}"></i></div>`;
+      b.onclick=()=>openCategory(c); $('catGrid').append(b); });
+  }
+  function theme(c){
+    setScene(c.scene); const n=nextNode(); $('themeSub').textContent=`${mastered(c.items)} de ${c.items.length} palabras dominadas`; const box=$('themeNodes'); box.innerHTML='';
+    NODES.filter(m=>m.cat===c).forEach(m=>{ const st=S.nodes[m.id]||0, b=document.createElement('button'); b.className='node'+(m===n?' next':''); b.style.setProperty('--c',c.color);
+      b.innerHTML=`<div class="ball">${pic(m.icon,'2.2rem')}</div>${m.name}<span class="st">${st?'⭐'.repeat(st):''}</span>`; b.onclick=()=>play(m); box.append(b); });
   }
 
   /* ---------- shop and album ---------- */
@@ -1633,9 +1823,9 @@ window.Plus=(function(){
 
   // Every fixed phrase Pepe can say. tools/voces.py records one clip for each.
   function phrases(){
-    const en=[HI,'Pop the bubbles!','Find the pairs!','You did it! Great job!','Wow! I love it! Thank you!','Hmm...','Hello! Let us learn English!','What color is this?','What number is this?','What are these?','Who is this?','What is this?'];
-    const es=['¡Dilo conmigo!','¡Casi! Escucha otra vez','¡Buen intento!','¿Cómo se dice en inglés?','¡Casi! Prueba otra vez','No te entendí. ¡Otra vez!','Toca el dibujo','¡Revienta las burbujas!','¡Busca las parejas!','¡Vamos a conversar!','¡Vamos a repasar!','¡Vamos a aprender palabras nuevas!','¡Ganaste un sticker!','Primero juega una lección','Te faltan estrellas. ¡Sigue jugando!','¡Toca el botón verde para jugar!',...BRAVO,...ANIMO];
-    ALL.forEach(i=>en.push(i.en,sentence(i),whereIs(i))); STK.forEach(x=>en.push(x[1]));
+    const en=[HI,'Pop the bubbles!','Find the pairs!','Catch it!','Look behind the trees!','Guess the shadow!','Make the word!','What feeling is this?','What action is this?','You did it! Great job!','Wow! I love it! Thank you!','Hmm...','Hello! Let us learn English!','What color is this?','What number is this?','What are these?','Who is this?','What is this?'];
+    const es=['¡Dilo conmigo!','¡Casi! Escucha otra vez','¡Buen intento!','¿Cómo se dice en inglés?','¡Casi! Prueba otra vez','No te entendí. ¡Otra vez!','Toca el dibujo','¡Revienta las burbujas!','¡Busca las parejas!','¡Atrápalo!','¡Busca detrás de los árboles!','¡Adivina la sombra!','¡Arma la palabra!','¿Sí o no?','¡Vamos a jugar!','¡Vamos a conversar!','¡Vamos a repasar!','¡Vamos a aprender palabras nuevas!','¡Ganaste un sticker!','Primero juega una lección','Te faltan estrellas. ¡Sigue jugando!','¡Toca el botón verde para jugar!',...BRAVO,...ANIMO];
+    ALL.forEach(i=>{ en.push(i.en,sentence(i),whereIs(i)); if(i.cat!=='act') en.push(isIt(i)); }); STK.forEach(x=>en.push(x[1]));
     Object.keys(FAVS).forEach(c=>ALL.filter(i=>i.cat===c).forEach(i=>en.push(FAVS[c](i.en))));
     const up=t=>t[0].toUpperCase()+t.slice(1);
     Object.values(TALK).flat().forEach(t=>{ en.push(t.en); es.push(t.es); if(t.any) en.push(...Object.values(t.any)); else if(t.fav) ALL.filter(i=>i.cat===t.fav).forEach(i=>en.push(up(t.y.replace('{x}',low(i))))); else en.push(t.y); });
@@ -1644,21 +1834,22 @@ window.Plus=(function(){
   }
   // Warm the cache quietly, one clip at a time
   async function warm(){ if(!('caches' in window)||(navigator.connection&&navigator.connection.saveData)) return; for(const [,,id] of phrases()){ try{ const u='audio/'+id+'.mp3'; if(!await caches.match(u)) await (await fetch(u)).blob(); }catch(e){ return; } } }
-  setTimeout(warm,6000);
+  setTimeout(warm,9000);
 
   /* ---------- hooks used by the original game code ---------- */
   stars=S.stars;
   return {
     voice, stopVoice, phrases, home, record, play, state:()=>S, NODES, CHATS, pickPhrase, pickByVoice, saidIt, word,
     onStars(n){ S.stars=stars; S.total+=n; save(); },
-    leaving(id){ if(id!=='play'&&run) endRun(); },
-    back(active){ if(!['play','done','shop','album','parents','chats'].includes(active)) return false; const inChat=run&&run.chat; endRun(); if(inChat) chats(); else show('home'); return true; },
+    theme, games, GAMES, spell, leaving(id){ if(id!=='play'&&run) endRun(); if(id==='mode'&&currentCat) theme(currentCat); else if(['quiz','speak','learn','race'].includes(id)) setScene(currentCat.scene); else if(id!=='play'&&id!=='done') setScene('jungle'); },
+    back(active){ if(!['play','done','shop','album','parents','chats','games'].includes(active)) return false; const goBack=active==='play'&&run&&run.back; endRun(); if(goBack) goBack(); else show('home'); return true; },
     greet(){ mood('happy',1500); voice([['en',HI],['es','¡Toca el botón verde para jugar!']]); },
     drawWin(){ drawPepe(document.querySelector('.win-mascot')); }
   };
 })();
 Plus.home(); Plus.drawWin(); document.body.classList.add('at-home');
 
+setScene('jungle');
 /* PWA: register service worker (offline + installable) */
 if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{

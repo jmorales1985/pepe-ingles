@@ -67,3 +67,9 @@ Uso libre educativo. Los emojis son del sistema operativo de cada dispositivo.
 - `audio/`: frases grabadas de Pepe. Se regeneran con `tools/voces.py` si cambian los textos.
 - `tools/charlas.txt`: las 40 charlas con guion (pregunta, opciones y respuesta de Pepe). Van incrustadas en `index.html`.
 - El juego no usa IA en línea ni servidor.
+
+## Escenario, juegos y vocabulario (v17)
+
+- Pepe animado en SVG (`pepeSVG`) sobre 11 escenarios (`SCENES`). Al escuchar se acerca a la pantalla (`#play.ear`).
+- 20 temas y 216 palabras. Los 14 temas nuevos salen de `tools/vocabulario.txt`.
+- Juegos: atrapar, escondidas, sombras, armar palabras, sí o no, burbujas, parejas y carrera (`GAMES`).

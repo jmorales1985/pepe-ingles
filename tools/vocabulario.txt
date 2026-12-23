@@ -1,0 +1,28 @@
+clothes|Ropa|Clothes|👕|var(--sky)|home|19
+👕Shirt=camiseta;👖Pants=pantalón*p;👗Dress=vestido;👟Shoes=zapatos*p;🧦Socks=medias*p;🧢Cap=gorra;🧥Coat=abrigo;🧣Scarf=bufanda;🧤Gloves=guantes*p;👢Boots=botas*p;👓Glasses=anteojos*p;👜Bag=bolso
+house|Casa|House|🏠|var(--mango)|home|28
+🏠House=casa;🚪Door=puerta;🪟Window=ventana;🛏️Bed=cama;🪑Chair=silla;🛋️Sofa=sillón;💡Light=luz;📺TV=televisor;🛁Bathtub=tina;🔑Key=llave;⏰Clock=reloj;🧹Broom=escoba
+toys|Juguetes|Toys|🧸|var(--grape)|park|34
+⚽Ball=bola;🪆Doll=muñeca;🧸Teddy bear=osito;🪁Kite=papalote;🚲Bike=bicicleta;🎈Balloon=globo;🧩Puzzle=rompecabezas;🤖Robot=robot;🥁Drum=tambor;🎸Guitar=guitarra;🛹Skateboard=patineta;🪀Yo-yo=yoyo
+feel|Emociones|Feelings|😀|#C97A00|park|8
+😀Happy=feliz;😢Sad=triste;😠Angry=enojado;😴Sleepy=con sueño;😱Scared=asustado;🤒Sick=enfermo;😲Surprised=sorprendido;🤪Silly=loquito;🥶Cold=con frío;🥵Hot=con calor
+act|Acciones|Actions|🏃|var(--coral)|park|39
+🏃Run=correr;🏊Swim=nadar;💃Dance=bailar;😴Sleep=dormir;🎤Sing=cantar;✍️Write=escribir;📖Read=leer;🚶Walk=caminar;🧗Climb=trepar;🍳Cook=cocinar;🎨Paint=pintar;👏Clap=aplaudir
+weather|Clima y cielo|Weather|🌈|var(--sky)|sky|7
+☀️Sun=sol*t;🌧️Rain=lluvia*m;☁️Cloud=nube;❄️Snow=nieve*m;🌈Rainbow=arcoíris;💨Wind=viento*m;⚡Lightning=rayo*m;🌪️Tornado=tornado;🌙Moon=luna*t;⭐Star=estrella
+go|Transporte|Transport|🚗|var(--coral)|city|20
+🚗Car=carro;🚌Bus=bus;🚂Train=tren;✈️Plane=avión;⛵Boat=bote;🚀Rocket=cohete;🚁Helicopter=helicóptero;🚜Tractor=tractor;🚑Ambulance=ambulancia;🏍️Motorcycle=moto;🚕Taxi=taxi;🚚Truck=camión
+fruit|Frutas y verduras|Fruits|🍓|var(--leaf)|farm|33
+🍓Strawberry=fresa;🍇Grapes=uvas*p;🍉Watermelon=sandía;🍍Pineapple=piña;🥭Mango=mango;🍋Lemon=limón;🍐Pear=pera;🍑Peach=melocotón;🍒Cherries=cerezas*p;🥕Carrot=zanahoria;🍅Tomato=tomate;🌽Corn=maíz*m
+wild|Más animales|More animals|🦒|var(--mango)|jungle|25
+🐯Tiger=tigre;🐻Bear=oso;🦒Giraffe=jirafa;🦓Zebra=cebra;🐰Rabbit=conejo;🐢Turtle=tortuga;🐧Penguin=pingüino;🦋Butterfly=mariposa;🐝Bee=abeja;🐍Snake=serpiente;🦆Duck=pato;🐷Pig=cerdo
+sea|El mar|The sea|🐙|var(--sky)|sea|30
+🐬Dolphin=delfín;🦈Shark=tiburón;🐙Octopus=pulpo;🦀Crab=cangrejo;🐳Whale=ballena;🐚Shell=concha;🦭Seal=foca;🦞Lobster=langosta;🦐Shrimp=camarón;🏝️Island=isla
+school|Escuela|School|✏️|#C97A00|city|9
+✏️Pencil=lápiz;📕Book=libro;✂️Scissors=tijeras*p;🖍️Crayon=crayón;📏Ruler=regla;🎒Backpack=mochila;💻Computer=computadora;📄Paper=papel*m;🏫School=escuela;👩‍🏫Teacher=maestra;🖊️Pen=lapicero;🗺️Map=mapa
+treats|Comidas ricas|Yummy food|🍕|var(--coral)|home|11
+🍕Pizza=pizza*m;🎂Cake=queque;🍦Ice cream=helado*m;🥪Sandwich=sándwich;🥗Salad=ensalada;🍲Soup=sopa*m;🧃Juice=jugo*m;🍫Chocolate=chocolate*m;🍯Honey=miel*m;🍿Popcorn=palomitas*m;🥞Pancakes=panqueques*p;🍬Candy=confite*m
+nature|Naturaleza|Nature|🌳|var(--leaf)|jungle|24
+🌳Tree=árbol;🌸Flower=flor;🍃Leaf=hoja;⛰️Mountain=montaña;🔥Fire=fuego*m;🌍Earth=Tierra*t;🌵Cactus=cactus;🍄Mushroom=hongo;🪨Rock=piedra;🌊Wave=ola
+people|Personajes|Characters|👸|var(--grape)|castle|0
+👸Princess=princesa;🤴Prince=príncipe;🧙Wizard=mago;🧚Fairy=hada;🧜‍♀️Mermaid=sirena;🦸Superhero=superhéroe;👩‍⚕️Doctor=doctora;👩‍🍳Chef=cocinera;👩‍🚀Astronaut=astronauta;👨‍🌾Farmer=granjero;👨‍🚒Firefighter=bombero;👩‍🎤Singer=cantante
